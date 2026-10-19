@@ -27,3 +27,5 @@ user bool doda_debug_print_now = false;
 // Pistol hand-swap lock.
 user bool doda_toggle_pistol_swap_lock = false;
 
+// DODA_UI_ACTIONS_V1 - optional UI input trace.
+user bool doda_debug_ui_input = false;

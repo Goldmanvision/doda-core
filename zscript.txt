@@ -57,6 +57,10 @@ version "2.4"
 #endregion
 
 
+#region SemanticUIInput // DODA_UI_ACTIONS_V1
+#include "DoDA/UI/DoDAInputActions.zs"
+#endregion
+
 #region FOIMSXSessionController
 #include "DoDA/UI/FOIMSX/FOIMSXSessionController.zs"
 #endregion

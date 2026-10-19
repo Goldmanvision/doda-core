@@ -329,7 +329,9 @@ class DoDAFOIMSXCatalogV1View : Object
         DoDAFOIMSXDrawingHelpers.DrawClippedText(NewSmallFont, resultColor, 330, 306,
             result, clipLeft, clipTop, clipRight, clipBottom);
         DoDAFOIMSXDrawingHelpers.DrawClippedText(NewSmallFont, Font.CR_GRAY, 330, 330,
-            "ENTER CHOOSE   BACKSPACE CLEAR",
+            String.Format("%s CHOOSE   %s CLEAR",
+                DoDAUIInputActions.Label(DoDAUIInputActions.PRIMARY),
+                DoDAUIInputActions.Label(DoDAUIInputActions.CLEAR)),
             clipLeft, clipTop, clipRight, clipBottom);
         DoDAFOIMSXDrawingHelpers.DrawClippedText(NewSmallFont, Font.CR_DARKGRAY, 330, 348,
             "NO EQUIPPING OR CAMPAIGN CHANGES",
