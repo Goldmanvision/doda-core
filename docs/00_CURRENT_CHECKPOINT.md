@@ -1,20 +1,26 @@
 # DoDA Workbench Current Checkpoint
 
-Updated: 2026-10-16 EDT. Supersedes the v135-prepared checkpoint and stale v130-open uploads.
+Updated: 2026-10-16 EDT, approximately 16:03, after review of the supplied active-state persistence log. Supersedes the earlier v136-only prepared checkpoint and stale v130-open uploads.
 
 ## Current status
 
-v136 freshness safeguard is CLOSED for agreed installation, automated verification, three manual GUI checks, and post-manual integrity/reconciliation. Final reconciliation: `2026-10-16T15:09:19.5197300-04:00`. No further test run or console probe is required merely to close v136.
+- Workbench v136 freshness safeguard: CLOSED for installation, automated tests, manual GUI, and post-manual integrity/reconciliation.
+- Separate native personnel/task persistence inspection and fixture-level runtime spot-check: COMPLETE, with existing serializer/hooks confirmed and active/completed save-load restoration demonstrated.
+- No new native persistence code or build was needed. No further test/probe is required merely to record these results.
 
-- Authoritative repository: `E:\Dev\uzdoom_src\doda-core`.
-- Branch: `feature/workbench-data-bridge`.
-- Local HEAD: `78ad68769931ae6bc9c5edbd590d068ee030c915` at final reconciliation.
-- The final output did not list the Git index; do not infer a fresh empty index.
-- Rules SHA256: `DB55CEADCB6A8E648A469423C221B5F7445E0A70DCB84B1D0BDE1A8ADF34B071`.
+## Keep the repositories separate
 
-## Verified v136 source
+| Role | Root | Last reported branch / HEAD |
+|---|---|---|
+| Mod / Workbench | `E:\Dev\uzdoom_src\doda-core` | `feature/workbench-data-bridge` / `78ad68769931ae6bc9c5edbd590d068ee030c915` |
+| Native engine | `E:\Dev\uzdoom_src\uzdoom-official` | `doda/strategic-core-v0` / `aecd1f1b1a1aca20070d5654ad8365eb8b6c4440` |
+| User executable | `E:\Dev\uzdoom_src\uzdoom-build\uzdoom.exe` | Exact source-commit provenance not established |
 
-Paths relative to `tools/doda_content_workbench`:
+The CMake cache at the E: build path records C: source/build directories. The C: source directory was absent and the E: native source counterpart was confirmed. No cache edits/reconfiguration occurred. Recheck identities and applicable rules before any future patch; do not copy branch assumptions between repositories. Latest index/whole-working-tree cleanliness is not established by these scoped captures.
+
+## Latest verified Workbench source
+
+Paths relative to `tools/doda_content_workbench`; last integrity check 2026-10-16 15:09 EDT, not a fresh read during document preparation.
 
 | File | SHA256 |
 |---|---|
@@ -22,50 +28,46 @@ Paths relative to `tools/doda_content_workbench`:
 | `doda_content_gui.py` | `1826638F4EE262FBF4DEF302A398C00DB6E56ADD401805B3BF5AE641BB81AEC0` |
 | `tests/test_export_freshness_v136.py` | `FE2A2BFFB9545D12468E2AD16190DE376C36704B6CF27106470FECCDCDB84D79` |
 
-Only the new helper, shared GUI integration, and new test file changed in v136. The shared GUI hash above supersedes v134/v135's `37D5F40...` hash. Existing catalog-check semantics and Export All sequencing remain unchanged.
+v136 staged and installed focused suites each passed 73 tests (41 new plus 32 existing); full regression passed 1,433. No failures/errors/skips. All three manual GUI checks passed. All 64 CSV hashes/inventory matched; zero non-generated protected differences; 191 protected files unchanged. Tests were not rerun for final closeout or native inspection.
 
-## Verification
+v131-v134 editor conversions remain complete: Facilities 49/1,217; Tracks 50/1,267; Flavor 55/1,322; Enum 70/1,392 targeted/full. All requested manual groups accepted. Full-suite counts are cumulative, not additive.
 
-| Slice | Installed targeted/focused | Full suite | Manual GUI |
-|---|---:|---:|---|
-| v131 Facilities | 49 | 1,217 | Five groups accepted |
-| v132 Department Tracks | 50 | 1,267 | Four groups accepted |
-| v133 Flavor Text | 55 | 1,322 | Four groups accepted |
-| v134 Enum Catalog | 70 | 1,392 | Five groups accepted |
-| v136 Freshness safeguard | 73 focused (41 new + 32 existing) | 1,433 | Three checks accepted |
+## Freshness/data-bridge state
 
-All listed runs reported zero failures/errors/skips. Full-suite counts are cumulative, not additive. v136 staged and installed focused runs each passed 73 tests; full regression passed 1,433. No final-closeout test rerun occurred. Manual acceptance is user-reported.
+v136 reads saved CSV/manifest/department JSON evidence separately from catalog-vs-existing-JSON evidence. GUI uses BUILT/NOT BUILT for PK3 presence; that is not an archive/gameplay-readiness claim. No automatic export/regeneration occurs during freshness inspection or validation warnings. Existing catalog API and Export All ordering are preserved.
 
-At final reconciliation all three v136 sources and 64 authored CSV hashes/inventory matched. Zero non-generated protected-file differences were found; 191 protected files were unchanged.
+The prior stale OCCULT_RESPONSE global baseline was corrected to 1/1/2, retaining the Field Operations Room effective override 1/2/2. Actual catalog-probe runtime output confirmed department fingerprint `ba31545886d7438d`.
 
-## Freshness and generated artifacts
+Later generated byte changes were reconciled separately: unchanged network/equipment semantic fingerprints and catalog headers; current department-manifest source/output hashes matched. Do not restore old timestamp-bearing outputs just to recover installation hashes.
 
-- The helper reads saved CSVs/manifest/JSON and existing catalog inputs; never exports or regenerates.
-- Status separates PK3 BUILT/NOT BUILT presence from Department export and Catalog vs JSON freshness.
-- A catalog CURRENT result alone does not establish saved-source freshness.
-- Missing/malformed/unreadable/changing inputs report explicitly rather than false-current; these cases have automated, not manual, coverage.
-- Five generated byte hashes changed after installation: network JSON, equipment JSON, department JSON, manifest, and PK3. Reconciliation found unchanged network/equipment stable semantic fingerprints and matching catalog headers; current department-manifest source/output hashes match.
-- Treat this as reconciled re-export evidence, not source corruption. Do not restore old generated bytes just to match installation-time hashes.
-- Current catalog ZScript SHA256: `16376AA9BF7FD202889061947745F34B5FD68B1429EB87ED5E40C1A68DBAB709`.
-- Current expected dump SHA256: `5059EB5E70858782A8EE50463353B4DB4F69EAFAD20D688373318724A483FAB6`.
-- Current department fingerprint: `ba31545886d7438d8538c5369049bebc88f47d634720bf0f3f8dc6eff1f3eaa7`.
-- The final v136 report records all eight current generated-output hashes and limits of the reconciliation. Later PK3 archive-entry integrity was not rerun during closeout.
+- Generated catalog SHA256: `16376AA9BF7FD202889061947745F34B5FD68B1429EB87ED5E40C1A68DBAB709`.
+- Expected dump SHA256: `5059EB5E70858782A8EE50463353B4DB4F69EAFAD20D688373318724A483FAB6`.
+- Full current artifact hashes and reconciliation limits are in the final v136 report. Later PK3 archive-entry integrity was not rerun in closeout.
 
-## Evidence pointers
+## Native persistence result
 
-- v136 evidence directory: `generated/_tests_tmp/v136_run_20261016_145259_483d9aba`.
+- Owner: `DoDASimulation`, `src/doda/DoDA_Simulation.cpp/.h`.
+- Save schema: 4; state includes people/locations/tasks/assignments, strategic minutes, next-ID counters. Native source hash: `298169A8418882D24390B0DE6B9A0F19E7459FBE3D7BBD66302B3F578DC1C9C4`.
+- Hooks: `src/g_game.cpp:2510` saves; `:2215` loads. New-campaign initialization is separate.
+- Completed-state log (start 15:48:50): save at 480 minutes, advance live state to 540, restore to 480 with five people/one task/one location/zero assignments; later 240-minute completed state loaded repeatedly. Completion had already released personnel/removed assignments.
+- Active-state log (start 15:59:30): save at 60 minutes/25 percent, advance to 120/50 percent, load twice to 60 minutes with two assignments; a subsequent 60-minute step returns to 120 minutes/50 percent, status 1.
+- Snapshot revision is refreshed on restore; do not require revision-token equality.
+- Mod POC automatically resumes stepping on MAP01 WorldLoaded; control this when interpreting later observations.
+
+These are user-run fixture-level runtime results, not a new engine build or exhaustive serialization certification. No complete save-payload/ID-by-ID comparison, invalid-save/migration matrix, or exact executable-to-HEAD proof is claimed. See the separate persistence report for source hashes and evidence boundaries.
+
+## Existing evidence pointers
+
+- v136 directory: `generated/_tests_tmp/v136_run_20261016_145259_483d9aba`.
 - Installed record SHA256: `86178779902FA922DE2675A9502642F84D3235CCDB7A5004AD3A7A5207A9E8FE`.
-- Existing finalized test-log SHA256: `EC9C9E5788326FA6E58B12B4DDDF1979D96112DD8BD9708A7E14821584AF91F2`, matched during closeout.
-- Preceding generated refresh record: `generated/_tests_tmp/foims_department_refresh_20261016_134751_1282b419/refresh_record.json`; SHA256 `9A9A5BAC25007F9C2C2BB61ACB7889CB6D1D1F8D094DE8F1E9D8C2243552A33D`.
-- Supplied game log `log-snapshot.txt` started 2026-10-16 13:52:55 and confirms current catalog fingerprint and staffing values at runtime.
-- Historical installed records may retain their original pending-manual field. Later acceptance is supplemental evidence, not a rewrite of those records.
+- Finalized test log SHA256: `EC9C9E5788326FA6E58B12B4DDDF1979D96112DD8BD9708A7E14821584AF91F2`.
+- Six-output refresh record SHA256: `9A9A5BAC25007F9C2C2BB61ACB7889CB6D1D1F8D094DE8F1E9D8C2243552A33D`.
+- Supplied game logs: catalog probe starts 13:52:55; completed persistence starts 15:48:50; active persistence starts 15:59:30, all on 2026-10-16. Duplicate filenames must be distinguished by log start/content.
 
-## Remaining boundaries
+## Remaining boundaries and next action
 
-- Workbench v136 manual gate: all three checks passed; status, repeated Refresh, validation behavior.
-- In-game catalog probe: passed for the supplied run. FOIMS-X visual facility/default/effective-staffing panes: still unconfirmed; do not conflate them with v136 GUI acceptance.
-- No new native-engine build, broad gameplay verification, or personnel/task save-load continuity is claimed. Interactive editor Save to Source/backup confirmation remains outside the prior draft-only checklists.
-- Replace stale current Project documents with these prepared versions, keeping one current handoff and one current checkpoint. They are not uploaded or saved into the repository automatically.
-- v136 report publication is separate and not performed by the assistant. Current v135 publication status is not established solely by the newer commit message. No implementation publication or Git synchronization is implied.
-- Preserve bytecode, authored data, and all existing work; no cleanup or installer replay.
-- Any next simulation work needs explicit scope and review of what already exists. Four inherited Enum wording strings remain cosmetic follow-ups, not a new task started here.
+The three old FOIMS-X visual-pane checks remain unconfirmed, separately from accepted Workbench GUI/persistence results. Interactive editor Save to Source/backup confirmation remains outside prior draft-only checklists. Existing incomplete-draft warnings and four cosmetic Enum wording leftovers were not fixed.
+
+Replace the stale current Project documents with these prepared versions; keep one current handoff and one current checkpoint. Neither local repository nor active Project is updated automatically. Report publication remains separately unperformed by the assistant; do not infer current remote publication from commit messages alone. Preserve saves, generated outputs, bytecode, uncommitted work, and both Git histories.
+
+Select and explicitly scope the next implementation goal. Do not replay old installers, add another serializer, rebuild the existing loop, or request another gameplay probe merely for this closeout.
