@@ -37,13 +37,19 @@ map MAP02 "FBI:DDA OFFICES - NYC"
     next = "MAP03"
 }
 
-map MAP03 "TULPA LOBBT"
+map MAP03 "TULPA LOBBY"
 {
     Sky1 = "SKY1"
     next = "MAP04"
 }
 
-map MAP04 "TULPA AMBUSH"
+map MAP04 "TULPA RAID"
+{
+    Sky1 = "SKY1"
+    next = "MAP05"
+}
+
+map MAP05 "CAVERN MOUTH"
 {
     Sky1 = "SKY1"
     next = "MAP01"
