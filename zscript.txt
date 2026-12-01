@@ -4,6 +4,8 @@
 
 version "2.4"
 
+#include "suitguy.zs"
+
 #region NativeBridge
 #include "DoDA/Native/DoDA.zs"
 #endregion

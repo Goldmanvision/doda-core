@@ -1,0 +1,29 @@
+class suitguy : Actor 
+{
+    Default
+    {
+        Radius 26;
+        Height 30;
+        Health 100;
+        ProjectilePassHeight -16;
+        Mass 1000;
+        +SOLID
+        +SHOOTABLE
+        +NOBLOOD
+        +NOFRICTIONBOUNCE
+        +ACTLIKEBRIDGE
+        }
+    States
+    {
+    Spawn:
+         0000 A -1;
+        Loop;
+    Death:
+        0000 A 1;
+        Stop;
+    }
+}
+
+
+
+
