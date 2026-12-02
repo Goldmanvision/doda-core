@@ -64,7 +64,7 @@ class ProgressionIdentityWiringTests(unittest.TestCase):
         self.assertTrue(result.valid, result.errors)
 
     def test_gui_validation_and_export_calls_present(self):
-        source = (WORK / "doda_content_gui.py").read_text(encoding="utf-8-sig")
+        source = (WORK / "doda_headless.py").read_text(encoding="utf-8-sig")
         tree = ast.parse(source)
         methods = {
             node.func.attr for node in ast.walk(tree)

@@ -16,6 +16,7 @@ import doda_export_freshness as fresh
 
 LIVE = Path(os.environ.get("DODA_V136_LIVE_MODULE", str(Path(fresh.__file__).resolve().parent)))
 GUI_SOURCE = Path(os.environ.get("DODA_V136_GUI_SOURCE", str(LIVE / "doda_content_gui.py")))
+HEADLESS_SOURCE = Path(os.environ.get("DODA_V136_HEADLESS_SOURCE", str(LIVE / "doda_headless.py")))
 ROOT = LIVE.parents[1]
 
 
@@ -29,6 +30,14 @@ def method(name, namespace):
     node = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == name)
     exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])),
                  str(GUI_SOURCE), "exec"), namespace)
+    return namespace[name], node
+
+
+def function(name, namespace):
+    tree = ast.parse(HEADLESS_SOURCE.read_text(encoding="utf-8-sig"))
+    node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])),
+                 str(HEADLESS_SOURCE), "exec"), namespace)
     return namespace[name], node
 
 
@@ -275,18 +284,21 @@ class GuiTests(Fixture):
     def rules(self):
         app = self.app()
         result = NS(valid=True, errors=[], warnings=[])
-        namespace = {
-            "APP_TITLE": "Workbench", "messagebox": NS(showinfo=Mock(), showerror=Mock()),
-            "network_editors_dirty": lambda _app: [],
-            "doda_export_freshness": fresh,
-        }
-        _, node = method("run_network_rules", dict(namespace))
+        namespace = {"doda_export_freshness": fresh}
+        _, node = function("validate_rules", dict(namespace))
         for item in ast.walk(node):
             if isinstance(item, ast.Name) and item.id.startswith("doda_") and item.id not in namespace:
                 namespace[item.id] = Mock()
         namespace["doda_network_rules"].Result.return_value = result
-        fn, _ = method("run_network_rules", namespace)
+        validate_fn, _ = function("validate_rules", namespace)
+        gui_namespace = {
+            "APP_TITLE": "Workbench", "messagebox": NS(showinfo=Mock(), showerror=Mock()),
+            "network_editors_dirty": lambda _app: [],
+            "doda_headless": NS(validate_rules=validate_fn),
+        }
+        fn, _ = method("run_network_rules", gui_namespace)
         self.assertTrue(fn(app, "validate", False))
+
         for name, obj in namespace.items():
             if name.startswith("doda_") and name != "doda_export_freshness":
                 obj.export.assert_not_called()

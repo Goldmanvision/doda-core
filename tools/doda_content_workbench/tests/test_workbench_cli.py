@@ -283,5 +283,18 @@ class DiffClassificationTests(unittest.TestCase):
         self.assertEqual(cli.classify_change(path, old, changed, {key}), "content-change")
 
 
+class GuiWrapperTests(unittest.TestCase):
+    def test_run_network_rules_only_delegates_to_headless(self):
+        import ast
+        tree = ast.parse((WORK / "doda_content_gui.py").read_text(encoding="utf-8-sig"))
+        node = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run_network_rules")
+        called = {(c.func.value.id, c.func.attr) for c in ast.walk(node)
+                  if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute)
+                  and isinstance(c.func.value, ast.Name)}
+        self.assertIn(("doda_headless", "export_rules"), called)
+        self.assertIn(("doda_headless", "validate_rules"), called)
+        self.assertEqual([n for n, _ in called if n.startswith("doda_") and n != "doda_headless"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

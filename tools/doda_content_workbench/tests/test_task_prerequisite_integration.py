@@ -2,6 +2,7 @@ import inspect
 import unittest
 import doda_content_gui as gui
 import doda_content_workbench as core
+import doda_headless as headless
 import doda_network_editor as editor
 import doda_page_registry as registry
 import doda_task_templates_editor as task_editor
@@ -41,7 +42,10 @@ class TaskPrerequisiteIntegrationTests(unittest.TestCase):
         self.assertIn('"task_prerequisites", "Task Prerequisites"', installer)
 
     def test_gui_validate_and_export_hooks(self):
-        source = inspect.getsource(gui.ContentWorkbenchApp.run_network_rules)
-        self.assertIn("doda_task_prerequisite_rules.export(self.project_root)", source)
+        wrapper = inspect.getsource(gui.ContentWorkbenchApp.run_network_rules)
+        self.assertIn("doda_headless.export_rules", wrapper)
+        self.assertIn("doda_headless.validate_rules", wrapper)
+        source = inspect.getsource(headless.export_rules) + inspect.getsource(headless.validate_rules)
+        self.assertIn("doda_task_prerequisite_rules.export(project_root)", source)
         self.assertIn("doda_task_prerequisite_rules.validate_prerequisites", source)
         self.assertIn("Task prerequisites exported:", source)

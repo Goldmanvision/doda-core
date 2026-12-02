@@ -86,11 +86,10 @@ class VehicleIntegrationTests(unittest.TestCase):
         self.assertEqual(tasks.FILES.count(vehicles.VEHICLE_TYPES_FILE), 1)
 
     def gui_method(self):
-        source = (W / "doda_content_gui.py").read_text(encoding="utf-8-sig")
-        tree = ast.parse(source)
-        node = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run_network_rules")
+        headless_tree = ast.parse((W / "doda_headless.py").read_text(encoding="utf-8-sig"))
+        gui_tree = ast.parse((W / "doda_content_gui.py").read_text(encoding="utf-8-sig"))
         namespace = {"network_editors_dirty": lambda app: [], "APP_TITLE": "Test", "messagebox": Mock()}
-        for n in tree.body:
+        for n in headless_tree.body:
             if isinstance(n, ast.Import):
                 for alias in n.names:
                     if alias.name.startswith("doda_"):
@@ -99,6 +98,12 @@ class VehicleIntegrationTests(unittest.TestCase):
                         namespace[alias.asname or alias.name] = module
         namespace["doda_network_rules"].Result = net.Result
         namespace["doda_zscript_catalog"].is_current.return_value = True
+        wanted = {"_quiet", "_absorb", "_announce", "validate_rules", "export_rules"}
+        helpers = [n for n in headless_tree.body if isinstance(n, ast.FunctionDef) and n.name in wanted]
+        exec(compile(ast.fix_missing_locations(ast.Module(body=helpers, type_ignores=[])), "headless-functions", "exec"), namespace)
+        namespace["doda_headless"] = SimpleNamespace(
+            validate_rules=namespace["validate_rules"], export_rules=namespace["export_rules"])
+        node = next(n for n in ast.walk(gui_tree) if isinstance(n, ast.FunctionDef) and n.name == "run_network_rules")
         exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])), "gui-method", "exec"), namespace)
         app = SimpleNamespace(project_root=self.root, log=Mock())
         return namespace["run_network_rules"], namespace, app

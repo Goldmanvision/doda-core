@@ -81,6 +81,7 @@ import doda_collection_model_rules
 import doda_evidence_instance_rules
 import doda_task_prerequisite_rules
 import doda_vehicle_rules
+import doda_headless
 
 
 APP_TITLE = "DoDA Content Workbench"
@@ -1656,6 +1657,10 @@ class ContentWorkbenchApp(tk.Tk):
     def run_network_rules(self, mode: str, announce: bool) -> bool:
         """Validate or export network/transfer rules in-process and log the result.
 
+        The validate and export logic lives in doda_headless so the command-line
+        interface runs the same code. This method keeps the dirty-draft note, the
+        Activity Log lines, the verdict and the dialogs.
+
         announce=False only raises a dialog on failure (used after the main
         validation/export so the user does not get two success dialogs).
         """
@@ -1664,157 +1669,9 @@ class ContentWorkbenchApp(tk.Tk):
             self.log("Network rules note: unsaved drafts are not included: " + ", ".join(dirty))
         try:
             if mode == "export":
-                if announce:
-                    self.log("Rules-only export reuses generated/data/department_content.json; "
-                             "use Export All to include saved facility/capability changes.")
-                result, out_path = doda_network_rules.export(self.project_root)
-                resource_result, resource_path = doda_resource_rules.export(self.project_root)
-                result.errors += resource_result.errors
-                result.warnings += resource_result.warnings
-                flow_result, flow_path = doda_task_flow_rules.export(self.project_root)
-                result.errors += flow_result.errors
-                result.warnings += flow_result.warnings
-                staffing_result, staffing_path = doda_task_staffing_rules.export(self.project_root)
-                result.errors += staffing_result.errors
-                result.warnings += staffing_result.warnings
-                collection_result, collection_path = doda_collection_rules.export(self.project_root)
-                result.errors += collection_result.errors
-                result.warnings += collection_result.warnings
-                collection_models_result, collection_models_path = doda_collection_model_rules.export(self.project_root)
-                result.errors += collection_models_result.errors
-                result.warnings += collection_models_result.warnings
-                evidence_result, evidence_path = doda_evidence_instance_rules.export(self.project_root)
-                result.errors += evidence_result.errors
-                result.warnings += evidence_result.warnings
-                prerequisite_result, prerequisite_path = doda_task_prerequisite_rules.export(self.project_root)
-                result.errors += prerequisite_result.errors
-                result.warnings += prerequisite_result.warnings
-                vehicle_result, vehicle_path = doda_vehicle_rules.export(self.project_root)
-                result.errors += vehicle_result.errors
-                result.warnings += vehicle_result.warnings
-                if vehicle_path is not None:
-                    self.log(f"Vehicle catalog exported: {vehicle_path}")
-                if prerequisite_path is not None:
-                    self.log(f"Task prerequisites exported: {prerequisite_path}")
-                if evidence_path is not None:
-                    self.log(f"Evidence type instances exported: {evidence_path}")
-                if collection_models_path is not None:
-                    self.log(f"Collection models exported: {collection_models_path}")
-                if collection_path is not None:
-                    self.log(f"Collection receptacles exported: {collection_path}")
-                if staffing_path is not None:
-                    self.log(f"Task staffing rules exported: {staffing_path}")
-                if flow_path is not None:
-                    self.log(f"Task resource flows exported: {flow_path}")
-                if resource_path is not None:
-                    self.log(f"Resource catalog exported: {resource_path}")
-                if result.valid:
-                    equipment_result, equipment_path = doda_equipment_rules.export(self.project_root)
-                    result.errors += equipment_result.errors
-                    result.warnings += equipment_result.warnings
-                    if equipment_path is not None:
-                        self.log(f"Equipment catalog exported: {equipment_path}")
-                    care_result, care_path = doda_care_rules.export(self.project_root)
-                    result.errors += care_result.errors
-                    result.warnings += care_result.warnings
-                    if care_path is not None:
-                        self.log(f"Care services catalog exported: {care_path}")
-                    condition_result, condition_path = doda_condition_rules.export(self.project_root)
-                    result.errors += condition_result.errors
-                    result.warnings += condition_result.warnings
-                    if condition_path is not None:
-                        self.log(f"Personnel conditions catalog exported: {condition_path}")
-                    attribute_result, attribute_path = doda_agent_attribute_rules.export(self.project_root)
-                    result.errors += attribute_result.errors
-                    result.warnings += attribute_result.warnings
-                    if attribute_path is not None:
-                        self.log(f"Personnel traits/training catalog exported: {attribute_path}")
-                    pcare_result, pcare_path = doda_personal_care_rules.export(self.project_root)
-                    result.errors += pcare_result.errors
-                    result.warnings += pcare_result.warnings
-                    if pcare_path is not None:
-                        self.log(f"Personal-care catalog exported: {pcare_path}")
-                    time_result, time_path = doda_time_rules.export(self.project_root)
-                    result.errors += time_result.errors
-                    result.warnings += time_result.warnings
-                    if time_path is not None:
-                        self.log(f"Time settings catalog exported: {time_path}")
-                    rc_result, rc_path = doda_recreation_content_rules.export(self.project_root)
-                    result.errors += rc_result.errors
-                    result.warnings += rc_result.warnings
-                    if rc_path is not None:
-                        self.log(f"Recreation content catalog exported: {rc_path}")
-                    sobriety_result, sobriety_path = doda_sobriety_rules.export(self.project_root)
-                    result.errors += sobriety_result.errors
-                    result.warnings += sobriety_result.warnings
-                    if sobriety_path is not None:
-                        self.log(f"Sobriety catalog exported: {sobriety_path}")
-                    territory_result, territory_path = doda_territory_rules.export(self.project_root)
-                    result.errors += territory_result.errors
-                    result.warnings += territory_result.warnings
-                    if territory_path is not None:
-                        self.log(f"Territory catalog exported: {territory_path}")
-                    weapon_result, weapon_path = doda_weapon_rules.export(self.project_root)
-                    result.errors += weapon_result.errors
-                    result.warnings += weapon_result.warnings
-                    if weapon_path is not None:
-                        self.log(f"Weapon catalog exported: {weapon_path}")
-                    input_result, input_path = doda_input_rules.export(self.project_root)
-                    result.errors += input_result.errors
-                    result.warnings += input_result.warnings
-                    if input_path is not None:
-                        self.log(f"Input binding catalog exported: {input_path}")
-                    hostile_result, hostile_path = doda_hostile_rules.export(self.project_root)
-                    result.errors += hostile_result.errors
-                    result.warnings += hostile_result.warnings
-                    if hostile_path is not None:
-                        self.log(f"Hostile catalog exported: {hostile_path}")
-                    identity_result, identity_path = doda_progression_identity_rules.export(self.project_root)
-                    result.errors += identity_result.errors
-                    result.warnings += identity_result.warnings
-                    if identity_path is not None:
-                        self.log(f"Progression identity catalog exported: {identity_path}")
-                    mission_result, mission_path = doda_authored_mission_rules.export(self.project_root)
-                    result.errors += mission_result.errors
-                    result.warnings += mission_result.warnings
-                    if mission_path is not None:
-                        self.log(f"Authored mission catalog exported: {mission_path}")
-                    if (equipment_result.valid and care_result.valid and condition_result.valid
-                            and attribute_result.valid and pcare_result.valid and time_result.valid and rc_result.valid):
-                        catalog_path, catalog_sha, included = doda_zscript_catalog.generate(self.project_root)
-                        self.log(f"ZScript catalog regenerated: {catalog_path} sha256 {catalog_sha[:16]}")
-                        if not included:
-                            result.warnings.append("zscript.txt does not include DoDA/Generated/WorkbenchCatalog.zs")
+                result, out_path = doda_headless.export_rules(self.project_root, self.log, announce)
             else:
-                result = doda_network_rules.Result()
-                doda_network_rules.validate_contract(result)
-                doda_network_rules.validate_network(self.project_root, result)
-                doda_equipment_rules.validate_equipment(self.project_root, result)
-                doda_care_rules.validate_care(self.project_root, result)
-                doda_condition_rules.validate_conditions(self.project_root, result)
-                doda_agent_attribute_rules.validate_attributes(self.project_root, result)
-                doda_personal_care_rules.validate_personal_care(self.project_root, result)
-                doda_time_rules.validate_time_settings(self.project_root, result)
-                doda_recreation_content_rules.validate_recreation_content(self.project_root, result)
-                doda_sobriety_rules.validate_sobriety(self.project_root, result)
-                doda_territory_rules.validate_territory(self.project_root, result)
-                doda_weapon_rules.validate_weapons(self.project_root, result)
-                doda_input_rules.validate_inputs(self.project_root, result)
-                doda_hostile_rules.validate_hostiles(self.project_root, result)
-                doda_progression_identity_rules.validate_identities(self.project_root, result)
-                doda_authored_mission_rules.validate_authored_missions(self.project_root, result)
-                doda_resource_rules.validate_resources(self.project_root, result)
-                doda_task_flow_rules.validate_flows(self.project_root, result)
-                doda_task_staffing_rules.validate_staffing(self.project_root, result)
-                doda_collection_rules.validate_collection(self.project_root, result)
-                doda_collection_model_rules.validate_models(self.project_root, result)
-                doda_evidence_instance_rules.validate_instances(self.project_root, result)
-                doda_task_prerequisite_rules.validate_prerequisites(self.project_root, result)
-                doda_vehicle_rules.validate_vehicles(self.project_root, result)
-                if result.valid:
-                    result.warnings.extend(
-                        doda_export_freshness.inspect_freshness(self.project_root).warnings
-                    )
+                result = doda_headless.validate_rules(self.project_root, self.log)
                 out_path = None
         except Exception as error:
             self.log(f"Network rules {mode} error: {error}")

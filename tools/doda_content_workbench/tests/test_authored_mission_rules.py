@@ -177,7 +177,7 @@ class AuthoredMissionTests(unittest.TestCase):
         self.assertFalse(gate["isCampaignEligibilityResult"])
 
     def test_gui_calls_present(self):
-        tree = ast.parse((WORK / "doda_content_gui.py").read_text(encoding="utf-8-sig"))
+        tree = ast.parse((WORK / "doda_headless.py").read_text(encoding="utf-8-sig"))
         methods = {
             node.func.attr for node in ast.walk(tree)
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
