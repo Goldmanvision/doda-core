@@ -27,6 +27,7 @@ import doda_sobriety_rules as sobriety_rules
 import doda_territory_rules as territory_rules
 import doda_congressional_support_rules as congressional_support_rules
 import doda_weapon_rules as weapon_rules
+import doda_input_rules as input_rules
 import doda_hostile_rules as hostile_rules
 import doda_progression_identity_rules as progression_identity_rules
 import doda_authored_mission_rules as authored_mission_rules
@@ -50,6 +51,7 @@ GROUP_ORDER = (
     "Territory and Missions",
     "Personnel and Care",
     "Equipment",
+    "Player Data",
     "Network and Transfers",
     "Content",
     "Administration",
@@ -115,7 +117,6 @@ PAGES: tuple[PageSpec, ...] = (
     PageSpec("mission_tiers", "Territory and Missions", "Mission Tiers", "Mission Tiers", ("mission_tiers",)),
     PageSpec("map_formats", "Territory and Missions", "Map Formats", "Map Formats", ("map_formats",)),
     PageSpec("maps", "Territory and Missions", "Maps", "Maps", ("maps",)),
-    PageSpec("weapons", "Territory and Missions", "Weapons", "Weapons", ("weapons",)),
     PageSpec("hostiles", "Territory and Missions", "Hostiles", "Hostiles", ("hostiles",)),
     PageSpec("upgrades", "Territory and Missions", "Upgrades", "Upgrades", ("upgrades",)),
     PageSpec("plot_milestones", "Territory and Missions", "Plot Milestones", "Plot Milestones", ("plot_milestones",)),
@@ -132,6 +133,9 @@ PAGES: tuple[PageSpec, ...] = (
     PageSpec("equipment_families", "Equipment", "Equipment Families", "Equipment Families",
              ("equipment_families",)),
     PageSpec("equipment_models", "Equipment", "Equipment Models", "Equipment Models", ("equipment_models",)),
+    PageSpec("weapons", "Equipment", "Weapons", "Weapons", ("weapons",)),
+    PageSpec("input_actions", "Player Data", "Input Actions", "Input Actions", ("input_actions",)),
+    PageSpec("input_bindings", "Player Data", "Input Bindings", "Input Bindings", ("input_bindings",)),
     PageSpec("network_tiers", "Network and Transfers", "Network Tiers", "Network Tiers", ("network_tiers",)),
     PageSpec("network_hardware", "Network and Transfers", "Modems and Routers", "Modems and Routers",
              ("network_hardware_models",)),
@@ -497,6 +501,31 @@ TABLE_METADATA: dict[str, TableSpec] = {
             FieldSpec("fire_modes", "Fire Modes (separate with ;, in cycle order)", required=False),
             FieldSpec("default_fire_mode", "Default Fire Mode", kind="choice", choices=weapon_rules.FIRE_MODES, required=False),
             FieldSpec("burst_rounds", "Burst Rounds", kind="int", required=False),
+            FieldSpec("source_reference", "Source Reference", required=False),
+            FieldSpec("description", "Description", required=False, multiline=True),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "input_actions": TableSpec(
+        "input_actions", input_rules.ACTIONS_FILE, "action_id", (
+            FieldSpec("action_id", "Action ID"),
+            FieldSpec("display_name", "Display Name"),
+            FieldSpec("context", "Context", kind="choice", choices=input_rules.CONTEXTS),
+            FieldSpec("required", "Required", kind="bool"),
+            FieldSpec("source_reference", "Source Reference", required=False),
+            FieldSpec("description", "Description", required=False, multiline=True),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "input_bindings": TableSpec(
+        "input_bindings", input_rules.BINDINGS_FILE, "binding_id", (
+            FieldSpec("binding_id", "Binding ID"),
+            FieldSpec("action_id", "Action", kind="ref", ref_table="input_actions"),
+            FieldSpec("key", "Key", required=False),
+            FieldSpec("trigger_type", "Trigger", kind="choice", choices=input_rules.TRIGGERS),
+            FieldSpec("tap_ms", "Tap (ms)", kind="int", required=False),
+            FieldSpec("hold_ms", "Hold (ms)", kind="int", required=False),
+            FieldSpec("double_tap_ms", "Double Tap (ms)", kind="int", required=False),
             FieldSpec("source_reference", "Source Reference", required=False),
             FieldSpec("description", "Description", required=False, multiline=True),
             FieldSpec("sort_order", "Sort Order", kind="int"),
@@ -1048,6 +1077,10 @@ def check_registry() -> list[str]:
         problems.append("book_titles metadata columns differ from validator")
     if TABLE_METADATA["time_settings"].columns != time_rules.SETTING_COLUMNS:
         problems.append("time_settings metadata columns differ from validator")
+    if TABLE_METADATA["input_actions"].columns != input_rules.ACTION_COLUMNS:
+        problems.append("input_actions metadata columns differ from validator")
+    if TABLE_METADATA["input_bindings"].columns != input_rules.BINDING_COLUMNS:
+        problems.append("input_bindings metadata columns differ from validator")
     for spec in TABLE_METADATA.values():
         for k in spec.key_columns:
             if k not in spec.columns:

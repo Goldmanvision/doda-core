@@ -1,0 +1,10 @@
+binding_id,action_id,key,trigger_type,tap_ms,hold_ms,double_tap_ms,source_reference,description,sort_order,active
+BND_R_TAP_RELOAD,ACT_RELOAD,R,ON_TAP,250,,,Owner decision 2026-12-02,Tap duration is a 250 ms placeholder.,10,true
+BND_R_HOLD_RACK,ACT_RACK,R,ON_HOLD,,250,,Owner decision 2026-12-02,Hold duration is a 250 ms placeholder.,20,true
+BND_V_TAP_SWAP_HANDS,ACT_SWAP_HANDS,V,ON_TAP,250,,,Owner decision 2026-12-02,Tap duration is a 250 ms placeholder.,30,true
+BND_V_HOLD_AIM_AKIMBO,ACT_AIM_AKIMBO,V,ON_HOLD,,250,,Owner decision 2026-12-02,Hold duration is a 250 ms placeholder.,40,true
+BND_V_TAP_SINGLE,ACT_V_TAP_SINGLE,V,ON_TAP,250,,,Owner decision 2026-12-02,Tap duration is a 250 ms placeholder.,50,true
+BND_C_FIRE_MODE,ACT_FIRE_MODE,C,ON_PRESS,,,,Owner decision 2026-12-02,C changes fire mode on multi-mode weapons.,60,true
+BND_4_TAP_SECONDARY,ACT_SECONDARY,4,ON_TAP,250,,,Owner decision 2026-12-02,"Inactive: tap on the active hand is an inference, not confirmed. Tap duration is a 250 ms placeholder.",70,false
+BND_4_HOLD_SECONDARY_LEFT,ACT_SECONDARY_LEFT,4,ON_HOLD,,250,,Owner decision 2026-12-02,Hold duration is a 250 ms placeholder.,80,true
+BND_LEAN_SWITCH_HAND,ACT_LEAN_SWITCH_HAND,,ON_PRESS,,,,Owner decision 2026-12-02,Inactive: the lean key is not recorded.,90,false

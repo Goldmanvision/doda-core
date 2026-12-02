@@ -67,6 +67,7 @@ import doda_recreation_content_rules
 import doda_sobriety_rules
 import doda_territory_rules
 import doda_weapon_rules
+import doda_input_rules
 import doda_hostile_rules
 import doda_progression_identity_rules
 import doda_authored_mission_rules
@@ -1758,6 +1759,11 @@ class ContentWorkbenchApp(tk.Tk):
                     result.warnings += weapon_result.warnings
                     if weapon_path is not None:
                         self.log(f"Weapon catalog exported: {weapon_path}")
+                    input_result, input_path = doda_input_rules.export(self.project_root)
+                    result.errors += input_result.errors
+                    result.warnings += input_result.warnings
+                    if input_path is not None:
+                        self.log(f"Input binding catalog exported: {input_path}")
                     hostile_result, hostile_path = doda_hostile_rules.export(self.project_root)
                     result.errors += hostile_result.errors
                     result.warnings += hostile_result.warnings
@@ -1793,6 +1799,7 @@ class ContentWorkbenchApp(tk.Tk):
                 doda_sobriety_rules.validate_sobriety(self.project_root, result)
                 doda_territory_rules.validate_territory(self.project_root, result)
                 doda_weapon_rules.validate_weapons(self.project_root, result)
+                doda_input_rules.validate_inputs(self.project_root, result)
                 doda_hostile_rules.validate_hostiles(self.project_root, result)
                 doda_progression_identity_rules.validate_identities(self.project_root, result)
                 doda_authored_mission_rules.validate_authored_missions(self.project_root, result)
