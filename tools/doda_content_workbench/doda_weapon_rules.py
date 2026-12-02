@@ -14,11 +14,12 @@ from pathlib import Path
 
 import doda_network_rules as net
 
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.2.0"
 WEAPONS_FILE = "weapons.csv"
-WEAPON_COLUMNS = ["weapon_id", "display_name", "weapon_type", "engine_class", "tags", "source_reference",
-                  "description", "sort_order", "active"]
+WEAPON_COLUMNS = ["weapon_id", "display_name", "weapon_type", "engine_class", "tags", "fire_modes",
+                  "default_fire_mode", "burst_rounds", "source_reference", "description", "sort_order", "active"]
 WEAPON_TYPES = ("PISTOL", "SHOTGUN", "SMG", "ASSAULT_RIFLE")
+FIRE_MODES = ("SEMI", "BURST", "AUTO")
 CLASS_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 TAG_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 RULES = {"sharedBy": ["PLAYER", "AGENTS", "HOSTILES"],
@@ -61,8 +62,31 @@ def validate_weapons(root, res):
                 res.errors.append(f"{ctx}: tags must be uppercase words separated by ';' (got '{t}')")
         if len(set(tags)) != len(tags):
             res.errors.append(f"{ctx}: tags has repeats")
+        modes = [m.strip().upper() for m in r["fire_modes"].split(";") if m.strip()]
+        for m in modes:
+            if m not in FIRE_MODES:
+                res.errors.append(f"{ctx}: fire_modes must be from {', '.join(FIRE_MODES)} separated by ';' (got '{m}')")
+        if len(set(modes)) != len(modes):
+            res.errors.append(f"{ctx}: fire_modes has repeats")
+        default_mode = r["default_fire_mode"].upper()
+        if default_mode and not modes:
+            res.errors.append(f"{ctx}: default_fire_mode requires fire_modes")
+        elif default_mode and default_mode not in modes:
+            res.errors.append(f"{ctx}: default_fire_mode '{default_mode}' is not listed in fire_modes")
+        burst_raw = r["burst_rounds"]
+        burst = None
+        if burst_raw:
+            burst = net._int(burst_raw, ctx, "burst_rounds", res)
+            if burst is not None and burst < 1:
+                res.errors.append(f"{ctx}: burst_rounds must be a positive whole number")
+            if "BURST" not in modes:
+                res.errors.append(f"{ctx}: burst_rounds requires BURST in fire_modes")
+        elif "BURST" in modes:
+            res.errors.append(f"{ctx}: burst_rounds is required when BURST is listed")
         items.append({"weaponId": wid, "displayName": r["display_name"], "weaponType": wtype,
-                      "engineClass": ec or None, "tags": tags, "sourceReference": r["source_reference"] or None,
+                      "engineClass": ec or None, "tags": tags, "fireModes": modes,
+                      "defaultFireMode": default_mode or (modes[0] if modes else None), "burstRounds": burst,
+                      "sourceReference": r["source_reference"] or None,
                       "description": r["description"],
                       "sortOrder": net._int(r["sort_order"], ctx, "sort_order", res), "active": active})
     return {"weapons": sorted(items, key=lambda x: (x["sortOrder"] or 0, x["weaponId"]))}

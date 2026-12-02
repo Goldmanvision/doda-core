@@ -1,7 +1,7 @@
 {
   "schema": "doda.weapon_catalog",
-  "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-10-16T18:56:18.889979+00:00",
+  "toolVersion": "0.2.0",
+  "generatedAtUtc": "2026-12-02T01:26:04.346348+00:00",
   "weapons": [
     {
       "weaponId": "WPN_BERETTA_M92",
@@ -9,6 +9,9 @@
       "weaponType": "PISTOL",
       "engineClass": null,
       "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
       "sourceReference": "User decision 2026-10-08 (TERR-09)",
       "description": "Engine class blank until supplied.",
       "sortOrder": 10,
@@ -20,6 +23,9 @@
       "weaponType": "SHOTGUN",
       "engineClass": null,
       "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
       "sourceReference": "User decision 2026-10-08 (TERR-09)",
       "description": "Engine class blank until supplied.",
       "sortOrder": 20,
@@ -33,6 +39,13 @@
       "tags": [
         "SUPPRESSED"
       ],
+      "fireModes": [
+        "SEMI",
+        "BURST",
+        "AUTO"
+      ],
+      "defaultFireMode": "SEMI",
+      "burstRounds": 3,
       "sourceReference": "User decision 2026-10-08 (TERR-09)",
       "description": "Engine class blank until supplied.",
       "sortOrder": 30,

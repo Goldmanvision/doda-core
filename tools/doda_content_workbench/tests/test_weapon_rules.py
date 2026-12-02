@@ -13,8 +13,9 @@ import doda_network_rules as net
 import doda_weapon_rules as wpn
 
 
-def _w(wid, wtype="PISTOL", ec="", tags="", order=10, active="false"):
+def _w(wid, wtype="PISTOL", ec="", tags="", order=10, active="false", fire_modes="", default="", burst=""):
     return {"weapon_id": wid, "display_name": wid, "weapon_type": wtype, "engine_class": ec, "tags": tags,
+            "fire_modes": fire_modes, "default_fire_mode": default, "burst_rounds": burst,
             "source_reference": "test", "description": "", "sort_order": str(order), "active": active}
 
 
@@ -72,6 +73,42 @@ class WeaponTests(unittest.TestCase):
         res, _ = self.run_rows([_w("A", active="true")])
         self.assertEqual(res.errors, [])
         self.assertTrue(any("no engine_class yet" in x for x in res.warnings))
+
+    def test_fire_modes_valid(self):
+        res, data = self.run_rows([_w("A", "SMG", fire_modes="SEMI;BURST;AUTO", default="SEMI", burst="3"), _w("B", order=20)])
+        self.assertEqual(res.errors, [])
+        first, second = data["weapons"]
+        self.assertEqual(first["fireModes"], ["SEMI", "BURST", "AUTO"])
+        self.assertEqual(first["defaultFireMode"], "SEMI")
+        self.assertEqual(first["burstRounds"], 3)
+        self.assertEqual(second["fireModes"], [])
+        self.assertIsNone(second["defaultFireMode"])
+        self.assertIsNone(second["burstRounds"])
+
+    def test_default_fire_mode_is_first_listed_when_blank(self):
+        res, data = self.run_rows([_w("A", fire_modes="AUTO;SEMI")])
+        self.assertEqual(res.errors, [])
+        self.assertEqual(data["weapons"][0]["defaultFireMode"], "AUTO")
+
+    def test_fire_mode_errors(self):
+        res, _ = self.run_rows([_w("A", fire_modes="SEMI;LASER")])
+        self.assertTrue(self.has(res, "fire_modes must be from"))
+        res, _ = self.run_rows([_w("A", fire_modes="SEMI;SEMI")])
+        self.assertTrue(self.has(res, "fire_modes has repeats"))
+        res, _ = self.run_rows([_w("A", default="SEMI")])
+        self.assertTrue(self.has(res, "default_fire_mode requires fire_modes"))
+        res, _ = self.run_rows([_w("A", fire_modes="SEMI", default="AUTO")])
+        self.assertTrue(self.has(res, "is not listed in fire_modes"))
+
+    def test_burst_rounds_rules(self):
+        res, _ = self.run_rows([_w("A", fire_modes="SEMI;BURST")])
+        self.assertTrue(self.has(res, "burst_rounds is required when BURST is listed"))
+        res, _ = self.run_rows([_w("A", fire_modes="SEMI", burst="3")])
+        self.assertTrue(self.has(res, "burst_rounds requires BURST"))
+        res, _ = self.run_rows([_w("A", fire_modes="BURST", burst="0")])
+        self.assertTrue(self.has(res, "positive whole number"))
+        res, _ = self.run_rows([_w("A", fire_modes="BURST", burst="x")])
+        self.assertTrue(self.has(res, "must be an integer"))
 
     def test_export_not_runtime(self):
         res, out = wpn.export(self.make_root([_w("A")]))
