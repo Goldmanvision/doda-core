@@ -6,10 +6,12 @@ gameinfo
 {
     PlayerClasses = "FieldAgent"
     StatusBarClass = "DoDAHUD"
-    AddEventHandlers = "DoDAMissionDirector", "DoDAAimInput", "MP5ModeHandler", "DoDABackgroundSimPOC", "DoDAFOIMSXSessionController", "DoDAFOIMSXDirectoryRenderer", "DoDALocationMaterializationProof", "DoDAAkimboInputHandler"
+    AddEventHandlers = "DoDAMissionDirector", "DoDAAimInput", "MP5ModeHandler", "DoDABackgroundSimPOC", "DoDAFOIMSXSessionController", "DoDAFOIMSXDirectoryRenderer", "DoDALocationMaterializationProof", "DoDAAkimboInputHandler", "DoDAWorkbenchCatalogProbe"
     TitlePage = "DODABG3"
     CreditPage = "DODABG1"
 }
+
+
 
 DoomEdNums
 {
@@ -23,6 +25,7 @@ DoomEdNums
     9308 = "DoDAB92Left"
     9309 = "DoDAShotgun"
     9401 = "DoDAMP5KSD"
+	11001 = "suitguy"
 }
 
 map MAP01 "FBI:DDA GARAGE - NYC"
@@ -37,20 +40,21 @@ map MAP02 "FBI:DDA OFFICES - NYC"
     next = "MAP03"
 }
 
-map MAP03 "TULPA LOBBT"
+map MAP03 "TULPA LOBBY"
 {
     Sky1 = "SKY1"
     next = "MAP04"
 }
 
-map MAP04 "TULPA AMBUSH"
+map MAP04 "TULPA RAID"
 {
     Sky1 = "SKY1"
     next = "MAP05"
 }
 
-map MAP05 "ON-SITE FORENSICS"
+map MAP05 "CAVERN MOUTH"
 {
     Sky1 = "SKY1"
     next = "MAP01"
 }
+

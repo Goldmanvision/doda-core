@@ -222,6 +222,22 @@ After an implementation task, report:
 - `git status --short`;
 - `git diff --stat`.
 
+### Content Workbench tests
+
+The Content Workbench in `tools/doda_content_workbench` is Python tooling,
+separate from the GZDoom package. Its unit tests are Workbench validation
+only. They are not GZDoom parser, map-load, or gameplay evidence and must
+be labeled as Workbench test evidence in reports.
+
+Run the full suite from `tools/doda_content_workbench`:
+
+`python -B -m unittest discover -s tests -p "test_*.py"`
+
+The command-line interface (`doda_workbench_cli.py`) is documented in
+`tools/doda_content_workbench/README.md`. `export-all` rewrites files under
+`generated/` and `build/`, so run it only when the current task permits
+editing those files.
+
 ## Terminal execution authority
 
 For every explicitly approved task, agents are pre-authorized to run all

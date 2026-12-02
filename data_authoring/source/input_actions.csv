@@ -1,0 +1,10 @@
+action_id,display_name,context,required,source_reference,description,sort_order,active
+ACT_RELOAD,Reload,ANY,true,Owner decision 2026-12-02,Reload the current weapon. R reloads on tap.,10,true
+ACT_RACK,Rack weapon,ANY,false,Owner decision 2026-12-02,"Rack the weapon by hand. Hold R pulls back and release pushes forward. Applies to pistols and to weapons not racked after every shot, including the MP5kSD.",20,true
+ACT_SWAP_HANDS,Swap hands (Akimbo),AKIMBO,false,Owner decision 2026-12-02,Swap the Akimbo hands. V tap.,30,true
+ACT_AIM_AKIMBO,Aim (Akimbo),AKIMBO,false,Owner decision 2026-12-02,Aim while in Akimbo. V hold.,40,true
+ACT_V_TAP_SINGLE,V tap (single weapon),SINGLE_WEAPON,false,Owner decision 2026-12-02,Single-weapon V tap. Racks weapons that rack after every shot (press pulls back and release pushes forward). With a single pistol it swaps hand or shoulder. There is no hold action in single-weapon mode.,50,true
+ACT_FIRE_MODE,Change fire mode,ANY,false,Owner decision 2026-12-02,Change fire mode on multi-mode weapons with C. Akimbo per-hand behavior is open.,60,true
+ACT_SECONDARY,Secondary weapon action,ANY,false,Owner decision 2026-12-02,"Key 4 secondary action such as canted sights, laser or flashlight, grip, classic ADS or fire mode. Tap on the active hand is an inference, not confirmed.",70,true
+ACT_SECONDARY_LEFT,Left-hand secondary action (Akimbo),AKIMBO,false,Owner decision 2026-12-02,Hold 4 in Akimbo invokes the left-hand secondary action.,80,true
+ACT_LEAN_SWITCH_HAND,Lean switches hand (single weapon),SINGLE_WEAPON,false,Owner decision 2026-12-02,Leaning switches the single-weapon hand. The lean key is not recorded.,90,true
