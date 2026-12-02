@@ -1,0 +1,235 @@
+{
+  "schema": "doda.input_binding_catalog",
+  "toolVersion": "0.2.0",
+  "generatedAtUtc": "2026-12-02T18:32:49.839667+00:00",
+  "actions": [
+    {
+      "actionId": "ACT_RELOAD",
+      "displayName": "Reload",
+      "context": "ANY",
+      "required": true,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Reload the current weapon. R reloads on tap.",
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "actionId": "ACT_RACK",
+      "displayName": "Rack weapon",
+      "context": "ANY",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Rack the weapon by hand. Hold R pulls back and release pushes forward. Applies to pistols and to weapons not racked after every shot, including the MP5kSD.",
+      "sortOrder": 20,
+      "active": true
+    },
+    {
+      "actionId": "ACT_SWAP_HANDS",
+      "displayName": "Swap hands (Akimbo)",
+      "context": "AKIMBO",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Swap the Akimbo hands. V tap.",
+      "sortOrder": 30,
+      "active": true
+    },
+    {
+      "actionId": "ACT_AIM_AKIMBO",
+      "displayName": "Aim (Akimbo)",
+      "context": "AKIMBO",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Aim while in Akimbo. V hold.",
+      "sortOrder": 40,
+      "active": true
+    },
+    {
+      "actionId": "ACT_V_TAP_SINGLE",
+      "displayName": "V tap (single weapon)",
+      "context": "SINGLE_WEAPON",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Single-weapon V tap. Racks weapons that rack after every shot (press pulls back and release pushes forward). With a single pistol it swaps hand or shoulder. There is no hold action in single-weapon mode.",
+      "sortOrder": 50,
+      "active": true
+    },
+    {
+      "actionId": "ACT_FIRE_MODE",
+      "displayName": "Change fire mode",
+      "context": "ANY",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Change fire mode on multi-mode weapons with C. Akimbo per-hand behavior is open.",
+      "sortOrder": 60,
+      "active": true
+    },
+    {
+      "actionId": "ACT_SECONDARY",
+      "displayName": "Secondary weapon action",
+      "context": "ANY",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Key 4 secondary action such as canted sights, laser or flashlight, grip, classic ADS or fire mode. Tap on the active hand is an inference, not confirmed.",
+      "sortOrder": 70,
+      "active": true
+    },
+    {
+      "actionId": "ACT_SECONDARY_LEFT",
+      "displayName": "Left-hand secondary action (Akimbo)",
+      "context": "AKIMBO",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Hold 4 in Akimbo invokes the left-hand secondary action.",
+      "sortOrder": 80,
+      "active": true
+    },
+    {
+      "actionId": "ACT_LEAN_SWITCH_HAND",
+      "displayName": "Lean switches hand (single weapon)",
+      "context": "SINGLE_WEAPON",
+      "required": false,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Leaning switches the single-weapon hand. The lean key is not recorded.",
+      "sortOrder": 90,
+      "active": true
+    }
+  ],
+  "bindings": [
+    {
+      "bindingId": "BND_R_TAP_RELOAD",
+      "actionId": "ACT_RELOAD",
+      "key": "R",
+      "triggerType": "ON_TAP",
+      "tapMs": 250,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Tap duration is a 250 ms placeholder.",
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "bindingId": "BND_R_HOLD_RACK",
+      "actionId": "ACT_RACK",
+      "key": "R",
+      "triggerType": "ON_HOLD",
+      "tapMs": null,
+      "holdMs": 250,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Hold duration is a 250 ms placeholder.",
+      "sortOrder": 20,
+      "active": true
+    },
+    {
+      "bindingId": "BND_V_TAP_SWAP_HANDS",
+      "actionId": "ACT_SWAP_HANDS",
+      "key": "V",
+      "triggerType": "ON_TAP",
+      "tapMs": 250,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Tap duration is a 250 ms placeholder.",
+      "sortOrder": 30,
+      "active": true
+    },
+    {
+      "bindingId": "BND_V_HOLD_AIM_AKIMBO",
+      "actionId": "ACT_AIM_AKIMBO",
+      "key": "V",
+      "triggerType": "ON_HOLD",
+      "tapMs": null,
+      "holdMs": 250,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Hold duration is a 250 ms placeholder.",
+      "sortOrder": 40,
+      "active": true
+    },
+    {
+      "bindingId": "BND_V_TAP_SINGLE",
+      "actionId": "ACT_V_TAP_SINGLE",
+      "key": "V",
+      "triggerType": "ON_TAP",
+      "tapMs": 250,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Tap duration is a 250 ms placeholder.",
+      "sortOrder": 50,
+      "active": true
+    },
+    {
+      "bindingId": "BND_C_FIRE_MODE",
+      "actionId": "ACT_FIRE_MODE",
+      "key": "C",
+      "triggerType": "ON_PRESS",
+      "tapMs": null,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "C changes fire mode on multi-mode weapons.",
+      "sortOrder": 60,
+      "active": true
+    },
+    {
+      "bindingId": "BND_4_TAP_SECONDARY",
+      "actionId": "ACT_SECONDARY",
+      "key": "4",
+      "triggerType": "ON_TAP",
+      "tapMs": 250,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Inactive: tap on the active hand is an inference, not confirmed. Tap duration is a 250 ms placeholder.",
+      "sortOrder": 70,
+      "active": false
+    },
+    {
+      "bindingId": "BND_4_HOLD_SECONDARY_LEFT",
+      "actionId": "ACT_SECONDARY_LEFT",
+      "key": "4",
+      "triggerType": "ON_HOLD",
+      "tapMs": null,
+      "holdMs": 250,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Hold duration is a 250 ms placeholder.",
+      "sortOrder": 80,
+      "active": true
+    },
+    {
+      "bindingId": "BND_LEAN_SWITCH_HAND",
+      "actionId": "ACT_LEAN_SWITCH_HAND",
+      "key": null,
+      "triggerType": "ON_PRESS",
+      "tapMs": null,
+      "holdMs": null,
+      "doubleTapMs": null,
+      "sourceReference": "Owner decision 2026-12-02",
+      "description": "Inactive: the lean key is not recorded.",
+      "sortOrder": 90,
+      "active": false
+    }
+  ],
+  "contexts": [
+    "ANY",
+    "SINGLE_WEAPON",
+    "AKIMBO"
+  ],
+  "triggers": [
+    "ON_PRESS",
+    "ON_RELEASE",
+    "ON_TAP",
+    "ON_HOLD",
+    "ON_DOUBLE_TAP"
+  ],
+  "openItems": {
+    "INP-OPEN-01": "Tap, hold and double-tap durations (250 ms) are placeholders, not owner decisions.",
+    "INP-OPEN-02": "Akimbo per-hand fire mode behavior and the status of the legacy B key.",
+    "INP-OPEN-03": "Tap on key 4 for the active hand, the lean key, TAPLINE equipment handling and the legacy key 1 holster."
+  },
+  "authoringOnly": true,
+  "runtimeImplemented": false
+}
