@@ -17,12 +17,16 @@ import doda_network_rules as net
 import doda_territory_rules as terr
 import doda_weapon_rules as wpn
 
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.2.0"
 HOSTILES_FILE = "hostiles.csv"
-HOSTILE_COLUMNS = ["hostile_id", "display_name", "engine_class", "weapon_id", "tier_id", "authored_only",
+HOSTILE_COLUMNS = ["hostile_id", "display_name", "engine_class", "weapon_id", "tier_id", "cultist_class", "cultist_variant", "authored_only",
                    "placeholder", "source_reference", "description", "sort_order", "active"]
 CLASS_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-RULES = {"sharedWeaponCatalog": True, "tierMatchesMissionTiers": True,
+VARIANT_RE = re.compile(r"^[a-z]$")
+ENUM_FILE = "enum_catalog.csv"
+ENUM_COLUMNS = ["enum_group", "enum_value", "display_label", "description", "sort_order", "active"]
+CULTIST_GROUP = "CULTIST_CLASS"
+RULES = {"sharedWeaponCatalog": True, "tierMatchesMissionTiers": True, "cultistClassSeparateFromMissionTier": True,
          "authoredMissionAreasMayIgnoreTier": True, "agentsAndPlayerShareWeapons": True}
 OPEN_ITEMS = {
     "HOST-OPEN-01": "Engine class names for each hostile.",
@@ -30,6 +34,7 @@ OPEN_ITEMS = {
     "HOST-OPEN-03": "Tier assignments, once mission tiers exist.",
     "HOST-OPEN-04": "Human hostiles that replace the Freedoom placeholders.",
     "HOST-OPEN-05": "How hostile count and tier weight the mission dice.",
+    "HOST-OPEN-06": "Cultist class values and the variant row list (GDD-744, GDD-745, GDD-748).",
 }
 
 
@@ -43,6 +48,13 @@ def validate_hostiles(root, res):
     src = root / "data_authoring" / "source"
     weapons = _ids(src, wpn.WEAPONS_FILE, wpn.WEAPON_COLUMNS, "weapon_id", "weapons")
     tiers = _ids(src, terr.TIERS_FILE, terr.TIER_COLUMNS, "tier_id", "mission_tiers")
+    cultist_classes = None
+    enum_path = src / ENUM_FILE
+    if enum_path.is_file():
+        enum_rows = net.read_table(enum_path, ENUM_COLUMNS, "enum_catalog", net.Result()) or []
+        cultist_classes = {e["enum_value"] for e in enum_rows
+                           if e["enum_group"] == CULTIST_GROUP and e["active"].upper() == "TRUE"}
+    seen_variants = set()
     rows = net.read_table(src / HOSTILES_FILE, HOSTILE_COLUMNS, "hostiles", res) or []
     seen, classes, items = set(), set(), []
     for r in rows:
@@ -81,8 +93,23 @@ def validate_hostiles(root, res):
                 res.errors.append(f"{ctx}: unknown tier_id '{tid}'")
         elif active and not authored:
             res.warnings.append(f"{ctx}: active hostile '{hid}' has no tier_id yet")
+        cclass = r["cultist_class"]
+        cvariant = r["cultist_variant"]
+        if cvariant and not cclass:
+            res.errors.append(f"{ctx}: cultist_variant requires a cultist_class")
+        if cvariant and not VARIANT_RE.match(cvariant):
+            res.errors.append(f"{ctx}: cultist_variant must be a single lowercase letter")
+        if cclass:
+            if cultist_classes is None:
+                res.warnings.append(f"{ctx}: cultist_class '{cclass}' was not checked because enum_catalog.csv is not present")
+            elif cclass not in cultist_classes:
+                res.errors.append(f"{ctx}: unknown cultist_class '{cclass}' (not an active {CULTIST_GROUP} value in enum_catalog)")
+            pair = (cclass, cvariant)
+            if pair in seen_variants:
+                res.errors.append(f"{ctx}: duplicate cultist_class and cultist_variant '{cclass}' '{cvariant}'")
+            seen_variants.add(pair)
         items.append({"hostileId": hid, "displayName": r["display_name"], "engineClass": ec or None,
-                      "weaponId": wid or None, "tierId": tid or None, "authoredOnly": authored,
+                      "weaponId": wid or None, "tierId": tid or None, "cultistClass": cclass or None, "cultistVariant": cvariant or None, "authoredOnly": authored,
                       "placeholder": placeholder, "sourceReference": r["source_reference"] or None,
                       "description": r["description"],
                       "sortOrder": net._int(r["sort_order"], ctx, "sort_order", res), "active": active})

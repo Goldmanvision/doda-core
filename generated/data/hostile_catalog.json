@@ -1,7 +1,7 @@
 {
   "schema": "doda.hostile_catalog",
-  "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-10-16T18:56:18.895933+00:00",
+  "toolVersion": "0.2.0",
+  "generatedAtUtc": "2026-12-10T05:40:33.776507+00:00",
   "hostiles": [
     {
       "hostileId": "HOSTILE_SAILOR",
@@ -9,6 +9,8 @@
       "engineClass": null,
       "weaponId": null,
       "tierId": null,
+      "cultistClass": null,
+      "cultistVariant": null,
       "authoredOnly": false,
       "placeholder": true,
       "sourceReference": "User decision 2026-10-08 (HOST-01)",
@@ -22,6 +24,8 @@
       "engineClass": null,
       "weaponId": null,
       "tierId": null,
+      "cultistClass": null,
+      "cultistVariant": null,
       "authoredOnly": false,
       "placeholder": true,
       "sourceReference": "User decision 2026-10-08 (HOST-01)",
@@ -35,6 +39,8 @@
       "engineClass": null,
       "weaponId": null,
       "tierId": null,
+      "cultistClass": null,
+      "cultistVariant": null,
       "authoredOnly": false,
       "placeholder": true,
       "sourceReference": "User decision 2026-10-08 (HOST-01)",
@@ -48,6 +54,8 @@
       "engineClass": null,
       "weaponId": null,
       "tierId": null,
+      "cultistClass": null,
+      "cultistVariant": null,
       "authoredOnly": false,
       "placeholder": true,
       "sourceReference": "User decision 2026-10-08 (HOST-01)",
@@ -59,6 +67,7 @@
   "rules": {
     "sharedWeaponCatalog": true,
     "tierMatchesMissionTiers": true,
+    "cultistClassSeparateFromMissionTier": true,
     "authoredMissionAreasMayIgnoreTier": true,
     "agentsAndPlayerShareWeapons": true
   },
@@ -67,7 +76,8 @@
     "HOST-OPEN-02": "Hit points, damage and other balance values.",
     "HOST-OPEN-03": "Tier assignments, once mission tiers exist.",
     "HOST-OPEN-04": "Human hostiles that replace the Freedoom placeholders.",
-    "HOST-OPEN-05": "How hostile count and tier weight the mission dice."
+    "HOST-OPEN-05": "How hostile count and tier weight the mission dice.",
+    "HOST-OPEN-06": "Cultist class values and the variant row list (GDD-744, GDD-745, GDD-748)."
   },
   "runtimeImplemented": false
 }

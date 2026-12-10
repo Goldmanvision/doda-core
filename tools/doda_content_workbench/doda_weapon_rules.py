@@ -14,15 +14,17 @@ from pathlib import Path
 
 import doda_network_rules as net
 
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = "0.3.0"
 WEAPONS_FILE = "weapons.csv"
-WEAPON_COLUMNS = ["weapon_id", "display_name", "weapon_type", "engine_class", "tags", "fire_modes",
+WEAPON_COLUMNS = ["weapon_id", "display_name", "weapon_type", "carry_mode", "engine_class", "tags", "fire_modes",
                   "default_fire_mode", "burst_rounds", "source_reference", "description", "sort_order", "active"]
-WEAPON_TYPES = ("PISTOL", "SHOTGUN", "SMG", "ASSAULT_RIFLE")
+WEAPON_TYPES = ("PISTOL", "SHOTGUN", "SMG", "ASSAULT_RIFLE", "MELEE")
+CARRY_MODES = ("HOLSTERABLE", "HELD_ONLY")
 FIRE_MODES = ("SEMI", "BURST", "AUTO")
 CLASS_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 TAG_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 RULES = {"sharedBy": ["PLAYER", "AGENTS", "HOSTILES"],
+         "heldOnlyMeaning": "HELD_ONLY weapons can be picked up, held, used and dropped but not stored in inventory or holstered (GDD-749).",
          "agentPreferredWeapon": "ONE_RANDOMIZED_PER_AGENT_DESIGN_LATER"}
 OPEN_ITEMS = {
     "WPN-OPEN-01": "Engine class names for each weapon.",
@@ -46,6 +48,9 @@ def validate_weapons(root, res):
         wtype = r["weapon_type"].upper()
         if wtype not in WEAPON_TYPES:
             res.errors.append(f"{ctx}: weapon_type must be one of {', '.join(WEAPON_TYPES)}")
+        carry = r["carry_mode"].upper()
+        if carry not in CARRY_MODES:
+            res.errors.append(f"{ctx}: carry_mode must be one of {', '.join(CARRY_MODES)}")
         active = net._bool(r["active"], ctx, res)
         ec = r["engine_class"]
         if ec:
@@ -83,7 +88,7 @@ def validate_weapons(root, res):
                 res.errors.append(f"{ctx}: burst_rounds requires BURST in fire_modes")
         elif "BURST" in modes:
             res.errors.append(f"{ctx}: burst_rounds is required when BURST is listed")
-        items.append({"weaponId": wid, "displayName": r["display_name"], "weaponType": wtype,
+        items.append({"weaponId": wid, "displayName": r["display_name"], "weaponType": wtype, "carryMode": carry,
                       "engineClass": ec or None, "tags": tags, "fireModes": modes,
                       "defaultFireMode": default_mode or (modes[0] if modes else None), "burstRounds": burst,
                       "sourceReference": r["source_reference"] or None,

@@ -13,8 +13,8 @@ import doda_network_rules as net
 import doda_weapon_rules as wpn
 
 
-def _w(wid, wtype="PISTOL", ec="", tags="", order=10, active="false", fire_modes="", default="", burst=""):
-    return {"weapon_id": wid, "display_name": wid, "weapon_type": wtype, "engine_class": ec, "tags": tags,
+def _w(wid, wtype="PISTOL", ec="", tags="", order=10, active="false", fire_modes="", default="", burst="", carry="HOLSTERABLE"):
+    return {"weapon_id": wid, "display_name": wid, "weapon_type": wtype, "carry_mode": carry, "engine_class": ec, "tags": tags,
             "fire_modes": fire_modes, "default_fire_mode": default, "burst_rounds": burst,
             "source_reference": "test", "description": "", "sort_order": str(order), "active": active}
 
@@ -110,6 +110,18 @@ class WeaponTests(unittest.TestCase):
         res, _ = self.run_rows([_w("A", fire_modes="BURST", burst="x")])
         self.assertTrue(self.has(res, "must be an integer"))
 
+    def test_carry_mode_rules(self):
+        res, _ = self.run_rows([_w("A", carry="")])
+        self.assertTrue(self.has(res, "carry_mode must be one of"))
+        res, _ = self.run_rows([_w("A", carry="BACKPACK")])
+        self.assertTrue(self.has(res, "carry_mode must be one of"))
+
+    def test_held_only_melee_weapon(self):
+        res, data = self.run_rows([_w("A", "MELEE", carry="HELD_ONLY")])
+        self.assertEqual(res.errors, [])
+        self.assertEqual(data["weapons"][0]["weaponType"], "MELEE")
+        self.assertEqual(data["weapons"][0]["carryMode"], "HELD_ONLY")
+        self.assertIn("GDD-749", wpn.RULES["heldOnlyMeaning"])
     def test_export_not_runtime(self):
         res, out = wpn.export(self.make_root([_w("A")]))
         self.assertTrue(res.valid, res.errors)
