@@ -38,6 +38,8 @@ class EnumCatalogSpellGuardTests(unittest.TestCase):
         self.source.mkdir()
         for path in SOURCE.glob("*.csv"):
             shutil.copy2(path, self.source / path.name)
+        for name in ("vial_roles.csv", "alchemy_vials.csv"):
+            (self.source / name).unlink(missing_ok=True)
         hostile_fields, hostile_rows = _read(self.source / "hostiles.csv")
         for row in hostile_rows:
             row.update(cultist_class="", cultist_variant="")

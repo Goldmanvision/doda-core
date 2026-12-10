@@ -1,7 +1,7 @@
 {
   "schema": "doda.spell_catalog",
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T13:26:40.079133+00:00",
+  "generatedAtUtc": "2026-12-10T15:27:29.390032+00:00",
   "spells": [
     {
       "spellId": "SPELL_FIRE",

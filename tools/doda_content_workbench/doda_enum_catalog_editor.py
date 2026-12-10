@@ -19,6 +19,7 @@ from doda_row_selection import MULTIPLE_VALUES, selection_display
 from doda_task_templates_editor import FILES as VALIDATION_FILES
 import doda_hostile_rules as hostile_rules
 import doda_spell_rules as spell_rules
+import doda_vial_rules as vial_rules
 import doda_network_rules as network_rules
 
 FIELDS = ("enum_group", "enum_value", "display_label", "description", "sort_order", "active")
@@ -534,6 +535,15 @@ class EnumCatalogEditor:
                 for message in spell_result.warnings:
                     output += "\nSPELL WARNING: " + str(message)
                 if spell_result.errors:
+                    valid = False
+            if (destination / vial_rules.VIAL_ROLES_FILE).is_file() and (destination / vial_rules.ALCHEMY_VIALS_FILE).is_file():
+                vial_result = network_rules.Result()
+                vial_rules.validate_vials(root, vial_result)
+                for message in vial_result.errors:
+                    output += "\nVIAL ERROR: " + str(message)
+                for message in vial_result.warnings:
+                    output += "\nVIAL WARNING: " + str(message)
+                if vial_result.errors:
                     valid = False
             return valid, output
 

@@ -33,6 +33,7 @@ VALIDATE_CALLS = [
     ("doda_collection_model_rules", "validate_models"), ("doda_evidence_instance_rules", "validate_instances"),
     ("doda_task_prerequisite_rules", "validate_prerequisites"), ("doda_vehicle_rules", "validate_vehicles"),
     ("doda_spell_rules", "validate_spells"),
+    ("doda_vial_rules", "validate_vials"),
 ]
 
 EXPORT_ORDER = [module for module, _path, _gated in headless.RULES_OUTPUTS]

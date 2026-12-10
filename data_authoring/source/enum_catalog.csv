@@ -57,3 +57,8 @@
 "SPELL_RANGE","SHORT","Short","Short. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).","20","TRUE"
 "SPELL_RANGE","MEDIUM","Medium","Medium. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).","30","TRUE"
 "SPELL_RANGE","LONG","Long","Long. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).","40","TRUE"
+"VIAL_COLOR","RED","Red","Red. Vial color that identifies the contents (GDD-700, GDD-768).","10","TRUE"
+"VIAL_COLOR","BLUE","Blue","Blue. Vial color that identifies the contents (GDD-700, GDD-768).","20","TRUE"
+"VIAL_COLOR","YELLOW","Yellow","Yellow. Vial color that identifies the contents (GDD-700, GDD-768).","30","TRUE"
+"VIAL_COLOR","PURPLE","Purple","Purple. Vial color that identifies the contents (GDD-700, GDD-768).","40","TRUE"
+"VIAL_COLOR","GREEN","Green","Green. Vial color that identifies the contents (GDD-700, GDD-768).","50","TRUE"

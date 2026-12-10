@@ -30,6 +30,7 @@ import doda_weapon_rules as weapon_rules
 import doda_input_rules as input_rules
 import doda_hostile_rules as hostile_rules
 import doda_spell_rules as spell_rules
+import doda_vial_rules as vial_rules
 import doda_progression_identity_rules as progression_identity_rules
 import doda_authored_mission_rules as authored_mission_rules
 
@@ -121,6 +122,8 @@ PAGES: tuple[PageSpec, ...] = (
     PageSpec("hostiles", "Territory and Missions", "Hostiles", "Hostiles", ("hostiles",)),
     PageSpec("spells", "Territory and Missions", "Spells", "Spells", ("spells",)),
     PageSpec("tier_spells", "Territory and Missions", "Tier Spells", "Tier Spells", ("tier_spells",)),
+    PageSpec("vial_roles", "Territory and Missions", "Vial Roles", "Vial Roles", ("vial_roles",)),
+    PageSpec("alchemy_vials", "Territory and Missions", "Alchemy Vials", "Alchemy Vials", ("alchemy_vials",)),
     PageSpec("upgrades", "Territory and Missions", "Upgrades", "Upgrades", ("upgrades",)),
     PageSpec("plot_milestones", "Territory and Missions", "Plot Milestones", "Plot Milestones", ("plot_milestones",)),
     PageSpec("plot_items", "Territory and Missions", "Plot Items", "Plot Items", ("plot_items",)),
@@ -571,6 +574,29 @@ TABLE_METADATA: dict[str, TableSpec] = {
             FieldSpec("caption", "Caption", required=False),
             FieldSpec("note", "Note", required=False, multiline=True),
             FieldSpec("source_reference", "Source Reference", required=False),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "vial_roles": TableSpec(
+        "vial_roles", vial_rules.VIAL_ROLES_FILE, "vial_id", (
+            FieldSpec("vial_id", "Vial ID"),
+            FieldSpec("display_name", "Display Name"),
+            FieldSpec("color", "Color (VIAL_COLOR value)"),
+            FieldSpec("description", "Description", required=False, multiline=True),
+            FieldSpec("source_reference", "Source Reference"),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "alchemy_vials": TableSpec(
+        "alchemy_vials", vial_rules.ALCHEMY_VIALS_FILE, "alchemy_vial_id", (
+            FieldSpec("alchemy_vial_id", "Alchemy Vial ID"),
+            FieldSpec("cultist_class", "Cultist Class (CULTIST_CLASS value)"),
+            FieldSpec("cultist_variant", "Cultist Variant (optional, one lowercase letter)", required=False),
+            FieldSpec("vial_id", "Vial (blank on a no-vials row)", kind="ref", ref_table="vial_roles", required=False),
+            FieldSpec("no_gameplay_vials", "No Gameplay Vials", kind="bool"),
+            FieldSpec("amount", "Amount (blank on a no-vials row)", required=False),
+            FieldSpec("note", "Note (required on a no-vials row)", required=False, multiline=True),
+            FieldSpec("source_reference", "Source Reference"),
             FieldSpec("sort_order", "Sort Order", kind="int"),
             FieldSpec("active", "Active", kind="bool"),
         )),
@@ -1105,6 +1131,8 @@ def check_registry() -> list[str]:
                        ("hostiles", hostile_rules.HOSTILE_COLUMNS),
                        ("spells", spell_rules.SPELL_COLUMNS),
                        ("tier_spells", spell_rules.TIER_SPELL_COLUMNS),
+                       ("vial_roles", vial_rules.VIAL_ROLE_COLUMNS),
+                       ("alchemy_vials", vial_rules.ALCHEMY_VIAL_COLUMNS),
                        ("upgrades", progression_identity_rules.UPGRADE_COLUMNS),
                        ("plot_milestones", progression_identity_rules.MILESTONE_COLUMNS),
                        ("plot_items", progression_identity_rules.ITEM_COLUMNS),

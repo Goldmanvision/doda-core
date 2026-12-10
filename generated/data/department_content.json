@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "toolVersion": "0.1.1",
-  "generatedAtUtc": "2026-12-10T13:21:06.745939+00:00",
+  "generatedAtUtc": "2026-12-10T15:27:29.349116+00:00",
   "tables": {
     "enum_catalog": [
       {
@@ -466,6 +466,46 @@
         "display_label": "Long",
         "description": "Long. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
         "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "RED",
+        "display_label": "Red",
+        "description": "Red. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "BLUE",
+        "display_label": "Blue",
+        "description": "Blue. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "YELLOW",
+        "display_label": "Yellow",
+        "description": "Yellow. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "PURPLE",
+        "display_label": "Purple",
+        "description": "Purple. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "GREEN",
+        "display_label": "Green",
+        "description": "Green. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 50,
         "active": true
       }
     ],
