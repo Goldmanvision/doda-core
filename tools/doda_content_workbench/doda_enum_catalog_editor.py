@@ -17,6 +17,8 @@ from uuid import uuid4
 
 from doda_row_selection import MULTIPLE_VALUES, selection_display
 from doda_task_templates_editor import FILES as VALIDATION_FILES
+import doda_hostile_rules as hostile_rules
+import doda_network_rules as network_rules
 
 FIELDS = ("enum_group", "enum_value", "display_label", "description", "sort_order", "active")
 IDENTITY = FIELDS[:2]
@@ -493,8 +495,15 @@ class EnumCatalogEditor:
                 if before != self.digest(source) or before != self.digest(destination / filename):
                     raise ValueError(f"Validation input changed during copy: {filename}")
                 dependencies[source.resolve()] = before
-            completed = subprocess.run(
-                [sys.executable, str(self.app.validator_path), "--root", str(root), "validate"],
+            for extra in sorted(self.app.source_directory.glob("*.csv")):
+                if extra.name in FILES:
+                    continue
+                before = self.digest(extra)
+                shutil.copy2(extra, destination / extra.name)
+                if before != self.digest(extra) or before != self.digest(destination / extra.name):
+                    raise ValueError(f"Validation input changed during copy: {extra.name}")
+                dependencies[extra.resolve()] = before
+            completed = subprocess.run(                [sys.executable, str(self.app.validator_path), "--root", str(root), "validate"],
                 cwd=root, text=True, encoding="utf-8", errors="replace", capture_output=True,
             )
             for source, expected in dependencies.items():
@@ -504,8 +513,18 @@ class EnumCatalogEditor:
                 path: digest for path, digest in dependencies.items()
                 if path != candidate.resolve()
             }
-            return completed.returncode == 0, completed.stdout + "\n" + completed.stderr
-
+            valid = completed.returncode == 0
+            output = completed.stdout + "\n" + completed.stderr
+            if (destination / hostile_rules.HOSTILES_FILE).is_file():
+                hostile_result = network_rules.Result()
+                hostile_rules.validate_hostiles(root, hostile_result)
+                for message in hostile_result.errors:
+                    output += "\nHOSTILE ERROR: " + str(message)
+                for message in hostile_result.warnings:
+                    output += "\nHOSTILE WARNING: " + str(message)
+                if hostile_result.errors:
+                    valid = False
+            return valid, output
     def _validate_rows(self, rows):
         self.validate_rows(rows)
         with tempfile.TemporaryDirectory(prefix="doda-enum-catalog-draft-") as temporary:
