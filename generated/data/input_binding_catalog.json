@@ -1,7 +1,7 @@
 {
   "schema": "doda.input_binding_catalog",
   "toolVersion": "0.2.0",
-  "generatedAtUtc": "2026-12-10T15:27:29.384574+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.555008+00:00",
   "actions": [
     {
       "actionId": "ACT_RELOAD",

@@ -1,7 +1,7 @@
 {
   "schema": "doda.spell_catalog",
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T15:27:29.390032+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.560432+00:00",
   "spells": [
     {
       "spellId": "SPELL_FIRE",
@@ -382,7 +382,6 @@
   "rules": {
     "numbersArePlaceholdersUntilTuned": true,
     "spellsHaveNoCooldowns": true,
-    "docsRecordsAreSourceOfTruth": true,
     "cultistClassSeparateFromMissionTier": true
   },
   "openItems": {

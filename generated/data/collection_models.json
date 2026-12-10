@@ -1,7 +1,7 @@
 {
   "schema": "doda.collection_models",
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T15:27:29.361566+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.532266+00:00",
   "runtimeImplemented": false,
   "deviceTypes": [
     {

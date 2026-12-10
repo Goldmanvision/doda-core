@@ -1,7 +1,7 @@
 {
   "schema": "doda.weapon_catalog",
   "toolVersion": "0.3.0",
-  "generatedAtUtc": "2026-12-10T15:27:29.383712+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.554123+00:00",
   "weapons": [
     {
       "weaponId": "WPN_BERETTA_M92",

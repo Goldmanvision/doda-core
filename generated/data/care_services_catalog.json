@@ -1,7 +1,7 @@
 {
   "schema": "doda.care_services_catalog",
   "toolVersion": "0.4.0",
-  "generatedAtUtc": "2026-12-10T15:27:29.366136+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.536828+00:00",
   "services": [
     {
       "careServiceId": "REMED_EMERGENCY_TRANSPORT",

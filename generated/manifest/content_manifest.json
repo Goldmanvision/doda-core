@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "toolVersion": "0.1.1",
-  "generatedAtUtc": "2026-12-10T15:27:29.349116+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.519725+00:00",
   "projectRoot": "E:\\Dev\\doda-core",
   "sourceFiles": {
     "enum_catalog.csv": "d1341a76e97b248d5ecec69b3114dcad28d1a189385e9704b076459ac6f30ebf",
@@ -18,7 +18,7 @@
     "task_templates.csv": "4a942b252627a46b22941a7af675a9007f2e9a5160b9aaa9c76645a42a9248f8"
   },
   "outputFiles": {
-    "generated/data/department_content.json": "31e821f44011d84ec1baacebc9c66873f478656718c6f094f5928427f5bb328b",
+    "generated/data/department_content.json": "447c5de77e86fbff933dc015d52e95654a22cd153a6fae5cb52c621d06eb5d5f",
     "generated/language/DODA_GENERATED_LANGUAGE.txt": "a23e4e7790b0a6901012ebe89ea328b202d7f1d48767c0a84e75411f75c20441"
   },
   "tableRowCounts": {

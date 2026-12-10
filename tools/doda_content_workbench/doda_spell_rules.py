@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 r"""DoDA Content Workbench - spell catalog (authoring only, no runtime).
-Seeded once from the DoDA-docs records per GDD-755; the docs records stay the source of truth until a
-sync design is approved. Numbers are placeholders for the Unity Engine work (GDD-743)."""
+Seeded once from the DoDA-docs records per GDD-755. The docs records are reviewed reference material, not
+the official source of truth (GDD-762), and no sync design is approved. Numbers are placeholders for the
+Unity Engine work (GDD-743)."""
 
 from __future__ import annotations
 
@@ -37,7 +38,7 @@ CULTIST_GROUP = "CULTIST_CLASS"
 ID_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 VARIANT_RE = re.compile(r"^[a-z]$")
 RULES = {"numbersArePlaceholdersUntilTuned": True, "spellsHaveNoCooldowns": True,
-         "docsRecordsAreSourceOfTruth": True, "cultistClassSeparateFromMissionTier": True}
+         "cultistClassSeparateFromMissionTier": True}
 OPEN_ITEMS = {
     "SPELL-OPEN-01": "Spell numbers are tuned in the Unity Engine work (GDD-743).",
     "SPELL-OPEN-02": "Delivery, effect and damage type values the owner did not state are assistant proposals.",
