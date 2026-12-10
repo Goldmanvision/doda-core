@@ -29,6 +29,7 @@ import doda_congressional_support_rules as congressional_support_rules
 import doda_weapon_rules as weapon_rules
 import doda_input_rules as input_rules
 import doda_hostile_rules as hostile_rules
+import doda_spell_rules as spell_rules
 import doda_progression_identity_rules as progression_identity_rules
 import doda_authored_mission_rules as authored_mission_rules
 
@@ -118,6 +119,8 @@ PAGES: tuple[PageSpec, ...] = (
     PageSpec("map_formats", "Territory and Missions", "Map Formats", "Map Formats", ("map_formats",)),
     PageSpec("maps", "Territory and Missions", "Maps", "Maps", ("maps",)),
     PageSpec("hostiles", "Territory and Missions", "Hostiles", "Hostiles", ("hostiles",)),
+    PageSpec("spells", "Territory and Missions", "Spells", "Spells", ("spells",)),
+    PageSpec("tier_spells", "Territory and Missions", "Tier Spells", "Tier Spells", ("tier_spells",)),
     PageSpec("upgrades", "Territory and Missions", "Upgrades", "Upgrades", ("upgrades",)),
     PageSpec("plot_milestones", "Territory and Missions", "Plot Milestones", "Plot Milestones", ("plot_milestones",)),
     PageSpec("plot_items", "Territory and Missions", "Plot Items", "Plot Items", ("plot_items",)),
@@ -529,6 +532,45 @@ TABLE_METADATA: dict[str, TableSpec] = {
             FieldSpec("double_tap_ms", "Double Tap (ms)", kind="int", required=False),
             FieldSpec("source_reference", "Source Reference", required=False),
             FieldSpec("description", "Description", required=False, multiline=True),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "spells": TableSpec(
+        "spells", spell_rules.SPELLS_FILE, "spell_id", (
+            FieldSpec("spell_id", "Spell ID"),
+            FieldSpec("display_name", "Display Name"),
+            FieldSpec("icon", "Icon", required=False),
+            FieldSpec("description", "Description", required=False, multiline=True),
+            FieldSpec("delivery", "Delivery (SPELL_DELIVERY value)"),
+            FieldSpec("effect", "Effect (SPELL_EFFECT value)"),
+            FieldSpec("damage_type", "Damage Type (SPELL_DAMAGE_TYPE value)", required=False),
+            FieldSpec("damage_rating", "Damage Rating (SPELL_MAGNITUDE value)", required=False),
+            FieldSpec("range_rating", "Range Rating (SPELL_RANGE value)", required=False),
+            FieldSpec("mana_rating", "Mana Rating (SPELL_MAGNITUDE value)", required=False),
+            FieldSpec("projectile_drop_rating", "Projectile Drop Rating (SPELL_MAGNITUDE value)", required=False),
+            FieldSpec("rating_note", "Rating Note", required=False),
+            FieldSpec("projectile_speed", "Projectile Speed (blank until tuned in Unity)", required=False),
+            FieldSpec("area_radius", "Area Radius (blank until tuned in Unity)", required=False),
+            FieldSpec("effect_duration", "Effect Duration (blank until tuned in Unity)", required=False),
+            FieldSpec("explosive_impulse", "Explosive Impulse (blank until tuned in Unity)", required=False),
+            FieldSpec("animation_time", "Animation Time (blank until tuned in Unity)", required=False),
+            FieldSpec("mana_per_cast", "Mana Per Cast (blank until tuned in Unity)", required=False),
+            FieldSpec("mana_per_second", "Mana Per Second (blank until tuned in Unity)", required=False),
+            FieldSpec("number_status", "Number Status", kind="choice", choices=spell_rules.STATUS_VALUES),
+            FieldSpec("typing_basis", "Typing Basis", required=False),
+            FieldSpec("source_reference", "Source Reference", required=False),
+            FieldSpec("sort_order", "Sort Order", kind="int"),
+            FieldSpec("active", "Active", kind="bool"),
+        )),
+    "tier_spells": TableSpec(
+        "tier_spells", spell_rules.TIER_SPELLS_FILE, "tier_spell_id", (
+            FieldSpec("tier_spell_id", "Tier Spell ID"),
+            FieldSpec("cultist_class", "Cultist Class (CULTIST_CLASS value)"),
+            FieldSpec("cultist_variant", "Cultist Variant (optional, one lowercase letter)", required=False),
+            FieldSpec("spell_id", "Spell", kind="ref", ref_table="spells"),
+            FieldSpec("caption", "Caption", required=False),
+            FieldSpec("note", "Note", required=False, multiline=True),
+            FieldSpec("source_reference", "Source Reference", required=False),
             FieldSpec("sort_order", "Sort Order", kind="int"),
             FieldSpec("active", "Active", kind="bool"),
         )),
@@ -1061,6 +1103,8 @@ def check_registry() -> list[str]:
                        ("maps", territory_rules.MAP_COLUMNS),
                        ("weapons", weapon_rules.WEAPON_COLUMNS),
                        ("hostiles", hostile_rules.HOSTILE_COLUMNS),
+                       ("spells", spell_rules.SPELL_COLUMNS),
+                       ("tier_spells", spell_rules.TIER_SPELL_COLUMNS),
                        ("upgrades", progression_identity_rules.UPGRADE_COLUMNS),
                        ("plot_milestones", progression_identity_rules.MILESTONE_COLUMNS),
                        ("plot_items", progression_identity_rules.ITEM_COLUMNS),

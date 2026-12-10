@@ -34,6 +34,7 @@ import doda_collection_model_rules
 import doda_evidence_instance_rules
 import doda_task_prerequisite_rules
 import doda_vehicle_rules
+import doda_spell_rules
 import doda_content_workbench
 import doda_content_export
 import doda_page_registry
@@ -71,6 +72,7 @@ RULES_OUTPUTS = (
     ("doda_hostile_rules", "generated/data/hostile_catalog.json", True),
     ("doda_progression_identity_rules", "generated/data/progression_identity_catalog.json", True),
     ("doda_authored_mission_rules", "generated/data/authored_mission_catalog.json", True),
+    ("doda_spell_rules", "generated/data/spell_catalog.json", True),
 )
 
 ZSCRIPT_OUTPUTS = (
@@ -185,6 +187,7 @@ def validate_rules(project_root, log=None):
     doda_evidence_instance_rules.validate_instances(project_root, result)
     doda_task_prerequisite_rules.validate_prerequisites(project_root, result)
     doda_vehicle_rules.validate_vehicles(project_root, result)
+    doda_spell_rules.validate_spells(project_root, result)
     if result.valid:
         result.warnings.extend(
             doda_export_freshness.inspect_freshness(project_root).warnings
@@ -269,6 +272,9 @@ def export_rules(project_root, log=None, announce=False):
         mission_result, mission_path = doda_authored_mission_rules.export(project_root)
         _absorb(result, mission_result)
         _announce(log, "Authored mission catalog exported:", mission_path)
+        spell_result, spell_path = doda_spell_rules.export(project_root)
+        _absorb(result, spell_result)
+        _announce(log, "Spell catalog exported:", spell_path)
         if (equipment_result.valid and care_result.valid and condition_result.valid
                 and attribute_result.valid and pcare_result.valid and time_result.valid and rc_result.valid):
             catalog_path, catalog_sha, included = doda_zscript_catalog.generate(project_root)

@@ -52,6 +52,7 @@ import doda_territory_rules as territory_rules
 import doda_weapon_rules as weapon_rules
 import doda_input_rules as input_rules
 import doda_hostile_rules as hostile_rules
+import doda_spell_rules as spell_rules
 import doda_progression_identity_rules as progression_identity_rules
 import doda_authored_mission_rules as authored_mission_rules
 from doda_page_registry import TABLE_METADATA, TableSpec
@@ -135,6 +136,7 @@ def validate_candidate(project_root: Path, table: str, rows: list[dict[str, str]
         weapon_rules.validate_weapons(tmp_root, res)
         input_rules.validate_inputs(tmp_root, res)
         hostile_rules.validate_hostiles(tmp_root, res)
+        spell_rules.validate_spells(tmp_root, res)
         progression_identity_rules.validate_identities(tmp_root, res)
         authored_mission_rules.validate_authored_missions(tmp_root, res)
         resource_rules.validate_resources(tmp_root, res)
@@ -875,6 +877,8 @@ def install_network_editor(app: Any) -> None:
                          ("input_actions", "Input Actions"),
                          ("input_bindings", "Input Bindings"),
                          ("hostiles", "Hostiles"),
+                         ("spells", "Spells"),
+                         ("tier_spells", "Tier Spells"),
                          ("upgrades", "Upgrades"),
                          ("plot_milestones", "Plot Milestones"),
                          ("plot_items", "Plot Items"),
