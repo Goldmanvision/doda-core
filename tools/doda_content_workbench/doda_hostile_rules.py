@@ -32,9 +32,9 @@ OPEN_ITEMS = {
     "HOST-OPEN-01": "Engine class names for each hostile.",
     "HOST-OPEN-02": "Hit points, damage and other balance values.",
     "HOST-OPEN-03": "Tier assignments, once mission tiers exist.",
-    "HOST-OPEN-04": "Human hostiles that replace the Freedoom placeholders.",
+    "HOST-OPEN-04": "Human hostiles other than the Cultists, if any. The Freedoom placeholders were removed (GDD-758).",
     "HOST-OPEN-05": "How hostile count and tier weight the mission dice.",
-    "HOST-OPEN-06": "Cultist class values and the variant row list (GDD-744, GDD-745, GDD-748).",
+    "HOST-OPEN-06": "How weapons and spells attach to the Cultist rows, and when the rows are activated (GDD-746, GDD-757).",
 }
 
 
