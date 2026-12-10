@@ -38,6 +38,10 @@ class EnumCatalogSpellGuardTests(unittest.TestCase):
         self.source.mkdir()
         for path in SOURCE.glob("*.csv"):
             shutil.copy2(path, self.source / path.name)
+        hostile_fields, hostile_rows = _read(self.source / "hostiles.csv")
+        for row in hostile_rows:
+            row.update(cultist_class="", cultist_variant="")
+        _write(self.source / "hostiles.csv", hostile_fields, hostile_rows)
         self.editor = SimpleNamespace(
             app=SimpleNamespace(source_directory=self.source, validator_path=WORK / "doda_content_workbench.py"),
             digest=module.EnumCatalogEditor.digest,

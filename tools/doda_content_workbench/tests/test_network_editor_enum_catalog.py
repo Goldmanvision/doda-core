@@ -27,7 +27,7 @@ def _rows_with_draft(**values):
 class NetworkEditorEnumCatalogTests(unittest.TestCase):
     def test_valid_cultist_class_passes_in_candidate_validation(self):
         result = editor.validate_candidate(
-            ROOT, "hostiles", _rows_with_draft(cultist_class="CULTIST_3", cultist_variant="a"))
+            ROOT, "hostiles", _rows_with_draft(cultist_class="CULTIST_3", cultist_variant="z"))
         self.assertTrue(result.valid, result.errors)
         self.assertFalse(any("not checked" in w for w in result.warnings), result.warnings)
 

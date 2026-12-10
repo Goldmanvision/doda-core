@@ -39,6 +39,8 @@ class EnumCatalogHostileGuardTests(unittest.TestCase):
         for path in SOURCE.glob("*.csv"):
             shutil.copy2(path, self.source / path.name)
         fields, rows = _read(self.source / "hostiles.csv")
+        for row in rows:
+            row.update(cultist_class="", cultist_variant="")
         rows[0].update(cultist_class="CULTIST_3", cultist_variant="a")
         _write(self.source / "hostiles.csv", fields, rows)
         self.editor = SimpleNamespace(
