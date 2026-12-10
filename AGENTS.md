@@ -2,8 +2,8 @@
 
 ## Project status
 
-The GZDoom prototype is retired (owner decision, 2026-12-10, to be recorded
-as GDD-761). The current game project is Unity-DoDA at `E:\Dev\Unity-DoDA`.
+The GZDoom prototype is retired (owner decision GDD-761, 2026-12-10). The
+current game project is Unity-DoDA at `E:\Dev\Unity-DoDA`.
 Its design documentation is the DoDA-docs site at
 `E:\Dev\Unity Hub\documentation\DoDA-docs`. The DoDA docs are reviewed
 reference material, not the official source of truth, and they supersede
@@ -15,6 +15,12 @@ This repository stays active for the Content Workbench in
 `tools/doda_content_workbench`. Sections marked "retired prototype" apply
 only when the current task explicitly reopens the GZDoom prototype. They are
 reference material and must not be applied to Unity work or Workbench tasks.
+
+Data ownership (owner decision GDD-772): after one-time seeding from the
+DoDA-docs records, the Workbench holds the working copy of the vial tables,
+the spell and tier spell tables and the Cultist hostiles, and the DoDA catalog
+pages are derived from the Workbench CSVs. No sync design is approved; do not
+design or run one unless the current task explicitly asks for it.
 
 The GZSelaco ZScript may be analyzed in the future as a reference for how
 Selaco's enemy AI works, unless a better Unity source is identified. It is
