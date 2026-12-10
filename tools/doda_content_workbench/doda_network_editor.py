@@ -117,6 +117,9 @@ def validate_candidate(project_root: Path, table: str, rows: list[dict[str, str]
         track_path = src / "department_tracks.csv"
         if track_path.is_file():
             shutil.copy2(track_path, tmp_src / track_path.name)
+        enum_path = src / "enum_catalog.csv"
+        if enum_path.is_file() and not (tmp_src / enum_path.name).is_file():
+            shutil.copy2(enum_path, tmp_src / enum_path.name)
         res = network_rules.Result()
         network_rules.validate_contract(res)
         network_rules.validate_network(tmp_root, res)
