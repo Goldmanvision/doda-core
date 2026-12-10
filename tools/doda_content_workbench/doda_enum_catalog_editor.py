@@ -18,6 +18,7 @@ from uuid import uuid4
 from doda_row_selection import MULTIPLE_VALUES, selection_display
 from doda_task_templates_editor import FILES as VALIDATION_FILES
 import doda_hostile_rules as hostile_rules
+import doda_spell_rules as spell_rules
 import doda_network_rules as network_rules
 
 FIELDS = ("enum_group", "enum_value", "display_label", "description", "sort_order", "active")
@@ -503,7 +504,8 @@ class EnumCatalogEditor:
                 if before != self.digest(extra) or before != self.digest(destination / extra.name):
                     raise ValueError(f"Validation input changed during copy: {extra.name}")
                 dependencies[extra.resolve()] = before
-            completed = subprocess.run(                [sys.executable, str(self.app.validator_path), "--root", str(root), "validate"],
+            completed = subprocess.run(
+                [sys.executable, str(self.app.validator_path), "--root", str(root), "validate"],
                 cwd=root, text=True, encoding="utf-8", errors="replace", capture_output=True,
             )
             for source, expected in dependencies.items():
@@ -524,7 +526,17 @@ class EnumCatalogEditor:
                     output += "\nHOSTILE WARNING: " + str(message)
                 if hostile_result.errors:
                     valid = False
+            if (destination / spell_rules.SPELLS_FILE).is_file() and (destination / spell_rules.TIER_SPELLS_FILE).is_file():
+                spell_result = network_rules.Result()
+                spell_rules.validate_spells(root, spell_result)
+                for message in spell_result.errors:
+                    output += "\nSPELL ERROR: " + str(message)
+                for message in spell_result.warnings:
+                    output += "\nSPELL WARNING: " + str(message)
+                if spell_result.errors:
+                    valid = False
             return valid, output
+
     def _validate_rows(self, rows):
         self.validate_rows(rows)
         with tempfile.TemporaryDirectory(prefix="doda-enum-catalog-draft-") as temporary:

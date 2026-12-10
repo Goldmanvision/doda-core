@@ -1,12 +1,12 @@
 {
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T05:40:33.724512+00:00",
+  "generatedAtUtc": "2026-12-10T13:21:06.729488+00:00",
   "projectRoot": "E:\\Dev\\doda-core",
   "valid": true,
   "errorCount": 0,
   "warningCount": 25,
   "stats": {
-    "enum_catalog": 34,
+    "enum_catalog": 58,
     "department_tracks": 6,
     "metrics": 5,
     "metric_tiers": 20,

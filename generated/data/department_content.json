@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "toolVersion": "0.1.1",
-  "generatedAtUtc": "2026-12-10T05:40:33.739005+00:00",
+  "generatedAtUtc": "2026-12-10T13:21:06.745939+00:00",
   "tables": {
     "enum_catalog": [
       {
@@ -274,6 +274,198 @@
         "display_label": "Cultist Tier 7",
         "description": "Undead boss-level warlocks. Working title (GDD-461).",
         "sort_order": 70,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "PROJECTILE",
+        "display_label": "Projectile",
+        "description": "Projectile. Fixed list value (GDD-740).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "HITSCAN",
+        "display_label": "Hitscan",
+        "description": "Hitscan. Fixed list value (GDD-740).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "BEAM",
+        "display_label": "Beam",
+        "description": "Beam. Fixed list value (GDD-740).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "SPRAY",
+        "display_label": "Spray",
+        "description": "Spray. Fixed list value (GDD-740).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "SELF",
+        "display_label": "Self",
+        "description": "Self. Fixed list value (GDD-740).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "HEAT",
+        "display_label": "Heat",
+        "description": "Heat. Fixed list value (GDD-740).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "PSYCHIC",
+        "display_label": "Psychic",
+        "description": "Psychic. Fixed list value (GDD-740).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "ELECTRICAL",
+        "display_label": "Electrical",
+        "description": "Electrical. Fixed list value (GDD-740).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "POISON",
+        "display_label": "Poison",
+        "description": "Poison. Fixed list value (GDD-740).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "FORCE",
+        "display_label": "Force",
+        "description": "Force. Fixed list value (GDD-740).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "NECROTIC",
+        "display_label": "Necrotic",
+        "description": "Necrotic. Fixed list value (GDD-740).",
+        "sort_order": 60,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "DIRECT",
+        "display_label": "Direct",
+        "description": "Direct. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "EFFECT_OVER_TIME",
+        "display_label": "Effect over time",
+        "description": "Effect over time. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "AREA_DAMAGE_OVER_TIME",
+        "display_label": "Area of effect damage over time",
+        "description": "Area of effect damage over time. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "NA",
+        "display_label": "Not applicable",
+        "description": "Not applicable. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "NONE",
+        "display_label": "None",
+        "description": "None. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "LOW",
+        "display_label": "Low",
+        "description": "Low. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "MEDIUM",
+        "display_label": "Medium",
+        "description": "Medium. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "HIGH",
+        "display_label": "High",
+        "description": "High. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "VERY_HIGH",
+        "display_label": "Very high",
+        "description": "Very high. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 60,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "SELF",
+        "display_label": "Self",
+        "description": "Self. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "SHORT",
+        "display_label": "Short",
+        "description": "Short. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "MEDIUM",
+        "display_label": "Medium",
+        "description": "Medium. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "LONG",
+        "display_label": "Long",
+        "description": "Long. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 40,
         "active": true
       }
     ],

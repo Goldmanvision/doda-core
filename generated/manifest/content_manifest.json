@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "toolVersion": "0.1.1",
-  "generatedAtUtc": "2026-12-10T05:40:33.739005+00:00",
+  "generatedAtUtc": "2026-12-10T13:21:06.745939+00:00",
   "projectRoot": "E:\\Dev\\doda-core",
   "sourceFiles": {
-    "enum_catalog.csv": "7fb0fb84a5e145c6ba1a78bfa596aa1b7fa495e36a9d5f6f335aebc0245440c1",
+    "enum_catalog.csv": "830b2a363b305b43947533f000bdb8fc5da7bb418e81891f552fb3d433614bdb",
     "department_tracks.csv": "19d3e67c58c6a7ccf21eb77db057333bb380d9c260779636580f8bf06c5b0e73",
     "metrics.csv": "09bdc0a244bbfd238710328cb7d9a9e1140042ceeeec1f984383251ac6e8b7bc",
     "metric_tiers.csv": "c70036f74e1b3e9161e0fba1697c6ab0ed27f9a2f74de6e4f98a3b716fc9da26",
@@ -18,11 +18,11 @@
     "task_templates.csv": "4a942b252627a46b22941a7af675a9007f2e9a5160b9aaa9c76645a42a9248f8"
   },
   "outputFiles": {
-    "generated/data/department_content.json": "d51b382e5575114ac5e8898793c6ccdc67d5e622e1b8d831afd41fbbacafc1ba",
+    "generated/data/department_content.json": "ae990eb5a80c105ef88c4ccc08cbde7e63df93dc518b5b4d5179008068ae120c",
     "generated/language/DODA_GENERATED_LANGUAGE.txt": "a23e4e7790b0a6901012ebe89ea328b202d7f1d48767c0a84e75411f75c20441"
   },
   "tableRowCounts": {
-    "enum_catalog": 34,
+    "enum_catalog": 58,
     "department_tracks": 6,
     "metrics": 5,
     "metric_tiers": 20,
