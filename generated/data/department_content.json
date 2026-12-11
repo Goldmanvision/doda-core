@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "toolVersion": "0.1.1",
-  "generatedAtUtc": "2026-10-06T10:08:39.503297+00:00",
+  "generatedAtUtc": "2026-12-10T16:45:04.519725+00:00",
   "tables": {
     "enum_catalog": [
       {
@@ -217,6 +217,294 @@
         "enum_value": "MANUAL_ONLY",
         "display_label": "Manual Only",
         "description": "Never allocate automatically.",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_1",
+        "display_label": "Cultist Tier 1",
+        "description": "Untrained grunts (the Servitors). Working title (GDD-461).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_2",
+        "display_label": "Cultist Tier 2",
+        "description": "Trained special forces. Working title (GDD-461).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_3",
+        "display_label": "Cultist Tier 3",
+        "description": "Warlocks and magicians. Working title (GDD-461).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_4",
+        "display_label": "Cultist Tier 4",
+        "description": "Fast stealth enemies. Working title (GDD-461).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_5",
+        "display_label": "Cultist Tier 5",
+        "description": "Shield bearers. Working title (GDD-461).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_6",
+        "display_label": "Cultist Tier 6",
+        "description": "Armored special enemies. Working title (GDD-461).",
+        "sort_order": 60,
+        "active": true
+      },
+      {
+        "enum_group": "CULTIST_CLASS",
+        "enum_value": "CULTIST_7",
+        "display_label": "Cultist Tier 7",
+        "description": "Undead boss-level warlocks. Working title (GDD-461).",
+        "sort_order": 70,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "PROJECTILE",
+        "display_label": "Projectile",
+        "description": "Projectile. Fixed list value (GDD-740).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "HITSCAN",
+        "display_label": "Hitscan",
+        "description": "Hitscan. Fixed list value (GDD-740).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "BEAM",
+        "display_label": "Beam",
+        "description": "Beam. Fixed list value (GDD-740).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "SPRAY",
+        "display_label": "Spray",
+        "description": "Spray. Fixed list value (GDD-740).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DELIVERY",
+        "enum_value": "SELF",
+        "display_label": "Self",
+        "description": "Self. Fixed list value (GDD-740).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "HEAT",
+        "display_label": "Heat",
+        "description": "Heat. Fixed list value (GDD-740).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "PSYCHIC",
+        "display_label": "Psychic",
+        "description": "Psychic. Fixed list value (GDD-740).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "ELECTRICAL",
+        "display_label": "Electrical",
+        "description": "Electrical. Fixed list value (GDD-740).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "POISON",
+        "display_label": "Poison",
+        "description": "Poison. Fixed list value (GDD-740).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "FORCE",
+        "display_label": "Force",
+        "description": "Force. Fixed list value (GDD-740).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_DAMAGE_TYPE",
+        "enum_value": "NECROTIC",
+        "display_label": "Necrotic",
+        "description": "Necrotic. Fixed list value (GDD-740).",
+        "sort_order": 60,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "DIRECT",
+        "display_label": "Direct",
+        "description": "Direct. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "EFFECT_OVER_TIME",
+        "display_label": "Effect over time",
+        "description": "Effect over time. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_EFFECT",
+        "enum_value": "AREA_DAMAGE_OVER_TIME",
+        "display_label": "Area of effect damage over time",
+        "description": "Area of effect damage over time. Working list value from the recorded spells (GDD-755, assistant proposal).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "NA",
+        "display_label": "Not applicable",
+        "description": "Not applicable. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "NONE",
+        "display_label": "None",
+        "description": "None. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "LOW",
+        "display_label": "Low",
+        "description": "Low. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "MEDIUM",
+        "display_label": "Medium",
+        "description": "Medium. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "HIGH",
+        "display_label": "High",
+        "description": "High. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 50,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_MAGNITUDE",
+        "enum_value": "VERY_HIGH",
+        "display_label": "Very high",
+        "description": "Very high. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 60,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "SELF",
+        "display_label": "Self",
+        "description": "Self. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "SHORT",
+        "display_label": "Short",
+        "description": "Short. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "MEDIUM",
+        "display_label": "Medium",
+        "description": "Medium. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "SPELL_RANGE",
+        "enum_value": "LONG",
+        "display_label": "Long",
+        "description": "Long. Relative placeholder rating from the recorded spells (GDD-740, GDD-755); tuned in Unity (GDD-743).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "RED",
+        "display_label": "Red",
+        "description": "Red. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "BLUE",
+        "display_label": "Blue",
+        "description": "Blue. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 20,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "YELLOW",
+        "display_label": "Yellow",
+        "description": "Yellow. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 30,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "PURPLE",
+        "display_label": "Purple",
+        "description": "Purple. Vial color that identifies the contents (GDD-700, GDD-768).",
+        "sort_order": 40,
+        "active": true
+      },
+      {
+        "enum_group": "VIAL_COLOR",
+        "enum_value": "GREEN",
+        "display_label": "Green",
+        "description": "Green. Vial color that identifies the contents (GDD-700, GDD-768).",
         "sort_order": 50,
         "active": true
       }
@@ -816,19 +1104,41 @@
         "standing_operation_label": "Response Readiness",
         "sort_order": 20,
         "active": true
+      },
+      {
+        "capability_id": "CAP_EMERGENCY_TRANSPORT",
+        "display_name": "Emergency Transport",
+        "description": "V107 draft: Supports emergency retrieval and medical transport. Staffing and facility mapping are not yet configured.",
+        "standing_operation_label": "",
+        "sort_order": 70,
+        "active": false
+      },
+      {
+        "capability_id": "CAP_RESEARCH",
+        "display_name": "Research Facility",
+        "description": "V107 draft: Supports evidence analysis and research tasks. Staffing and facility mapping are not yet configured.",
+        "standing_operation_label": "",
+        "sort_order": 80,
+        "active": false
+      },
+      {
+        "capability_id": "CAP_EVIDENCE_STORAGE",
+        "display_name": "Evidence Storage",
+        "description": "V107 draft: Supports custody and warehouse workflows. Staffing and facility mapping are not yet configured.",
+        "standing_operation_label": "",
+        "sort_order": 90,
+        "active": false
+      },
+      {
+        "capability_id": "CAP_ANOMALOUS_CONTAINMENT",
+        "display_name": "Anomalous Containment",
+        "description": "V107 draft: Supports anomalous evidence or entity containment. Staffing and facility mapping are not yet configured.",
+        "standing_operation_label": "",
+        "sort_order": 100,
+        "active": false
       }
     ],
     "facility_capabilities": [
-      {
-        "facility_id": "TECHOPS_HUB",
-        "capability_id": "ELECTRONIC_SURVEILLANCE",
-        "display_name_override": "",
-        "max_concurrent_personnel": 2,
-        "initial_tier_id": "OPERATIONAL",
-        "foims_panel_id": "FOIMS_TECHOPS_SURVEILLANCE",
-        "sort_order": 10,
-        "active": true
-      },
       {
         "facility_id": "FIELD_OPERATIONS_ROOM",
         "capability_id": "OCCULT_RESPONSE",
@@ -836,6 +1146,16 @@
         "max_concurrent_personnel": 2,
         "initial_tier_id": "UNBUILT",
         "foims_panel_id": "FOIMS_FIELD_OCCULT_RESPONSE",
+        "sort_order": 10,
+        "active": true
+      },
+      {
+        "facility_id": "TECHOPS_HUB",
+        "capability_id": "ELECTRONIC_SURVEILLANCE",
+        "display_name_override": "",
+        "max_concurrent_personnel": 2,
+        "initial_tier_id": "UNBUILT",
+        "foims_panel_id": "FOIMS_TECHOPS_SURVEILLANCE",
         "sort_order": 10,
         "active": true
       }
@@ -853,9 +1173,9 @@
       {
         "capability_id": "ELECTRONIC_SURVEILLANCE",
         "qualification_id": "DATA_SYSTEMS",
-        "min_contributors": 0,
+        "min_contributors": 1,
         "preferred_contributors": 1,
-        "max_contributors": 1,
+        "max_contributors": 2,
         "sort_order": 20,
         "active": true
       },
@@ -871,7 +1191,7 @@
       {
         "capability_id": "OCCULT_RESPONSE",
         "qualification_id": "OCCULT_RESPONSE",
-        "min_contributors": 0,
+        "min_contributors": 1,
         "preferred_contributors": 1,
         "max_contributors": 2,
         "sort_order": 20,
@@ -903,7 +1223,7 @@
         "facility_id": "TECHOPS_HUB",
         "capability_id": "ELECTRONIC_SURVEILLANCE",
         "qualification_id": "DATA_SYSTEMS",
-        "min_contributors": 0,
+        "min_contributors": 1,
         "preferred_contributors": 1,
         "max_contributors": 1,
         "sort_order": 2,
@@ -912,28 +1232,199 @@
     ],
     "task_templates": [
       {
-        "task_template_id": "SIGNAL_REVIEW",
-        "display_name": "Priority Signal Review",
-        "description": "Analyze and classify urgent signal interference.",
-        "capability_id": "ELECTRONIC_SURVEILLANCE",
-        "priority": "HIGH",
-        "default_target_effort_minutes": 240,
-        "default_deadline_minutes": 120,
-        "auto_allocate": true,
+        "task_template_id": "PROCESS_EVIDENCE_PAPER",
+        "display_name": "Process Paper Evidence",
+        "description": "Process paper evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "PAPER_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
         "sort_order": 10,
-        "active": true
+        "active": false
       },
       {
-        "task_template_id": "OCCULT_INCIDENT_RESPONSE",
-        "display_name": "Occult Incident Response",
-        "description": "Coordinate specialized response to an anomalous field incident.",
-        "capability_id": "OCCULT_RESPONSE",
-        "priority": "CRITICAL",
-        "default_target_effort_minutes": 360,
-        "default_deadline_minutes": 180,
-        "auto_allocate": true,
+        "task_template_id": "PROCESS_EVIDENCE_PHOTOGRAPHIC",
+        "display_name": "Process Photographic Evidence",
+        "description": "Process photographic evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "PHOTO_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
         "sort_order": 20,
-        "active": true
+        "active": false
+      },
+      {
+        "task_template_id": "PROCESS_EVIDENCE_DIGITAL",
+        "display_name": "Process Digital Evidence",
+        "description": "Process digital evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "DIGITAL_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 30,
+        "active": false
+      },
+      {
+        "task_template_id": "PROCESS_EVIDENCE_AUDIO",
+        "display_name": "Process Audio Evidence",
+        "description": "Process audio evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "AUDIO_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 40,
+        "active": false
+      },
+      {
+        "task_template_id": "PROCESS_EVIDENCE_VIDEO",
+        "display_name": "Process Video Evidence",
+        "description": "Process video evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "VIDEO_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 50,
+        "active": false
+      },
+      {
+        "task_template_id": "PROCESS_EVIDENCE_CHEMICAL",
+        "display_name": "Process Chemical Evidence",
+        "description": "Process chemical evidence into pooled Admissible Evidence. Requires the matching forensics station plus analyst computer/device access. Skills, resource flows and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "CHEMICAL_FORENSICS",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 60,
+        "active": false
+      },
+      {
+        "task_template_id": "INVESTIGATE",
+        "display_name": "Investigate",
+        "description": "Gather weighted-random mixed evidence in an operational territory. Weights and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "TERRITORY",
+        "target_family_id": "",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 70,
+        "active": false
+      },
+      {
+        "task_template_id": "MISSION_DEPLOYMENT",
+        "display_name": "Mission Deployment",
+        "description": "Deploy agents to a mission area. Success shares player mission rewards; evidence recovery, injury and death resolution are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "MISSION_AREA",
+        "target_family_id": "",
+        "loop_task": false,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 80,
+        "active": false
+      },
+      {
+        "task_template_id": "UNDERCOVER_7_DAY",
+        "display_name": "Undercover Investigation - 7 Days",
+        "description": "Three payouts over seven days. Cover risk is checked at payouts; blown cover kills the agent and forfeits that payout and remaining payouts. Highest-risk duration; chances and reward amounts are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "TERRITORY",
+        "target_family_id": "",
+        "loop_task": false,
+        "time_to_complete_minutes": 10080,
+        "reward_mode": "PERIODIC_LUMP_SUM",
+        "payout_count": 3,
+        "sort_order": 90,
+        "active": false
+      },
+      {
+        "task_template_id": "UNDERCOVER_14_DAY",
+        "display_name": "Undercover Investigation - 14 Days",
+        "description": "Three payouts over fourteen days. Cover risk is checked at payouts; blown cover kills the agent and forfeits that payout and remaining payouts. Chances and reward amounts are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "TERRITORY",
+        "target_family_id": "",
+        "loop_task": false,
+        "time_to_complete_minutes": 20160,
+        "reward_mode": "PERIODIC_LUMP_SUM",
+        "payout_count": 3,
+        "sort_order": 100,
+        "active": false
+      },
+      {
+        "task_template_id": "UNDERCOVER_31_DAY",
+        "display_name": "Undercover Investigation - 31 Days",
+        "description": "Three payouts over thirty-one days. Cover risk is checked at payouts; blown cover kills the agent and forfeits that payout and remaining payouts. Safest duration; chances and reward amounts are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "TERRITORY",
+        "target_family_id": "",
+        "loop_task": false,
+        "time_to_complete_minutes": 44640,
+        "reward_mode": "PERIODIC_LUMP_SUM",
+        "payout_count": 3,
+        "sort_order": 110,
+        "active": false
+      },
+      {
+        "task_template_id": "FIELD_SURVEILLANCE",
+        "display_name": "Field Surveillance",
+        "description": "Analysts investigate in the field. Requires surveillance equipment and at least three analysts. Equipment and staffing rules, weights and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "TERRITORY",
+        "target_family_id": "",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 120,
+        "active": false
+      },
+      {
+        "task_template_id": "TECH_DEVELOPMENT",
+        "display_name": "Tech Development",
+        "description": "Produce Research Points for specified equipment and tactical gear unlocks, primarily Evidence gathering/processing technology. Station, staffing and rates are not configured.",
+        "capability_id": "",
+        "priority": "NORMAL",
+        "target_type": "STATION",
+        "target_family_id": "",
+        "loop_task": true,
+        "time_to_complete_minutes": null,
+        "reward_mode": "CONTINUOUS",
+        "payout_count": 0,
+        "sort_order": 130,
+        "active": false
       }
     ]
   }

@@ -1,0 +1,103 @@
+{
+  "schema": "doda.weapon_catalog",
+  "toolVersion": "0.3.0",
+  "generatedAtUtc": "2026-12-10T16:45:04.554123+00:00",
+  "weapons": [
+    {
+      "weaponId": "WPN_BERETTA_M92",
+      "displayName": "Beretta M92",
+      "weaponType": "PISTOL",
+      "carryMode": "HOLSTERABLE",
+      "engineClass": null,
+      "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
+      "sourceReference": "User decision 2026-10-08 (TERR-09)",
+      "description": "Engine class blank until supplied.",
+      "sortOrder": 10,
+      "active": false
+    },
+    {
+      "weaponId": "WPN_PUMP_SHOTGUN",
+      "displayName": "Pump-Action Shotgun",
+      "weaponType": "SHOTGUN",
+      "carryMode": "HOLSTERABLE",
+      "engineClass": null,
+      "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
+      "sourceReference": "User decision 2026-10-08 (TERR-09)",
+      "description": "Engine class blank until supplied.",
+      "sortOrder": 20,
+      "active": false
+    },
+    {
+      "weaponId": "WPN_MP5KSD",
+      "displayName": "MP5kSD",
+      "weaponType": "SMG",
+      "carryMode": "HOLSTERABLE",
+      "engineClass": null,
+      "tags": [
+        "SUPPRESSED"
+      ],
+      "fireModes": [
+        "SEMI",
+        "BURST",
+        "AUTO"
+      ],
+      "defaultFireMode": "SEMI",
+      "burstRounds": 3,
+      "sourceReference": "User decision 2026-10-08 (TERR-09)",
+      "description": "Engine class blank until supplied.",
+      "sortOrder": 30,
+      "active": false
+    },
+    {
+      "weaponId": "WPN_CULTIST_DAGGER",
+      "displayName": "Dagger",
+      "weaponType": "MELEE",
+      "carryMode": "HELD_ONLY",
+      "engineClass": null,
+      "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
+      "sourceReference": "User decision 2026-12-10 (GDD-746; GDD-749)",
+      "description": "Special weapon. Can be picked up and held and used and dropped but not stored or holstered. Engine class blank until supplied.",
+      "sortOrder": 40,
+      "active": false
+    },
+    {
+      "weaponId": "WPN_CULTIST_SWORD",
+      "displayName": "Sword",
+      "weaponType": "MELEE",
+      "carryMode": "HELD_ONLY",
+      "engineClass": null,
+      "tags": [],
+      "fireModes": [],
+      "defaultFireMode": null,
+      "burstRounds": null,
+      "sourceReference": "User decision 2026-12-10 (GDD-746; GDD-749)",
+      "description": "Special weapon. Can be picked up and held and used and dropped but not stored or holstered. Engine class blank until supplied.",
+      "sortOrder": 50,
+      "active": false
+    }
+  ],
+  "rules": {
+    "sharedBy": [
+      "PLAYER",
+      "AGENTS",
+      "HOSTILES"
+    ],
+    "heldOnlyMeaning": "HELD_ONLY weapons can be picked up, held, used and dropped but not stored in inventory or holstered (GDD-749).",
+    "agentPreferredWeapon": "ONE_RANDOMIZED_PER_AGENT_DESIGN_LATER"
+  },
+  "openItems": {
+    "WPN-OPEN-01": "Engine class names for each weapon.",
+    "WPN-OPEN-02": "More pistols, shotguns and one or two assault rifles; weapon statistics and balance values.",
+    "WPN-OPEN-03": "Tactical gear catalog, agent weapon proficiency, and how loadout weights mission dice."
+  },
+  "runtimeImplemented": false
+}
