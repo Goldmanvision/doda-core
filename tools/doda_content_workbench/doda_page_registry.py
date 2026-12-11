@@ -609,6 +609,8 @@ TABLE_METADATA: dict[str, TableSpec] = {
             FieldSpec("tier_id", "Mission Tier (blank for authored-only)", kind="ref", ref_table="mission_tiers", required=False),
             FieldSpec("cultist_class", "Cultist Class (optional)", required=False),
             FieldSpec("cultist_variant", "Cultist Variant (optional, one lowercase letter)", required=False),
+            FieldSpec("vial_drop_min", "Vial Drop Minimum (whole number, optional, set with the maximum)", required=False),
+            FieldSpec("vial_drop_max", "Vial Drop Maximum (whole number, optional, set with the minimum)", required=False),
             FieldSpec("authored_only", "Authored Mission Areas Only", kind="bool"),
             FieldSpec("placeholder", "Placeholder (to be replaced)", kind="bool"),
             FieldSpec("source_reference", "Source Reference", required=False),

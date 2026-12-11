@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 r"""DoDA Content Workbench - hostile catalog (authoring only, no runtime).
 Hostiles share the player's weapon catalog (TERR-09). Tier matches mission tiers, except hostiles
-used only in authored mission areas. No balance values are authored here."""
+used only in authored mission areas. No balance values are authored here, apart from the optional
+vial_drop_min and vial_drop_max total range (GDD-709, GDD-768)."""
 
 from __future__ import annotations
 
@@ -19,10 +20,11 @@ import doda_weapon_rules as wpn
 
 TOOL_VERSION = "0.2.0"
 HOSTILES_FILE = "hostiles.csv"
-HOSTILE_COLUMNS = ["hostile_id", "display_name", "engine_class", "weapon_id", "tier_id", "cultist_class", "cultist_variant", "authored_only",
+HOSTILE_COLUMNS = ["hostile_id", "display_name", "engine_class", "weapon_id", "tier_id", "cultist_class", "cultist_variant", "vial_drop_min", "vial_drop_max", "authored_only",
                    "placeholder", "source_reference", "description", "sort_order", "active"]
 CLASS_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 VARIANT_RE = re.compile(r"^[a-z]$")
+COUNT_RE = re.compile(r"^[0-9]+$")
 ENUM_FILE = "enum_catalog.csv"
 ENUM_COLUMNS = ["enum_group", "enum_value", "display_label", "description", "sort_order", "active"]
 CULTIST_GROUP = "CULTIST_CLASS"
@@ -108,8 +110,20 @@ def validate_hostiles(root, res):
             if pair in seen_variants:
                 res.errors.append(f"{ctx}: duplicate cultist_class and cultist_variant '{cclass}' '{cvariant}'")
             seen_variants.add(pair)
+        vmin_raw = r["vial_drop_min"].strip()
+        vmax_raw = r["vial_drop_max"].strip()
+        vmin = vmax = None
+        if bool(vmin_raw) != bool(vmax_raw):
+            res.errors.append(f"{ctx}: vial_drop_min and vial_drop_max must both be set or both be blank")
+        elif vmin_raw:
+            if not COUNT_RE.match(vmin_raw) or not COUNT_RE.match(vmax_raw):
+                res.errors.append(f"{ctx}: vial_drop_min and vial_drop_max must be whole numbers, 0 or more")
+            else:
+                vmin, vmax = int(vmin_raw), int(vmax_raw)
+                if vmax < vmin:
+                    res.errors.append(f"{ctx}: vial_drop_max must be at least vial_drop_min")
         items.append({"hostileId": hid, "displayName": r["display_name"], "engineClass": ec or None,
-                      "weaponId": wid or None, "tierId": tid or None, "cultistClass": cclass or None, "cultistVariant": cvariant or None, "authoredOnly": authored,
+                      "weaponId": wid or None, "tierId": tid or None, "cultistClass": cclass or None, "cultistVariant": cvariant or None, "vialDropMin": vmin, "vialDropMax": vmax, "authoredOnly": authored,
                       "placeholder": placeholder, "sourceReference": r["source_reference"] or None,
                       "description": r["description"],
                       "sortOrder": net._int(r["sort_order"], ctx, "sort_order", res), "active": active})
