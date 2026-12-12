@@ -10,6 +10,7 @@ import doda_evidence_instance_rules as evidence_rules
 VASE_TYPES_FILE = "vase_types.csv"
 VASE_COLUMNS = ["vase_type_id", "display_name", "description", "sort_order", "active"]
 TOOL_VERSION = "0.1.0"
+CONTRACT_VERSION = "2026-12-12.1"
 RULES_FILE = "evidence_vase_rules.csv"
 RULE_COLUMNS = ["evidence_instance_id", "vase_type_id", "active", "notes"]
 
@@ -137,6 +138,7 @@ def export(root):
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "schema": "doda.rose_vase_rules",
+        "contractVersion": CONTRACT_VERSION,
         "toolVersion": TOOL_VERSION,
         "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "runtimeImplemented": False,

@@ -1,7 +1,8 @@
 {
   "schema": "doda.rose_vase_rules",
+  "contractVersion": "2026-12-12.1",
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-12T21:05:36.905239+00:00",
+  "generatedAtUtc": "2026-12-12T21:34:42.998388+00:00",
   "runtimeImplemented": false,
   "vaseTypes": [],
   "roseEvidence": [],

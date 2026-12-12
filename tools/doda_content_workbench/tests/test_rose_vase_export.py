@@ -79,6 +79,7 @@ class RoseVaseExportTests(unittest.TestCase):
         self.assertEqual(path, self.root / "generated/data/rose_vase_rules.json")
         payload = self.load(path)
         self.assertEqual(payload["schema"], "doda.rose_vase_rules")
+        self.assertEqual(payload["contractVersion"], rose_vase.CONTRACT_VERSION)
         self.assertFalse(payload["runtimeImplemented"])
         self.assertEqual(
             [v["vaseTypeId"] for v in payload["vaseTypes"]], ["VASE_A", "VASE_B"]
