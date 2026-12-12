@@ -50,7 +50,7 @@ class VaseTypeTests(unittest.TestCase):
         result = net.Result()
         data = rose_vase.validate_rose_vase_rules(self.root, result)
         self.assertTrue(result.valid, result.errors)
-        self.assertEqual(data, {"vaseTypes": []})
+        self.assertEqual(data, {"vaseTypes": [], "rules": []})
         self.assertTrue(any("not present" in w for w in result.warnings))
 
     def test_duplicate(self):
