@@ -34,6 +34,7 @@ class EvidenceInstanceUITests(unittest.TestCase):
         self.assertEqual(fields["evidence_resource_id"].kind, "evidence_ref")
         self.assertEqual(fields["base_value_min"].kind, "int")
         self.assertEqual(fields["base_value_max"].kind, "int")
+        self.assertEqual(fields["is_rose"].kind, "bool")
         self.assertTrue(fields["description"].multiline)
         self.assertTrue(all(f.required for f in fields.values()))
 

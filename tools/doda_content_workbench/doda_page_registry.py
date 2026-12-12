@@ -1002,6 +1002,7 @@ TABLE_METADATA["evidence_type_instances"] = TableSpec(
         FieldSpec("base_value_max", "Maximum Base Value (points per piece)", kind="int"),
         FieldSpec("description", "Description", multiline=True),
         FieldSpec("sort_order", "Sort Order", kind="int"),
+        FieldSpec("is_rose", "ROSE Evidence", kind="bool"),
         FieldSpec("active", "Active", kind="bool"),
     ),
 )

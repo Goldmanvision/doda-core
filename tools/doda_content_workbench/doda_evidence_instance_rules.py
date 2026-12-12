@@ -10,7 +10,8 @@ import doda_resource_rules as resources
 INSTANCES_FILE = "evidence_type_instances.csv"
 COLUMNS = [
     "evidence_instance_id", "display_name", "evidence_resource_id",
-    "base_value_min", "base_value_max", "description", "sort_order", "active",
+    "base_value_min", "base_value_max", "description", "sort_order", "is_rose",
+    "active",
 ]
 EVIDENCE_RESOURCES = (
     "EVIDENCE_PAPER", "EVIDENCE_PHOTOGRAPHIC", "EVIDENCE_DIGITAL",
@@ -23,6 +24,16 @@ def whole_value(raw):
     if not re.fullmatch(r"[0-9]+", text):
         raise ValueError("Base value must be a nonnegative whole number")
     return int(text)
+
+
+def rose_flag(raw, ctx, result):
+    text = str(raw).strip().lower()
+    if text == "true":
+        return True
+    if text == "false":
+        return False
+    result.errors.append(ctx + ": is_rose must be true or false, got '" + str(raw) + "'")
+    return False
 
 
 def validate_instances(root, result):
@@ -48,6 +59,7 @@ def validate_instances(root, result):
             if not row[field]:
                 result.errors.append(ctx + ": " + field + " is required")
         active = net._bool(row["active"], ctx, result)
+        is_rose = rose_flag(row["is_rose"], ctx, result)
         rid = row["evidence_resource_id"]
         if rid not in eligible:
             result.errors.append(ctx + ": not an authored evidence stockpile: " + rid)
@@ -70,6 +82,7 @@ def validate_instances(root, result):
             "evidenceInstanceId": iid, "displayName": row["display_name"],
             "evidenceResourceId": rid, "baseValueMin": low, "baseValueMax": high,
             "description": row["description"], "sortOrder": order, "active": active,
+            "isRose": is_rose,
         })
     return {"definitions": sorted(
         items, key=lambda item: (item["sortOrder"] or 0, item["evidenceInstanceId"])

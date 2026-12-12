@@ -1,7 +1,7 @@
 {
   "schema": "doda.evidence_type_instances",
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T16:45:04.533241+00:00",
+  "generatedAtUtc": "2026-12-12T20:37:24.686437+00:00",
   "definitions": [
     {
       "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
@@ -11,7 +11,8 @@
       "baseValueMax": 1,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 10,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
@@ -21,7 +22,8 @@
       "baseValueMax": 5,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 20,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
@@ -31,7 +33,8 @@
       "baseValueMax": 3,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 30,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
@@ -41,7 +44,8 @@
       "baseValueMax": 6,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 40,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
@@ -51,7 +55,8 @@
       "baseValueMax": 5,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 50,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_PHOTO_VICTIM",
@@ -61,7 +66,8 @@
       "baseValueMax": 10,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 60,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_PHOTO_CRIME",
@@ -71,7 +77,8 @@
       "baseValueMax": 20,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 70,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
@@ -81,7 +88,8 @@
       "baseValueMax": 50,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 80,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
@@ -91,7 +99,8 @@
       "baseValueMax": 30,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 90,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
@@ -101,7 +110,8 @@
       "baseValueMax": 100,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 100,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
@@ -111,7 +121,8 @@
       "baseValueMax": 20,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 110,
-      "active": true
+      "active": true,
+      "isRose": false
     },
     {
       "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
@@ -121,7 +132,8 @@
       "baseValueMax": 100,
       "description": "Starting definition; value is points per piece before collection modifiers.",
       "sortOrder": 120,
-      "active": true
+      "active": true,
+      "isRose": false
     }
   ],
   "runtimeImplemented": false,

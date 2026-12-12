@@ -17,7 +17,7 @@ class EvidenceInstanceTests(unittest.TestCase):
         self.resource_active = "true"
         self.columns = evidence.COLUMNS
         self.rows = [dict(zip(evidence.COLUMNS, (
-            "EVI_NOTE", "Note", "EVIDENCE_PAPER", "1", "1", "Test.", "10", "true",
+            "EVI_NOTE", "Note", "EVIDENCE_PAPER", "1", "1", "Test.", "10", "false", "true",
         )))]
 
     def tearDown(self):
@@ -89,6 +89,7 @@ class EvidenceInstanceTests(unittest.TestCase):
         for field, raw in (
             ("display_name", ""), ("description", ""),
             ("active", "maybe"), ("sort_order", "-1"),
+            ("is_rose", "maybe"), ("is_rose", ""), ("is_rose", "1"), ("is_rose", "yes"),
         ):
             with self.subTest(field=field):
                 old = self.rows[0][field]
@@ -115,3 +116,23 @@ class EvidenceInstanceTests(unittest.TestCase):
         self.assertFalse(result.valid)
         self.assertIsNone(failed)
         self.assertEqual(path.read_bytes(), old)
+
+    def test_is_rose_values_and_export(self):
+        self.rows[0]["is_rose"] = "TRUE"
+        self.rows.append(dict(self.rows[0], evidence_instance_id="EVI_PLAIN", is_rose="false"))
+        result, data = self.validate()
+        self.assertTrue(result.valid, result.errors)
+        flags = {d["evidenceInstanceId"]: d["isRose"] for d in data["definitions"]}
+        self.assertEqual(flags, {"EVI_NOTE": True, "EVI_PLAIN": False})
+        result, path = evidence.export(self.root)
+        self.assertTrue(result.valid, result.errors)
+        exported = {
+            d["evidenceInstanceId"]: d["isRose"]
+            for d in json.loads(path.read_bytes())["definitions"]
+        }
+        self.assertEqual(exported, flags)
+
+    def test_is_rose_missing_column(self):
+        self.columns = [c for c in evidence.COLUMNS if c != "is_rose"]
+        self.rows[0].pop("is_rose")
+        self.assertFalse(self.validate()[0].valid)
