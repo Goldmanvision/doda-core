@@ -32,6 +32,7 @@ import doda_task_staffing_rules
 import doda_collection_rules
 import doda_collection_model_rules
 import doda_evidence_instance_rules
+import doda_rose_vase_rules
 import doda_task_prerequisite_rules
 import doda_vehicle_rules
 import doda_spell_rules
@@ -187,6 +188,7 @@ def validate_rules(project_root, log=None):
     doda_collection_rules.validate_collection(project_root, result)
     doda_collection_model_rules.validate_models(project_root, result)
     doda_evidence_instance_rules.validate_instances(project_root, result)
+    doda_rose_vase_rules.validate_rose_vase_rules(project_root, result)
     doda_task_prerequisite_rules.validate_prerequisites(project_root, result)
     doda_vehicle_rules.validate_vehicles(project_root, result)
     doda_spell_rules.validate_spells(project_root, result)

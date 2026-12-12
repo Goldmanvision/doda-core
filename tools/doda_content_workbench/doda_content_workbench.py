@@ -1027,6 +1027,9 @@ def validate_project(project_root: Path) -> ValidationResult:
     if (source_directory / "evidence_type_instances.csv").is_file():
         import doda_evidence_instance_rules
         doda_evidence_instance_rules.validate_instances(project_root, result)
+    if (source_directory / "vase_types.csv").is_file():
+        import doda_rose_vase_rules
+        doda_rose_vase_rules.validate_rose_vase_rules(project_root, result)
     if (source_directory / "task_prerequisites.csv").is_file():
         import doda_task_prerequisite_rules
         doda_task_prerequisite_rules.validate_prerequisites(project_root, result)
