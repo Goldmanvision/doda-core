@@ -1,6 +1,8 @@
 """ROSE evidence vase types and rules; definitions only, no scene links or runtime pickup."""
 import argparse
+import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 import doda_network_rules as net
 import doda_evidence_instance_rules as evidence_rules
@@ -42,20 +44,25 @@ def validate_vase_types(root, result):
     )
 
 
-def validate_evidence_vase_rules(root, result, vase_types):
+def read_evidence_flags(root):
     root = Path(root)
-    scratch = net.Result()
-    evidence_rows = net.read_table(
+    rows = net.read_table(
         root / "data_authoring/source" / evidence_rules.INSTANCES_FILE,
-        evidence_rules.COLUMNS, "evidence_type_instances", scratch,
+        evidence_rules.COLUMNS, "evidence_type_instances", net.Result(),
     )
-    evidence = {
+    return {
         row["evidence_instance_id"]: {
             "isRose": row["is_rose"].strip().lower() == "true",
             "active": row["active"].strip().lower() in ("true", "1", "yes"),
         }
-        for row in evidence_rows or []
+        for row in rows or []
     }
+
+
+def validate_evidence_vase_rules(root, result, vase_types):
+    root = Path(root)
+    evidence = read_evidence_flags(root)
+
     vases = {item["vaseTypeId"]: item for item in vase_types}
     rows = net.read_table(
         root / "data_authoring/source" / RULES_FILE,
@@ -107,17 +114,75 @@ def validate_rose_vase_rules(root, result):
     return {"vaseTypes": vase_types, "rules": rules}
 
 
+def export(root):
+    root = Path(root)
+    result = net.Result()
+    data = validate_rose_vase_rules(root, result)
+    if not result.valid:
+        return result, None
+    evidence = read_evidence_flags(root)
+    active_vases = {
+        item["vaseTypeId"] for item in data["vaseTypes"] if item["active"]
+    }
+    rose = sorted(eid for eid, info in evidence.items() if info["isRose"])
+    allowed = {
+        eid: sorted(
+            item["vaseTypeId"] for item in data["rules"]
+            if item["evidenceInstanceId"] == eid and item["active"]
+            and item["vaseTypeId"] in active_vases
+        )
+        for eid in rose
+    }
+    path = root / "generated/data/rose_vase_rules.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema": "doda.rose_vase_rules",
+        "toolVersion": TOOL_VERSION,
+        "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "runtimeImplemented": False,
+        "vaseTypes": data["vaseTypes"],
+        "roseEvidence": [
+            {"evidenceInstanceId": eid, "active": evidence[eid]["active"]}
+            for eid in rose
+        ],
+        "evidenceVaseRules": data["rules"],
+        "allowedVaseTypesByEvidence": allowed,
+        "rules": {
+            "roseFlagLivesOnEvidenceTypeInstances": True,
+            "allowedVaseTypesComeFromActiveRulesOnly": True,
+            "inactiveVaseTypesAreNeverAllowed": True,
+            "definitionsCreateNoScenePlacement": True,
+            "sceneLinksImplemented": False,
+            "runtimePickupImplemented": False,
+        },
+        "openItems": {
+            "ROSE-01": "Scene links and runtime placement, selection and pickup of vases.",
+            "ROSE-02": "Player-facing handling of an active ROSE evidence instance with no allowed vase type; validation currently warns.",
+        },
+    }
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+    return result, path
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("validate",))
+    parser.add_argument("command", choices=("validate", "export"))
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args(argv)
-    result = net.Result()
-    validate_rose_vase_rules(args.root, result)
+    path = None
+    if args.command == "export":
+        result, path = export(args.root)
+    else:
+        result = net.Result()
+        validate_rose_vase_rules(args.root, result)
     for message in result.warnings:
         print("WARNING:", message)
     for message in result.errors:
         print("ERROR:", message)
+    if path:
+        print("Exported:", path)
     print("RESULT:", "PASS" if result.valid else "FAIL")
     return 0 if result.valid else 1
 

@@ -76,6 +76,7 @@ RULES_OUTPUTS = (
     ("doda_authored_mission_rules", "generated/data/authored_mission_catalog.json", True),
     ("doda_spell_rules", "generated/data/spell_catalog.json", True),
     ("doda_vial_rules", "generated/data/vial_catalog.json", True),
+    ("doda_rose_vase_rules", "generated/data/rose_vase_rules.json", True),
 )
 
 ZSCRIPT_OUTPUTS = (
@@ -283,6 +284,9 @@ def export_rules(project_root, log=None, announce=False):
         vial_result, vial_path = doda_vial_rules.export(project_root)
         _absorb(result, vial_result)
         _announce(log, "Vial catalog exported:", vial_path)
+        rose_result, rose_path = doda_rose_vase_rules.export(project_root)
+        _absorb(result, rose_result)
+        _announce(log, "ROSE vase rules exported:", rose_path)
         if (equipment_result.valid and care_result.valid and condition_result.valid
                 and attribute_result.valid and pcare_result.valid and time_result.valid and rc_result.valid):
             catalog_path, catalog_sha, included = doda_zscript_catalog.generate(project_root)

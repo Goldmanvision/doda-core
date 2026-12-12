@@ -1,0 +1,22 @@
+{
+  "schema": "doda.rose_vase_rules",
+  "toolVersion": "0.1.0",
+  "generatedAtUtc": "2026-12-12T21:05:36.905239+00:00",
+  "runtimeImplemented": false,
+  "vaseTypes": [],
+  "roseEvidence": [],
+  "evidenceVaseRules": [],
+  "allowedVaseTypesByEvidence": {},
+  "rules": {
+    "roseFlagLivesOnEvidenceTypeInstances": true,
+    "allowedVaseTypesComeFromActiveRulesOnly": true,
+    "inactiveVaseTypesAreNeverAllowed": true,
+    "definitionsCreateNoScenePlacement": true,
+    "sceneLinksImplemented": false,
+    "runtimePickupImplemented": false
+  },
+  "openItems": {
+    "ROSE-01": "Scene links and runtime placement, selection and pickup of vases.",
+    "ROSE-02": "Player-facing handling of an active ROSE evidence instance with no allowed vase type; validation currently warns."
+  }
+}
