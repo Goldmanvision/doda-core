@@ -38,6 +38,7 @@ import doda_task_staffing_rules as task_staffing_rules
 import doda_collection_rules as collection_rules
 import doda_collection_model_rules as collection_model_rules
 import doda_evidence_instance_rules as evidence_instance_rules
+import doda_rose_vase_rules as rose_vase_rules
 import doda_task_prerequisite_rules as prerequisite_rules
 import doda_vehicle_rules as vehicle_rules
 import doda_equipment_rules as equipment_rules
@@ -164,6 +165,9 @@ def validate_candidate(project_root: Path, table: str, rows: list[dict[str, str]
             prerequisite_rules.validate_prerequisites(tmp_root, res)
         if (tmp_src / vehicle_rules.VEHICLE_TYPES_FILE).is_file():
             vehicle_rules.validate_vehicles(tmp_root, res)
+        if ((tmp_src / rose_vase_rules.VASE_TYPES_FILE).is_file()
+                or (tmp_src / rose_vase_rules.RULES_FILE).is_file()):
+            rose_vase_rules.validate_rose_vase_rules(tmp_root, res)
         return res
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
@@ -928,6 +932,14 @@ def install_network_editor(app: Any) -> None:
     app.notebook.add(evidence_tab, text="Evidence Type Instances — Editor")
     app.network_editors.append(NetworkTableEditor(
         app, evidence_tab, "evidence_type_instances", "Evidence Type Instances"))
+    vase_types_tab = ttk.Frame(app.notebook, padding=10)
+    app.notebook.add(vase_types_tab, text="Vase Types — Editor")
+    app.network_editors.append(NetworkTableEditor(
+        app, vase_types_tab, "vase_types", "Vase Types"))
+    vase_rules_tab = ttk.Frame(app.notebook, padding=10)
+    app.notebook.add(vase_rules_tab, text="Evidence Vase Rules — Editor")
+    app.network_editors.append(NetworkTableEditor(
+        app, vase_rules_tab, "evidence_vase_rules", "Evidence Vase Rules"))
     prerequisite_tab = ttk.Frame(app.notebook, padding=10)
     app.notebook.add(prerequisite_tab, text="Task Prerequisites — Editor")
     app.network_editors.append(NetworkTableEditor(

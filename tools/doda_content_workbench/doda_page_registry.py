@@ -1008,6 +1008,33 @@ TABLE_METADATA["evidence_type_instances"] = TableSpec(
 )
 
 
+import doda_rose_vase_rules as rose_vase_rules
+
+PAGES += (
+    PageSpec("vase_types", "Content", "Vase Types", "Vase Types", ("vase_types",)),
+    PageSpec("evidence_vase_rules", "Content", "Evidence Vase Rules",
+             "Evidence Vase Rules", ("evidence_vase_rules",)),
+)
+TABLE_METADATA["vase_types"] = TableSpec(
+    "vase_types", rose_vase_rules.VASE_TYPES_FILE, "vase_type_id", (
+        FieldSpec("vase_type_id", "Vase Type ID"),
+        FieldSpec("display_name", "Display Name"),
+        FieldSpec("description", "Description", multiline=True),
+        FieldSpec("sort_order", "Sort Order", kind="int"),
+        FieldSpec("active", "Active", kind="bool"),
+    ),
+)
+TABLE_METADATA["evidence_vase_rules"] = TableSpec(
+    "evidence_vase_rules", rose_vase_rules.RULES_FILE,
+    "evidence_instance_id+vase_type_id", (
+        FieldSpec("evidence_instance_id", "ROSE Evidence Instance ID"),
+        FieldSpec("vase_type_id", "Vase Type ID"),
+        FieldSpec("active", "Active", kind="bool"),
+        FieldSpec("notes", "Notes", multiline=True, required=False),
+    ),
+)
+
+
 import doda_task_prerequisite_rules as prerequisite_rules
 
 PAGES += (
@@ -1149,6 +1176,10 @@ def check_registry() -> list[str]:
         ("congressional_support_levels", congressional_support_rules.LEVEL_COLUMNS)):
         if TABLE_METADATA[name].columns != cols:
             problems.append(f"{name} metadata columns differ from validator")
+    if TABLE_METADATA["vase_types"].columns != rose_vase_rules.VASE_COLUMNS:
+        problems.append("vase_types metadata columns differ from validator")
+    if TABLE_METADATA["evidence_vase_rules"].columns != rose_vase_rules.RULE_COLUMNS:
+        problems.append("evidence_vase_rules metadata columns differ from validator")
     if TABLE_METADATA["effect_levels"].columns != rc_rules.LEVEL_COLUMNS:
         problems.append("effect_levels metadata columns differ from validator")
     if TABLE_METADATA["book_titles"].columns != rc_rules.BOOK_COLUMNS:
