@@ -1,13 +1,13 @@
 evidence_instance_id,display_name,evidence_resource_id,base_value_min,base_value_max,description,sort_order,is_rose,active
-EVI_HANDWRITTEN_NOTE,Handwritten note,EVIDENCE_PAPER,1,1,Starting definition; value is points per piece before collection modifiers.,10,false,true
-EVI_HANDWRITTEN_LETTER,Handwritten letter,EVIDENCE_PAPER,5,5,Starting definition; value is points per piece before collection modifiers.,20,false,true
-EVI_TYPED_DOCUMENT,Typed document,EVIDENCE_PAPER,3,3,Starting definition; value is points per piece before collection modifiers.,30,false,true
-EVI_SIGNED_TYPED_DOCUMENT,Signed typed document,EVIDENCE_PAPER,6,6,Starting definition; value is points per piece before collection modifiers.,40,false,true
-EVI_PHOTO_SUSPECT,Photo of suspect,EVIDENCE_PHOTOGRAPHIC,5,5,Starting definition; value is points per piece before collection modifiers.,50,false,true
-EVI_PHOTO_VICTIM,Photo of victim,EVIDENCE_PHOTOGRAPHIC,10,10,Starting definition; value is points per piece before collection modifiers.,60,false,true
-EVI_PHOTO_CRIME,Photo of crime,EVIDENCE_PHOTOGRAPHIC,20,20,Starting definition; value is points per piece before collection modifiers.,70,false,true
-EVI_PHOTO_CRIME_SUSPECT,Photo of crime with suspect,EVIDENCE_PHOTOGRAPHIC,50,50,Starting definition; value is points per piece before collection modifiers.,80,false,true
-EVI_PHOTO_CRIME_VICTIM,Photo of crime with victim,EVIDENCE_PHOTOGRAPHIC,30,30,Starting definition; value is points per piece before collection modifiers.,90,false,true
-EVI_HARD_DRIVE_CONTRABAND,Hard drive with contraband,EVIDENCE_DIGITAL,100,100,Starting definition; value is points per piece before collection modifiers.,100,false,true
-EVI_INTERNET_TRAFFIC_LOG,Internet traffic log,EVIDENCE_DIGITAL,20,20,Starting definition; value is points per piece before collection modifiers.,110,false,true
-EVI_ILLEGAL_INTERNET_TRAFFIC_LOG,Illegal internet traffic log,EVIDENCE_DIGITAL,100,100,Starting definition; value is points per piece before collection modifiers.,120,false,true
+EVI_HANDWRITTEN_NOTE,Handwritten note,EVIDENCE_PAPER,1,1,Starting definition; value is points per piece before collection modifiers.,10,true,true
+EVI_HANDWRITTEN_LETTER,Handwritten letter,EVIDENCE_PAPER,5,5,Starting definition; value is points per piece before collection modifiers.,20,true,true
+EVI_TYPED_DOCUMENT,Typed document,EVIDENCE_PAPER,3,3,Starting definition; value is points per piece before collection modifiers.,30,true,true
+EVI_SIGNED_TYPED_DOCUMENT,Signed typed document,EVIDENCE_PAPER,6,6,Starting definition; value is points per piece before collection modifiers.,40,true,true
+EVI_PHOTO_SUSPECT,Photo of suspect,EVIDENCE_PHOTOGRAPHIC,5,5,Starting definition; value is points per piece before collection modifiers.,50,true,true
+EVI_PHOTO_VICTIM,Photo of victim,EVIDENCE_PHOTOGRAPHIC,10,10,Starting definition; value is points per piece before collection modifiers.,60,true,true
+EVI_PHOTO_CRIME,Photo of crime,EVIDENCE_PHOTOGRAPHIC,20,20,Starting definition; value is points per piece before collection modifiers.,70,true,true
+EVI_PHOTO_CRIME_SUSPECT,Photo of crime with suspect,EVIDENCE_PHOTOGRAPHIC,50,50,Starting definition; value is points per piece before collection modifiers.,80,true,true
+EVI_PHOTO_CRIME_VICTIM,Photo of crime with victim,EVIDENCE_PHOTOGRAPHIC,30,30,Starting definition; value is points per piece before collection modifiers.,90,true,true
+EVI_HARD_DRIVE_CONTRABAND,Hard drive with contraband,EVIDENCE_DIGITAL,100,100,Starting definition; value is points per piece before collection modifiers.,100,true,true
+EVI_INTERNET_TRAFFIC_LOG,Internet traffic log,EVIDENCE_DIGITAL,20,20,Starting definition; value is points per piece before collection modifiers.,110,true,true
+EVI_ILLEGAL_INTERNET_TRAFFIC_LOG,Illegal internet traffic log,EVIDENCE_DIGITAL,100,100,Starting definition; value is points per piece before collection modifiers.,120,true,true

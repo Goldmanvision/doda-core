@@ -65,6 +65,8 @@ class RoseVaseEditorValidationTests(unittest.TestCase):
         shutil.copytree(ROOT / "data_authoring" / "source", cls.src)
         spec = registry.TABLE_METADATA["evidence_type_instances"]
         cls.evidence_rows = editor.read_rows(cls.src / spec.filename, spec)
+        for row in cls.evidence_rows:
+            row["is_rose"] = "false"
         assert len(cls.evidence_rows) >= 2
 
     @classmethod
