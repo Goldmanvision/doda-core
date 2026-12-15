@@ -274,7 +274,7 @@ class DiffClassificationTests(unittest.TestCase):
     def test_new_deleted_and_non_json(self):
         self.assertEqual(cli.classify_change("a.json", None, b"{}"), "new-file")
         self.assertEqual(cli.classify_change("a.json", b"{}", None), "deleted")
-        self.assertEqual(cli.classify_change("build/a.pk3", b"x", b"y"), "unclassified")
+        self.assertEqual(cli.classify_change("build/a.pk3", b"x", b"y"), "binary-change")
 
     def test_manifest_hash_follows_noise_only_output(self):
         key = "generated/data/department_content.json"
@@ -285,6 +285,38 @@ class DiffClassificationTests(unittest.TestCase):
         self.assertEqual(cli.classify_change(path, old, new, set()), "content-change")
         changed = json.dumps({"generatedAtUtc": "b", "outputFiles": {key: "h2", "other": "z"}}).encode()
         self.assertEqual(cli.classify_change(path, old, changed, {key}), "content-change")
+
+
+class BinaryChangeTests(unittest.TestCase):
+    def test_changed_non_json_file_is_binary_change(self):
+        self.assertEqual(cli.classify_change("build/a.pk3", b"x", b"y"), "binary-change")
+
+    def test_identical_non_json_bytes_are_noise_only(self):
+        self.assertEqual(cli.classify_change("build/a.pk3", b"same", b"same"), "noise-only")
+
+    def test_invalid_json_stays_unclassified(self):
+        self.assertEqual(cli.classify_change("generated/a.json", b"{", b"{}"), "unclassified")
+
+    def test_diff_summary_labels_a_changed_pk3_binary_change(self):
+        def fake_git(root, args):
+            if args[0] == "diff":
+                return 0, b"M\tbuild/doda-generated-content.pk3\n"
+            if args[0] == "ls-files":
+                return 0, b""
+            return 0, b"old bytes"
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "build" / "doda-generated-content.pk3"
+            target.parent.mkdir()
+            target.write_bytes(b"new bytes")
+            with patch.object(cli, "_git", side_effect=fake_git):
+                results = cli.summarize_diff(folder)
+        self.assertEqual(results, {"build/doda-generated-content.pk3": "binary-change"})
+
+    def test_diff_summary_command_counts_binary_changes(self):
+        with patch.object(cli, "summarize_diff", return_value={"build/a.pk3": "binary-change"}):
+            code, out, _err = run_cli(["diff-summary", "--root", "."])
+        self.assertEqual(code, 0)
+        self.assertIn("binary-change: 1", out)
 
 
 class StatusAndCatalogTests(unittest.TestCase):

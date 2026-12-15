@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 import subprocess
@@ -40,7 +41,9 @@ def _strip_noise(value):
 def classify_change(path, old_bytes, new_bytes, noise_only_paths=()):
     """Classify one changed generated file.
 
-    Returns new-file, deleted, noise-only, content-change or unclassified.
+    Returns new-file, deleted, noise-only, content-change, binary-change or
+    unclassified. A changed non-JSON file is binary-change when its SHA-256 hash
+    differs and noise-only when its bytes are identical.
     Noise is generatedAtUtc and projectRoot. In the manifest, output hashes of
     files that are themselves noise-only are also treated as noise.
     """
@@ -49,7 +52,9 @@ def classify_change(path, old_bytes, new_bytes, noise_only_paths=()):
     if new_bytes is None:
         return "deleted"
     if not str(path).endswith(".json"):
-        return "unclassified"
+        if hashlib.sha256(old_bytes).digest() == hashlib.sha256(new_bytes).digest():
+            return "noise-only"
+        return "binary-change"
     try:
         old = json.loads(old_bytes.decode("utf-8-sig"))
         new = json.loads(new_bytes.decode("utf-8-sig"))
