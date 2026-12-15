@@ -17,6 +17,7 @@ if str(WORK) not in sys.path:
 import doda_headless as headless
 import doda_workbench_cli as cli
 import doda_network_rules as net
+import doda_export_freshness as freshness
 
 VALIDATE_CALLS = [
     ("doda_network_rules", "validate_contract"), ("doda_network_rules", "validate_network"),
@@ -283,6 +284,78 @@ class DiffClassificationTests(unittest.TestCase):
         self.assertEqual(cli.classify_change(path, old, new, set()), "content-change")
         changed = json.dumps({"generatedAtUtc": "b", "outputFiles": {key: "h2", "other": "z"}}).encode()
         self.assertEqual(cli.classify_change(path, old, changed, {key}), "content-change")
+
+
+class StatusAndCatalogTests(unittest.TestCase):
+    def report(self, catalog_state):
+        catalog = freshness.Stage(catalog_state, "Older than the JSON.", "Run Export All.")
+        return freshness.FreshnessReport(freshness.Stage(freshness.CURRENT, "Matches."), catalog)
+
+    def run_status(self, report, *extra):
+        with patch.object(cli.freshness, "inspect_freshness", return_value=report) as inspect, \
+                patch.object(cli.headless, "export_content_files") as content, \
+                patch.object(cli.headless, "export_rules") as rules:
+            result = run_cli(["status", "--root", ".", *extra])
+        inspect.assert_called_once()
+        content.assert_not_called()
+        rules.assert_not_called()
+        return result
+
+    def test_status_warns_but_exits_zero_when_stale(self):
+        code, out, _err = self.run_status(self.report(freshness.STALE))
+        self.assertEqual(code, 0)
+        self.assertIn("ZScript catalog vs JSON: STALE", out)
+        self.assertIn("PASS (with warnings)", out)
+
+    def test_status_strict_fails_when_stale(self):
+        code, out, _err = self.run_status(self.report(freshness.STALE), "--strict")
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL", out)
+
+    def test_status_current_passes_even_when_strict(self):
+        code, out, _err = self.run_status(self.report(freshness.CURRENT), "--strict")
+        self.assertEqual(code, 0)
+        self.assertIn("RESULT: PASS", out)
+
+    def test_status_json_payload(self):
+        code, out, _err = self.run_status(self.report(freshness.MISSING), "--json")
+        data = json.loads(out)
+        self.assertEqual(code, 0)
+        self.assertEqual(data["command"], "status")
+        self.assertFalse(data["current"])
+        self.assertEqual(data["catalog"]["state"], freshness.MISSING)
+        self.assertEqual(len(data["warnings"]), 1)
+        self.assertEqual(data["errors"], [])
+
+    def run_catalog(self, *extra, **patch_kwargs):
+        with patch.object(cli.zscript_catalog, "is_current", **patch_kwargs), \
+                patch.object(cli.zscript_catalog, "generate") as generate:
+            result = run_cli(["check-catalog", "--root", ".", *extra])
+        generate.assert_not_called()
+        return result
+
+    def test_check_catalog_current_exits_zero(self):
+        code, out, _err = self.run_catalog(return_value=True)
+        self.assertEqual(code, 0)
+        self.assertIn("PASS (catalog current)", out)
+
+    def test_check_catalog_stale_exits_one(self):
+        code, out, _err = self.run_catalog(return_value=False)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL (catalog stale or missing)", out)
+
+    def test_check_catalog_error_exits_one(self):
+        code, out, _err = self.run_catalog(side_effect=FileNotFoundError("missing source"))
+        self.assertEqual(code, 1)
+        self.assertIn("could not run", out)
+
+    def test_check_catalog_json_payload(self):
+        code, out, _err = self.run_catalog("--json", return_value=False)
+        data = json.loads(out)
+        self.assertEqual(code, 1)
+        self.assertEqual(data["command"], "check-catalog")
+        self.assertFalse(data["current"])
+        self.assertEqual(len(data["errors"]), 1)
 
 
 class GuiWrapperTests(unittest.TestCase):

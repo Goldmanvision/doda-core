@@ -1,7 +1,7 @@
 """Command-line interface for the DoDA Content Workbench (Ticket 13).
 
 Commands: validate-all, export-all (with --dry-run), check-registry,
-list-pages and diff-summary. Exit code 0 means pass, 1 means failure and
+list-pages, diff-summary, status and check-catalog (Ticket 18). Exit code 0 means pass, 1 means failure and
 2 means the project root or git could not be used. With --json the human text
 goes to stderr and one JSON object goes to stdout.
 """
@@ -16,6 +16,8 @@ from pathlib import Path
 
 import doda_headless as headless
 import doda_content_workbench as core
+import doda_export_freshness as freshness
+import doda_zscript_catalog as zscript_catalog
 
 NOISE_KEYS = ("generatedAtUtc", "projectRoot")
 
@@ -227,12 +229,53 @@ def cmd_diff_summary(root, args):
     return 0, _payload("diff-summary", True, [], [], against=args.against, files=results, counts=counts)
 
 
+def _stage_data(stage):
+    return {"state": stage.state, "reason": stage.reason, "nextStep": stage.next_step}
+
+
+def cmd_status(root, args):
+    report = freshness.inspect_freshness(root)
+    for label, stage in (("Department export", report.department),
+                         ("ZScript catalog vs JSON", report.catalog)):
+        print(f"{label}: {stage.state}")
+        if stage.state != freshness.CURRENT:
+            print(f"  {stage.reason} {stage.next_step}".rstrip())
+    strict = bool(getattr(args, "strict", False))
+    problems = list(report.warnings)
+    failed = strict and not report.current
+    if failed:
+        verdict = "FAIL (stale, missing or unverified, --strict)"
+    elif report.current:
+        verdict = "PASS"
+    else:
+        verdict = "PASS (with warnings)"
+    print("RESULT:", verdict)
+    return (1 if failed else 0), _payload(
+        "status", not failed, problems if failed else [], [] if failed else problems,
+        current=report.current, strict=strict,
+        department=_stage_data(report.department), catalog=_stage_data(report.catalog))
+
+
+def cmd_check_catalog(root, args):
+    try:
+        current = zscript_catalog.is_current(root)
+    except Exception as error:
+        print(f"ERROR: ZScript catalog check could not run: {error}")
+        print("RESULT: FAIL")
+        return 1, _payload("check-catalog", False, [str(error)], [], current=False)
+    print("RESULT: " + ("PASS (catalog current)" if current else "FAIL (catalog stale or missing)"))
+    errors = [] if current else ["ZScript catalog is stale or missing."]
+    return (0 if current else 1), _payload("check-catalog", current, errors, [], current=current)
+
+
 COMMANDS = {
     "validate-all": cmd_validate_all,
     "export-all": cmd_export_all,
     "check-registry": cmd_check_registry,
     "list-pages": cmd_list_pages,
     "diff-summary": cmd_diff_summary,
+    "status": cmd_status,
+    "check-catalog": cmd_check_catalog,
 }
 
 
@@ -259,6 +302,12 @@ def build_parser():
     diff = sub.add_parser("diff-summary", parents=[common],
                           help="Classify changes under generated/ and build/ against a git ref.")
     diff.add_argument("--against", default="HEAD", help="Git ref to compare with. Default HEAD.")
+    status = sub.add_parser("status", parents=[common],
+                            help="Report export and ZScript catalog freshness; writes nothing.")
+    status.add_argument("--strict", action="store_true",
+                        help="Exit 1 when any export is stale, missing or unverified.")
+    sub.add_parser("check-catalog", parents=[common],
+                   help="Check the generated ZScript catalog is current; writes nothing.")
     return parser
 
 
