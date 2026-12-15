@@ -1,17 +1,20 @@
 """Command-line interface for the DoDA Content Workbench (Ticket 13).
 
 Commands: validate-all, export-all (with --dry-run), check-registry,
-list-pages, diff-summary, status and check-catalog (Ticket 18). Exit code 0 means pass, 1 means failure and
-2 means the project root or git could not be used. With --json the human text
+list-pages, diff-summary, status, check-catalog and test (Ticket 18). Exit code 0 means pass, 1 means failure and
+2 means the project root or git could not be used, or that --out or
+--clipboard failed. With --json the human text
 goes to stderr and one JSON object goes to stdout.
 """
 from __future__ import annotations
 
 import argparse
 import contextlib
+import io
 import json
 import subprocess
 import sys
+import unittest
 from pathlib import Path
 
 import doda_headless as headless
@@ -268,6 +271,78 @@ def cmd_check_catalog(root, args):
     return (0 if current else 1), _payload("check-catalog", current, errors, [], current=current)
 
 
+class _Tee:
+    """Write to the real stdout and keep a copy of the text."""
+
+    def __init__(self, target):
+        self.target = target
+        self.parts = []
+
+    def write(self, text):
+        self.parts.append(text)
+        return self.target.write(text)
+
+    def flush(self):
+        self.target.flush()
+
+    def text(self):
+        return "".join(self.parts)
+
+
+_CLIPBOARD_SCRIPT = (
+    "[Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false); "
+    "$text = [Console]::In.ReadToEnd(); Set-Clipboard -Value $text"
+)
+
+
+def _copy_to_clipboard(text):
+    if sys.platform != "win32":
+        raise OSError("--clipboard is supported on Windows only.")
+    completed = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", _CLIPBOARD_SCRIPT],
+        input=text.encode("utf-8"), capture_output=True)
+    if completed.returncode != 0:
+        detail = completed.stderr.decode("utf-8", "replace").strip()
+        raise OSError(detail or f"PowerShell exited with code {completed.returncode}.")
+
+
+def _deliver(text, args):
+    """Send the command text to --out and --clipboard. Returns an error message or None."""
+    if args.out is not None:
+        try:
+            with open(args.out, "w", encoding="utf-8", newline="") as handle:
+                handle.write(text)
+        except OSError as error:
+            return f"could not write {args.out}: {error}"
+    if args.clipboard:
+        try:
+            _copy_to_clipboard(text)
+        except OSError as error:
+            return f"could not copy to the clipboard: {error}"
+    return None
+
+
+def cmd_test(root, args):
+    tests_dir = Path(__file__).resolve().parent / "tests"
+    suite = unittest.TestLoader().discover(str(tests_dir), pattern=args.pattern)
+    stream = io.StringIO()
+    result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
+    print(stream.getvalue().rstrip())
+    if result.testsRun == 0:
+        message = f"No tests matched pattern {args.pattern}."
+        print(message)
+        print("RESULT: FAIL")
+        return 1, _payload("test", False, [message], [], pattern=args.pattern,
+                           testsRun=0, failed=0, errored=0, skipped=0)
+    problems = [f"FAIL: {case.id()}" for case, _tb in result.failures]
+    problems += [f"ERROR: {case.id()}" for case, _tb in result.errors]
+    ok = result.wasSuccessful()
+    print("RESULT:", "PASS" if ok else "FAIL")
+    return (0 if ok else 1), _payload(
+        "test", ok, problems, [], pattern=args.pattern, testsRun=result.testsRun,
+        failed=len(result.failures), errored=len(result.errors), skipped=len(result.skipped))
+
+
 COMMANDS = {
     "validate-all": cmd_validate_all,
     "export-all": cmd_export_all,
@@ -276,6 +351,7 @@ COMMANDS = {
     "diff-summary": cmd_diff_summary,
     "status": cmd_status,
     "check-catalog": cmd_check_catalog,
+    "test": cmd_test,
 }
 
 
@@ -289,6 +365,10 @@ def build_parser():
                         help="Path to the doda-core project root. Defaults to auto-detection.")
     common.add_argument("--json", action="store_true",
                         help="Print one JSON object to stdout; human text goes to stderr.")
+    common.add_argument("--out", type=Path, default=None, metavar="FILE",
+                        help="Also write the command output (the JSON with --json) to FILE as UTF-8.")
+    common.add_argument("--clipboard", action="store_true",
+                        help="Also copy the command output to the clipboard (Windows PowerShell).")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate-all", parents=[common],
                    help="Validate authored source, then every rules catalog.")
@@ -308,6 +388,10 @@ def build_parser():
                         help="Exit 1 when any export is stale, missing or unverified.")
     sub.add_parser("check-catalog", parents=[common],
                    help="Check the generated ZScript catalog is current; writes nothing.")
+    test = sub.add_parser("test", parents=[common],
+                          help="Run the Workbench tests and print a summary.")
+    test.add_argument("--pattern", default="test*.py",
+                      help="Test file pattern to run. Default test*.py.")
     return parser
 
 
@@ -321,13 +405,26 @@ def main(argv=None):
         return 2
     handler = COMMANDS[args.command]
     real_stdout = sys.stdout
+    wants_copy = args.out is not None or args.clipboard
+    text = ""
     if args.json:
         with contextlib.redirect_stdout(sys.stderr):
             code, payload = handler(root, args)
         payload["exitCode"] = code
-        print(json.dumps(payload, indent=2), file=real_stdout)
+        text = json.dumps(payload, indent=2) + chr(10)
+        real_stdout.write(text)
+    elif wants_copy:
+        tee = _Tee(real_stdout)
+        with contextlib.redirect_stdout(tee):
+            code, _ = handler(root, args)
+        text = tee.text()
     else:
         code, _ = handler(root, args)
+    if wants_copy:
+        problem = _deliver(text, args)
+        if problem is not None:
+            print(f"ERROR: {problem}", file=sys.stderr)
+            return 2
     return code
 
 

@@ -4,6 +4,7 @@ import io
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from contextlib import ExitStack
 from pathlib import Path
@@ -356,6 +357,132 @@ class StatusAndCatalogTests(unittest.TestCase):
         self.assertEqual(data["command"], "check-catalog")
         self.assertFalse(data["current"])
         self.assertEqual(len(data["errors"]), 1)
+
+
+class TestCommandTests(unittest.TestCase):
+    def suite(self, outcome):
+        class Sample(unittest.TestCase):
+            def test_one(self):
+                if outcome == "fail":
+                    self.fail("boom")
+                if outcome == "error":
+                    raise RuntimeError("bad")
+                if outcome == "skip":
+                    self.skipTest("later")
+        return unittest.TestSuite([Sample("test_one")])
+
+    def run_test_cmd(self, suite, *extra):
+        with patch.object(cli.unittest.TestLoader, "discover", return_value=suite) as discover:
+            result = run_cli(["test", "--root", ".", *extra])
+        return result, discover
+
+    def test_passing_run_exits_zero_with_default_pattern(self):
+        (code, out, _err), discover = self.run_test_cmd(self.suite("pass"))
+        self.assertEqual(code, 0)
+        self.assertIn("RESULT: PASS", out)
+        self.assertEqual(discover.call_args.kwargs["pattern"], "test*.py")
+
+    def test_pattern_is_passed_to_discovery(self):
+        (_code, _out, _err), discover = self.run_test_cmd(self.suite("pass"), "--pattern", "test_x*.py")
+        self.assertEqual(discover.call_args.kwargs["pattern"], "test_x*.py")
+
+    def test_failure_exits_one_and_json_lists_it(self):
+        (code, out, _err), _discover = self.run_test_cmd(self.suite("fail"), "--json")
+        data = json.loads(out)
+        self.assertEqual(code, 1)
+        self.assertFalse(data["valid"])
+        self.assertEqual((data["testsRun"], data["failed"], data["errored"], data["skipped"]), (1, 1, 0, 0))
+        self.assertEqual(len(data["errors"]), 1)
+        self.assertTrue(data["errors"][0].startswith("FAIL: "))
+
+    def test_error_exits_one(self):
+        (code, out, _err), _discover = self.run_test_cmd(self.suite("error"), "--json")
+        data = json.loads(out)
+        self.assertEqual(code, 1)
+        self.assertEqual(data["errored"], 1)
+        self.assertTrue(data["errors"][0].startswith("ERROR: "))
+
+    def test_skipped_test_still_passes(self):
+        (code, out, _err), _discover = self.run_test_cmd(self.suite("skip"), "--json")
+        data = json.loads(out)
+        self.assertEqual(code, 0)
+        self.assertEqual(data["skipped"], 1)
+
+    def test_no_matching_tests_is_a_failure(self):
+        (code, out, _err), _discover = self.run_test_cmd(unittest.TestSuite())
+        self.assertEqual(code, 1)
+        self.assertIn("No tests matched", out)
+
+
+class OutputOptionTests(unittest.TestCase):
+    def run_registry(self, *extra):
+        with patch.object(cli.headless, "check_registry", return_value=[]):
+            return run_cli(["check-registry", "--root", ".", *extra])
+
+    def test_out_writes_the_same_text_as_stdout_without_bom(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "result.txt"
+            code, out, _err = self.run_registry("--out", str(target))
+            self.assertEqual(code, 0)
+            self.assertIn("RESULT: PASS", out)
+            self.assertEqual(target.read_text(encoding="utf-8"), out)
+            self.assertFalse(target.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+    def test_out_with_json_writes_the_json_object(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "result.json"
+            code, out, _err = self.run_registry("--json", "--out", str(target))
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), json.loads(out))
+
+    def test_out_into_a_missing_folder_exits_two_and_keeps_stdout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "missing" / "result.txt"
+            code, out, err = self.run_registry("--out", str(target))
+        self.assertEqual(code, 2)
+        self.assertIn("could not write", err)
+        self.assertIn("RESULT: PASS", out)
+
+    def test_clipboard_pipes_the_output_to_powershell(self):
+        done = SimpleNamespace(returncode=0, stderr=b"")
+        with patch.object(cli.sys, "platform", "win32"), \
+                patch.object(cli.subprocess, "run", return_value=done) as run:
+            code, out, _err = self.run_registry("--clipboard")
+        self.assertEqual(code, 0)
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][0], "powershell.exe")
+        self.assertIn("Set-Clipboard", run.call_args.args[0][-1])
+        self.assertEqual(run.call_args.kwargs["input"], out.encode("utf-8"))
+
+    def test_clipboard_failure_exits_two_and_keeps_stdout(self):
+        done = SimpleNamespace(returncode=1, stderr=b"nope")
+        with patch.object(cli.sys, "platform", "win32"), \
+                patch.object(cli.subprocess, "run", return_value=done):
+            code, out, err = self.run_registry("--clipboard")
+        self.assertEqual(code, 2)
+        self.assertIn("could not copy to the clipboard", err)
+        self.assertIn("RESULT: PASS", out)
+
+    def test_clipboard_is_windows_only(self):
+        with patch.object(cli.sys, "platform", "linux"), \
+                patch.object(cli.subprocess, "run") as run:
+            code, _out, err = self.run_registry("--clipboard")
+        self.assertEqual(code, 2)
+        self.assertIn("Windows only", err)
+        run.assert_not_called()
+
+    def test_nothing_is_copied_unless_requested(self):
+        with patch.object(cli.subprocess, "run") as run:
+            code, _out, _err = self.run_registry()
+        self.assertEqual(code, 0)
+        run.assert_not_called()
+
+    def test_every_command_accepts_out_and_clipboard(self):
+        parser = cli.build_parser()
+        for name in cli.COMMANDS:
+            args = parser.parse_args([name, "--out", "x.txt", "--clipboard"])
+            self.assertEqual(args.out, Path("x.txt"))
+            self.assertTrue(args.clipboard)
 
 
 class GuiWrapperTests(unittest.TestCase):
