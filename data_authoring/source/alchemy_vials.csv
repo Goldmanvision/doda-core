@@ -1,0 +1,32 @@
+alchemy_vial_id,cultist_class,cultist_variant,vial_id,no_gameplay_vials,amount,note,source_reference,sort_order,active
+AVIAL_CULTIST_1_A_NO_VIALS,CULTIST_1,a,,true,,Tier 1 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-472).,GDD-703; seeded once from records\tier-vials.csv (GDD-768),10,false
+AVIAL_CULTIST_1_B_NO_VIALS,CULTIST_1,b,,true,,Tier 1 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-472).,GDD-703; seeded once from records\tier-vials.csv (GDD-768),20,false
+AVIAL_CULTIST_2_A_HEALTH_POTION,CULTIST_2,a,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),30,false
+AVIAL_CULTIST_2_A_FLASHBANG,CULTIST_2,a,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),40,false
+AVIAL_CULTIST_2_A_SMOKE_GAS,CULTIST_2,a,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),50,false
+AVIAL_CULTIST_2_B_HEALTH_POTION,CULTIST_2,b,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),60,false
+AVIAL_CULTIST_2_B_FLASHBANG,CULTIST_2,b,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),70,false
+AVIAL_CULTIST_2_B_SMOKE_GAS,CULTIST_2,b,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-703; GDD-706; seeded once from records\tier-vials.csv (GDD-768),80,false
+AVIAL_CULTIST_3_A_NO_VIALS,CULTIST_3,a,,true,,Tier 3 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-715).,GDD-702; GDD-715; seeded once from records\tier-vials.csv (GDD-768),90,false
+AVIAL_CULTIST_3_B_NO_VIALS,CULTIST_3,b,,true,,Tier 3 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-715).,GDD-702; GDD-715; seeded once from records\tier-vials.csv (GDD-768),100,false
+AVIAL_CULTIST_4_A_HEALTH_POTION,CULTIST_4,a,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),110,false
+AVIAL_CULTIST_4_A_CONCUSSION_BANG,CULTIST_4,a,VIAL_CONCUSSION_BANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),120,false
+AVIAL_CULTIST_4_A_FLASHBANG,CULTIST_4,a,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),130,false
+AVIAL_CULTIST_4_A_SMOKE_GAS,CULTIST_4,a,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),140,false
+AVIAL_CULTIST_4_A_POISON_GAS,CULTIST_4,a,VIAL_POISON_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),150,false
+AVIAL_CULTIST_4_B_HEALTH_POTION,CULTIST_4,b,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),160,false
+AVIAL_CULTIST_4_B_CONCUSSION_BANG,CULTIST_4,b,VIAL_CONCUSSION_BANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),170,false
+AVIAL_CULTIST_4_B_FLASHBANG,CULTIST_4,b,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),180,false
+AVIAL_CULTIST_4_B_SMOKE_GAS,CULTIST_4,b,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),190,false
+AVIAL_CULTIST_4_B_POISON_GAS,CULTIST_4,b,VIAL_POISON_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),200,false
+AVIAL_CULTIST_5_HEALTH_POTION,CULTIST_5,,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),210,false
+AVIAL_CULTIST_5_CONCUSSION_BANG,CULTIST_5,,VIAL_CONCUSSION_BANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),220,false
+AVIAL_CULTIST_5_FLASHBANG,CULTIST_5,,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),230,false
+AVIAL_CULTIST_5_SMOKE_GAS,CULTIST_5,,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),240,false
+AVIAL_CULTIST_5_POISON_GAS,CULTIST_5,,VIAL_POISON_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),250,false
+AVIAL_CULTIST_6_HEALTH_POTION,CULTIST_6,,VIAL_HEALTH_POTION,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),260,false
+AVIAL_CULTIST_6_CONCUSSION_BANG,CULTIST_6,,VIAL_CONCUSSION_BANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),270,false
+AVIAL_CULTIST_6_FLASHBANG,CULTIST_6,,VIAL_FLASHBANG,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),280,false
+AVIAL_CULTIST_6_SMOKE_GAS,CULTIST_6,,VIAL_SMOKE_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),290,false
+AVIAL_CULTIST_6_POISON_GAS,CULTIST_6,,VIAL_POISON_GAS,false,"randomized, 0 to 2 in total across all vial types",,GDD-702; GDD-706; seeded once from records\tier-vials.csv (GDD-768),300,false
+AVIAL_CULTIST_7_NO_VIALS,CULTIST_7,,,true,,Tier 7 carries no gameplay vials. The belt vials are cosmetic narcotic elixirs only (GDD-737).,GDD-702; GDD-737; seeded once from records\tier-vials.csv (GDD-768),310,false

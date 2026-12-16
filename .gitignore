@@ -1,0 +1,4 @@
+/generated/_tests_tmp
+/data_authoring/backups
+__pycache__/
+*.py[cod]

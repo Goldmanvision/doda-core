@@ -1,4 +1,4 @@
-﻿/*//////////////////////////|
+/*//////////////////////////|
 // DoDA/UI/FOIMSX/PersonnelV1/PersonnelSnapshotV1Renderer.zs
 //
 // FOIMS-X Dedicated Personnel Directory V1 Presentation Renderer.
@@ -30,6 +30,26 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
     private ui DoDAFOIMSXSnapshotRefreshState mPersonnelRefreshState;
     private ui DoDAFOIMSXSnapshotRefreshState mAssignmentRefreshState;
     private ui int mFocusedIndex;
+
+    // Workbench Catalog V1 (read-only). Page 0 = personnel; 1..9 = catalog sections.
+    const FOIMSX_PAGE_COUNT = 10;
+    private ui DoDAFOIMSXCatalogV1View mCatalogView;
+    private ui int mPage;
+
+    private ui void CyclePage()
+    {
+        mPage = (mPage + 1) % FOIMSX_PAGE_COUNT;
+
+        if (mPage > 0)
+        {
+            if (mCatalogView == null)
+            {
+                mCatalogView = DoDAFOIMSXCatalogV1View.Create();
+            }
+
+            mCatalogView.SetSection(mPage - 1);
+        }
+    }
 
     ui void RefreshPersonnelData(bool force = false)
     {
@@ -102,131 +122,35 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
         RefreshAssignmentData(force);
     }
 
-    static ui EDoDAFOIMSXNavCommand ClassifyNavInput(int keyScan, int keyChar)
+    // DODA_UI_ACTIONS_V1
+    ui bool HandleSemanticAction(int actionId)
     {
-        // Focus Previous / Move Up (Up Arrow, 'w'/'W', Numpad 8, Left Arrow, 'a'/'A', Numpad 4)
-        if (keyScan == 0xc8 ||
-            keyScan == 0x48 ||
-            keyScan == 0x26 ||
-            keyScan == 11 ||
-            keyChar == 11 ||
-            keyChar == 56 ||
-            keyChar == 119 ||
-            keyChar == 87 ||
-            keyScan == 0xcb ||
-            keyScan == 0x4b ||
-            keyScan == 0x25 ||
-            keyScan == 5 ||
-            keyChar == 5 ||
-            keyChar == 52 ||
-            keyChar == 97 ||
-            keyChar == 65)
+        if (actionId == DoDAUIInputActions.CATEGORY_NEXT)
         {
-            return FOIMSX_NAV_PREVIOUS;
+            CyclePage();
+            return true;
         }
 
-        // Focus Next / Move Down (Down Arrow, 's'/'S', Numpad 2, Right Arrow, 'd'/'D', Numpad 6)
-        if (keyScan == 0xd0 ||
-            keyScan == 0x50 ||
-            keyScan == 0x28 ||
-            keyScan == 10 ||
-            keyChar == 10 ||
-            keyChar == 50 ||
-            keyChar == 115 ||
-            keyChar == 83 ||
-            keyScan == 0xcd ||
-            keyScan == 0x4d ||
-            keyScan == 0x27 ||
-            keyScan == 6 ||
-            keyChar == 6 ||
-            keyChar == 54 ||
-            keyChar == 100 ||
-            keyChar == 68)
+        EDoDAFOIMSXNavCommand cmd = FOIMSX_NAV_NONE;
+        switch (actionId)
         {
-            return FOIMSX_NAV_NEXT;
+        case DoDAUIInputActions.PRIMARY: cmd = FOIMSX_NAV_SELECT; break;
+        case DoDAUIInputActions.CLEAR: cmd = FOIMSX_NAV_CLEAR_SELECTION; break;
+        case DoDAUIInputActions.PREVIOUS: cmd = FOIMSX_NAV_PREVIOUS; break;
+        case DoDAUIInputActions.NEXT: cmd = FOIMSX_NAV_NEXT; break;
+        case DoDAUIInputActions.PAGE_PREVIOUS: cmd = FOIMSX_NAV_PAGE_PREVIOUS; break;
+        case DoDAUIInputActions.PAGE_NEXT: cmd = FOIMSX_NAV_PAGE_NEXT; break;
+        case DoDAUIInputActions.FIRST: cmd = FOIMSX_NAV_FIRST; break;
+        case DoDAUIInputActions.LAST: cmd = FOIMSX_NAV_LAST; break;
+        default: return false;
         }
 
-        // Page Up / Step Previous 5 (Page Up, Numpad 9)
-        if (keyScan == 0xc9 ||
-            keyScan == 0x49 ||
-            keyScan == 0x21 ||
-            keyScan == 2 ||
-            keyChar == 2 ||
-            keyChar == 57)
+        if (mPage > 0 && mCatalogView != null)
         {
-            return FOIMSX_NAV_PAGE_PREVIOUS;
+            return mCatalogView.HandleNav(cmd);
         }
 
-        // Page Down / Step Next 5 (Page Down, Numpad 3)
-        if (keyScan == 0xd1 ||
-            keyScan == 0x51 ||
-            keyScan == 0x22 ||
-            keyScan == 1 ||
-            keyChar == 1 ||
-            keyChar == 51)
-        {
-            return FOIMSX_NAV_PAGE_NEXT;
-        }
-
-        // Home / Focus First (Home, Numpad 7)
-        if (keyScan == 0xc7 ||
-            keyScan == 0x47 ||
-            keyScan == 0x24 ||
-            keyScan == 3 ||
-            keyChar == 3 ||
-            keyChar == 55)
-        {
-            return FOIMSX_NAV_FIRST;
-        }
-
-        // End / Focus Last (End, Numpad 1)
-        if (keyScan == 0xcf ||
-            keyScan == 0x4f ||
-            keyScan == 0x23 ||
-            keyScan == 4 ||
-            keyChar == 4 ||
-            keyChar == 49)
-        {
-            return FOIMSX_NAV_LAST;
-        }
-
-        // Select (Enter, Numpad Enter, Space)
-        if (keyScan == 0x1c ||
-            keyScan == 0x9c ||
-            keyScan == 0x39 ||
-            keyScan == 13 ||
-            keyScan == 10 ||
-            keyScan == 32 ||
-            keyChar == 13 ||
-            keyChar == 10 ||
-            keyChar == 32)
-        {
-            return FOIMSX_NAV_SELECT;
-        }
-
-        // Clear Selection / Back (Backspace, Delete)
-        if (keyScan == 0x0e ||
-            keyScan == 0xd3 ||
-            keyScan == 8 ||
-            keyScan == 26 ||
-            keyScan == 127 ||
-            keyChar == 8 ||
-            keyChar == 26 ||
-            keyChar == 127)
-        {
-            return FOIMSX_NAV_CLEAR_SELECTION;
-        }
-
-        return FOIMSX_NAV_NONE;
-    }
-
-    ui bool HandleNavInput(int keyScan, int keyChar)
-    {
-        if (mViewState == null)
-        {
-            return false;
-        }
-
+        if (mViewState == null) return false;
         int rowCount = mViewState.GetDisplayRowCount();
 
         if (rowCount <= 0)
@@ -234,78 +158,46 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
             mFocusedIndex = -1;
             return false;
         }
-
-        if (mFocusedIndex < 0)
-        {
-            mFocusedIndex = 0;
-        }
-
-        let cmd = ClassifyNavInput(keyScan, keyChar);
+        if (mFocusedIndex < 0) mFocusedIndex = 0;
 
         switch (cmd)
         {
         case FOIMSX_NAV_PREVIOUS:
-            mFocusedIndex--;
-            if (mFocusedIndex < 0)
-            {
-                mFocusedIndex = 0;
-            }
+            mFocusedIndex = max(0, mFocusedIndex - 1);
             return true;
-
         case FOIMSX_NAV_NEXT:
-            mFocusedIndex++;
-            if (mFocusedIndex >= rowCount)
-            {
-                mFocusedIndex = rowCount - 1;
-            }
+            mFocusedIndex = min(rowCount - 1, mFocusedIndex + 1);
             return true;
-
         case FOIMSX_NAV_PAGE_PREVIOUS:
-            mFocusedIndex -= 5;
-            if (mFocusedIndex < 0)
-            {
-                mFocusedIndex = 0;
-            }
+            mFocusedIndex = max(0, mFocusedIndex - 5);
             return true;
-
         case FOIMSX_NAV_PAGE_NEXT:
-            mFocusedIndex += 5;
-            if (mFocusedIndex >= rowCount)
-            {
-                mFocusedIndex = rowCount - 1;
-            }
+            mFocusedIndex = min(rowCount - 1, mFocusedIndex + 5);
             return true;
-
         case FOIMSX_NAV_FIRST:
             mFocusedIndex = 0;
             return true;
-
         case FOIMSX_NAV_LAST:
             mFocusedIndex = rowCount - 1;
             return true;
-
         case FOIMSX_NAV_SELECT:
             if (mFocusedIndex >= 0 && mFocusedIndex < rowCount)
             {
                 String personIdText =
                     mViewState.GetPersonIdByDisplayIndex(mFocusedIndex);
-
                 if (personIdText.Length() > 0)
                 {
                     mViewState.SelectById(personIdText);
                 }
             }
             return true;
-
         case FOIMSX_NAV_CLEAR_SELECTION:
             mViewState.ClearSelection();
             return true;
-
         default:
             return false;
         }
     }
-
     override void RenderOverlay(RenderEvent e)
     {
         if (Level == null ||
@@ -328,6 +220,12 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
         DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_GRAY, 20, 40,
             "FILE   DIRECTORY   CASES   OPERATIONS   SYSTEM", 0.5, 0.5);
 
+        if (mPage > 0 && mCatalogView != null)
+        {
+            RenderCatalogPage();
+            return;
+        }
+
         DoDAFOIMSXDrawingHelpers.DrawSunkenPanel(16, 58, 286, 356, 0xFF0A101C);
         DoDAFOIMSXDrawingHelpers.DrawVirtualRect(18, 60, 282, 18, 0xFF1A2638);
         DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_GOLD, 24, 64,
@@ -349,7 +247,36 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
 
         DoDAFOIMSXDrawingHelpers.DrawSunkenPanel(16, 420, 610, 24, 0xFF121B2A);
         DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_WHITE, 22, 426,
-            "UP/DOWN FOCUS   ENTER SELECT   BACKSPACE CLEAR   O EXIT", 0.5, 0.5);
+            String.Format("%s SELECT   %s CLOSE   %s CLEAR   %s CATALOG",
+                DoDAUIInputActions.Label(DoDAUIInputActions.PRIMARY),
+                DoDAUIInputActions.Label(DoDAUIInputActions.BACK),
+                DoDAUIInputActions.Label(DoDAUIInputActions.CLEAR),
+                DoDAUIInputActions.Label(DoDAUIInputActions.CATEGORY_NEXT)), 0.5, 0.5);
+    }
+
+    private ui void RenderCatalogPage()
+    {
+        DoDAFOIMSXDrawingHelpers.DrawSunkenPanel(16, 58, 286, 356, 0xFF0A101C);
+        DoDAFOIMSXDrawingHelpers.DrawVirtualRect(18, 60, 282, 18, 0xFF1A2638);
+        DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_GOLD, 24, 64,
+            String.Format("CATALOG %d/9: %s", mPage, mCatalogView.GetSectionTitle()), 0.5, 0.5);
+
+        mCatalogView.RenderList();
+
+        DoDAFOIMSXDrawingHelpers.DrawSunkenPanel(308, 58, 318, 356, 0xFF0A101C);
+        DoDAFOIMSXDrawingHelpers.DrawVirtualRect(310, 60, 314, 18, 0xFF1A2638);
+        DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_GOLD, 316, 64,
+            "CATALOG RECORD", 0.5, 0.5);
+
+        mCatalogView.RenderDetail();
+
+        DoDAFOIMSXDrawingHelpers.DrawSunkenPanel(16, 420, 610, 24, 0xFF121B2A);
+        DoDAFOIMSXDrawingHelpers.DrawVirtualText(SmallFont, Font.CR_WHITE, 22, 426,
+            String.Format("%s/%s FOCUS   %s CATEGORY   %s CLOSE",
+                DoDAUIInputActions.Label(DoDAUIInputActions.PREVIOUS),
+                DoDAUIInputActions.Label(DoDAUIInputActions.NEXT),
+                DoDAUIInputActions.Label(DoDAUIInputActions.CATEGORY_NEXT),
+                DoDAUIInputActions.Label(DoDAUIInputActions.BACK)), 0.5, 0.5);
     }
 
     private ui void RenderSelectedPerson()
@@ -366,7 +293,7 @@ class DoDAFOIMSXDirectoryRenderer : EventHandler
                 clipLeft, clipTop, clipRight, clipBottom);
 
             DoDAFOIMSXDrawingHelpers.DrawClippedText(NewSmallFont, Font.CR_DARKGRAY, 330, 224,
-                "PRESS ENTER TO INSPECT",
+                String.Format("PRESS %s TO INSPECT", DoDAUIInputActions.Label(DoDAUIInputActions.PRIMARY)),
                 clipLeft, clipTop, clipRight, clipBottom);
             return;
         }

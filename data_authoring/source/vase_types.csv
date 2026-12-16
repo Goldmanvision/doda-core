@@ -1,0 +1,19 @@
+vase_type_id,display_name,description,sort_order,active
+VASE_DESK,Desk,"A desk or writing table, including its drawers.",10,true
+VASE_TABLE,Table,"Any freestanding table, including coffee tables.",20,true
+VASE_BOOKSHELF,Bookshelf,A shelf unit for books and papers.,30,true
+VASE_DRESSER,Dresser,"A chest of drawers, including nightstands and loose drawer units.",40,true
+VASE_CABINET,Cabinet,A cabinet or cupboard with doors.,50,true
+VASE_CLOSET,Closet,A closet or wardrobe.,60,true
+VASE_FILE_CABINET,File Cabinet,A filing cabinet with drawers for records.,70,true
+VASE_FILE_BOX,File Box,A portable box or carton for files and papers.,80,true
+VASE_LOCKER,Locker,"A locker, including weapon lockers.",90,true
+VASE_SAFE,Safe,"A safe, including weapon safes.",100,true
+VASE_CHEST,Chest,"A lidded storage container, including trunks, footlockers, lockboxes, stash boxes and weapon boxes.",110,true
+VASE_LUGGAGE,Luggage,"A suitcase, briefcase, bag or similar carried luggage.",120,true
+VASE_REFRIGERATOR,Refrigerator,A refrigerator or freezer.,130,true
+VASE_COFFIN,Coffin,A coffin or sarcophagus.,140,true
+VASE_BODY_POCKETS,Body Pockets,The pockets and carried items of a dead or incapacitated person.,150,true
+VASE_CAR_TRUNK,Car Trunk,The trunk or cargo area of a vehicle.,160,true
+VASE_CAR_GLOVEBOX,Car Glovebox,The glove box or interior compartment of a vehicle.,170,true
+VASE_HIDDEN_CACHE,Hidden Cache,A concealed hiding place that is not a normal container.,180,true

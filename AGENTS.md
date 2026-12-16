@@ -1,6 +1,35 @@
-﻿# DoDA / GZDoom Coding-Agent Instructions
+﻿# DoDA Coding-Agent Instructions
 
-## Project roots and scope
+## Project status
+
+The GZDoom prototype is retired (owner decision GDD-761, 2026-12-10). The
+current game project is Unity-DoDA at `E:\Dev\Unity-DoDA`.
+Its design documentation is the DoDA-docs site at
+`E:\Dev\Unity Hub\documentation\DoDA-docs`. The DoDA docs are reviewed
+reference material, not the official source of truth, and they supersede
+information gathered from the prototype. Unity's own documentation in the
+sibling `en` directory describes Unity, not DoDA design decisions, and stays
+unchanged.
+
+This repository stays active for the Content Workbench in
+`tools/doda_content_workbench`. Sections marked "retired prototype" apply
+only when the current task explicitly reopens the GZDoom prototype. They are
+reference material and must not be applied to Unity work or Workbench tasks.
+
+Data ownership (owner decision GDD-772): after one-time seeding from the
+DoDA-docs records, the Workbench holds the working copy of the vial tables,
+the spell and tier spell tables and the Cultist hostiles, and the DoDA catalog
+pages are derived from the Workbench CSVs. No sync design is approved; do not
+design or run one unless the current task explicitly asks for it.
+
+The GZSelaco ZScript may be analyzed in the future as a reference for how
+Selaco's enemy AI works, unless a better Unity source is identified. It is
+not a source of DoDA design decisions.
+
+## Project roots and scope (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 The primary mod project root is:
 
@@ -41,22 +70,26 @@ When sources disagree, use this order:
 
 1. Explicit human instructions in the current task.
 2. This `AGENTS.md`.
-3. Current active `zscript.txt` include graph.
-4. Current active source files at paths proven by the active `zscript.txt`,
-   current engine source, approved native-engine test evidence, or
-   human-provided GZDoom logs, as applicable to the approved task.
-5. Human-provided GZDoom runtime logs, approved native-engine smoke-test logs,
-   and manual test results, labeled by evidence type.
-6. Local `ZDoom_Documentation/`.
-7. Explicitly approved architecture documentation under `doda-core/`.
-8. Historical commits, old logs, old handoffs, backups, archives, packaged PK3
+3. For Content Workbench tasks, the Workbench's validated source CSVs and
+   tests.
+4. Owner decisions recorded in the DoDA-docs GDD register.
+5. Other DoDA-docs content: reviewed reference, not the official source of
+   truth.
+6. Retired prototype material, as reference only: the `zscript.txt` include
+   graph, prototype source files, human-provided GZDoom logs, local
+   `ZDoom_Documentation/`, architecture documentation under `doda-core/`, and
+   any analysis of the GZSelaco ZScript.
+7. Historical commits, old logs, old handoffs, backups, archives, packaged PK3
    files, and wiki pages.
 
 Never treat a stale path, backup, old branch view, historical source excerpt,
-packaged artifact, or generic wiki page as stronger authority than active source
-and the applicable approved runtime evidence.
+packaged artifact, or generic wiki page as stronger authority than a higher
+item in this list.
 
-## Documentation authority
+## Documentation authority (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 Use `ZDoom_Documentation/` as the primary authority for ZScript syntax and
 documented GZDoom APIs.
@@ -87,7 +120,10 @@ Before proposing or editing code that uses a GZDoom/ZScript API:
 - Do not use current DoDA source as proof that an undocumented API call is
   valid merely because it appears in code.
 
-## Wiki status
+## Wiki status (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 `gzdoda/doda-wiki/` is currently a legacy/stub documentation site.
 
@@ -100,7 +136,10 @@ Before proposing or editing code that uses a GZDoom/ZScript API:
 - Do not update, repair, generate, restructure, package, or deploy the wiki
   unless the task explicitly requests wiki work.
 
-## ZScript integration
+## ZScript integration (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - `zscript.txt` is the root translation unit and authoritative include order.
 - Preserve `version "2.4"` in root `zscript.txt`.
@@ -114,7 +153,10 @@ Before proposing or editing code that uses a GZDoom/ZScript API:
 - Do not infer active status from naming, timestamps, directory casing, old
   documentation, GitHub browsing alone, or package contents.
 
-## Source-path and backup policy
+## Source-path and backup policy (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - Current source may use both `DoDA/` and lower-case `doda/` paths.
 - Do not assume one path root is inactive because a similarly named path exists
@@ -135,7 +177,10 @@ Before proposing or editing code that uses a GZDoom/ZScript API:
 - Do not use an old source excerpt as authority when the current checkout
   differs.
 
-## Build and test policy
+## Build and test policy (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 `doda-core` is a GZDoom PK3/folder-based mod project. The `doda-core` package
 itself is not an MSBuild, .NET, C++, Rider, Visual Studio, CMake, Gradle, npm,
@@ -222,6 +267,22 @@ After an implementation task, report:
 - `git status --short`;
 - `git diff --stat`.
 
+## Content Workbench tests (active)
+
+The Content Workbench in `tools/doda_content_workbench` is Python tooling,
+separate from the GZDoom package. Its unit tests are Workbench validation
+only. They are not GZDoom parser, map-load, or gameplay evidence and must
+be labeled as Workbench test evidence in reports.
+
+Run the full suite from `tools/doda_content_workbench`:
+
+`python -B -m unittest discover -s tests -p "test_*.py"`
+
+The command-line interface (`doda_workbench_cli.py`) is documented in
+`tools/doda_content_workbench/README.md`. `export-all` rewrites files under
+`generated/` and `build/`, so run it only when the current task permits
+editing those files.
+
 ## Terminal execution authority
 
 For every explicitly approved task, agents are pre-authorized to run all
@@ -276,7 +337,10 @@ Every implementation report must summarize meaningful command categories used:
 source inspection, editing, build, launch, validation, logfile capture, and
 cleanup.
 
-## Deadzone aim authority
+## Deadzone aim authority (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - `DoDA/Aim/AimInput.zs` owns raw mouse capture and dispatch only.
 - AimInput returns false while deadzone aim is inactive.
@@ -303,7 +367,10 @@ cleanup.
   behavior, identify the need for GZDoom engine-source/C++ investigation rather
   than inventing ZScript-only workarounds.
 
-## Lean authority
+## Lean authority (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - Lean input owns Q/E button reading and edge detection only.
 - Lean controller owns lean direction, smoothing, applied lateral view offset,
@@ -324,7 +391,10 @@ cleanup.
   view translation, hand lock, V lockout, threshold restoration, HUD behavior,
   and trace-origin behavior.
 
-## Player classes
+## Player classes (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - MAPINFO currently configures the active player class unless current MAPINFO
   is explicitly changed.
@@ -336,7 +406,10 @@ cleanup.
 - Do not silently change default player class selection or global start
   inventory.
 
-## Weapon and ammunition authority
+## Weapon and ammunition authority (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 - Left and right B92 pistols are gameplay-distinct weapons, not mirrored art.
 - Each B92 inventory instance retains independent magazine and chamber state.
@@ -355,7 +428,10 @@ cleanup.
   `ResolveState()` before passing them to state methods such as
   `InStateSequence()`.
 
-## Shotgun policy
+## Shotgun policy (retired prototype)
+
+> Retired prototype: applies only if a task explicitly reopens the GZDoom
+> prototype.
 
 The shotgun is currently under active runtime stabilization.
 

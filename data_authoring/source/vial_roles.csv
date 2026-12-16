@@ -1,0 +1,6 @@
+vial_id,display_name,color,description,source_reference,sort_order,active
+VIAL_HEALTH_POTION,Health potion,RED,Owner decision (GDD-700).,GDD-700; seeded once from records\vial-roles.csv (GDD-768),10,false
+VIAL_CONCUSSION_BANG,Concussion bang,BLUE,Owner decision (GDD-700).,GDD-700; seeded once from records\vial-roles.csv (GDD-768),20,false
+VIAL_FLASHBANG,Flashbang,YELLOW,Owner decision (GDD-700).,GDD-700; seeded once from records\vial-roles.csv (GDD-768),30,false
+VIAL_SMOKE_GAS,Smoke gas,PURPLE,Owner decision (GDD-700).,GDD-700; seeded once from records\vial-roles.csv (GDD-768),40,false
+VIAL_POISON_GAS,Poison gas,GREEN,Owner decision (GDD-700).,GDD-700; seeded once from records\vial-roles.csv (GDD-768),50,false

@@ -27,6 +27,7 @@ class DoDAFOIMSXSessionController : StaticEventHandler
     private ui int mObservedWorldLoadGeneration;
     private ui bool mActive;
     private ui Actor mBoundHost;
+    private ui Array<int> mUIHeldKeys; // DODA_UI_ACTIONS_V1
 
     private ui void ReconcileObservedGeneration()
     {
@@ -35,6 +36,7 @@ class DoDAFOIMSXSessionController : StaticEventHandler
             mActive = false;
             mBoundHost = null;
             mObservedWorldLoadGeneration = mWorldLoadGeneration;
+            mUIHeldKeys.Clear();
         }
 
         if (mBoundHost != null && mBoundHost.bDestroyed)
@@ -367,74 +369,93 @@ class DoDAFOIMSXSessionController : StaticEventHandler
         mFOIMSXAppliedFreeze = false;
     }
 
-    const FOIMSX_KEYSCAN_O = 24;
-    const FOIMSX_KEYCHAR_O = 111;
-    const FOIMSX_KEYSCAN_ESCAPE = 219;
-
-    private ui bool IsFOIMSXToggleKey(InputEvent e)
-    {
-        return int(e.KeyScan) == FOIMSX_KEYSCAN_O && int(e.KeyChar) == FOIMSX_KEYCHAR_O;
-    }
-
-    private ui bool IsFOIMSXCloseKey(InputEvent e)
-    {
-        return IsFOIMSXToggleKey(e) || int(e.KeyScan) == FOIMSX_KEYSCAN_ESCAPE;
-    }
-
+    // DODA_UI_ACTIONS_V1
     override bool InputProcess(InputEvent e)
     {
-        // FOIMS-X is eligible only in the MAP01 proof environment.
         if (Level == null || Level.MapName != "MAP01")
         {
             mActive = false;
             mBoundHost = null;
+            mUIHeldKeys.Clear();
             return false;
         }
 
-        // Map transitions and save/load generation changes invalidate active UI.
         ReconcileObservedGeneration();
 
-        // Inactive: pass normal gameplay input through, except confirmed O.
+        bool keyDown = e.Type == InputEvent.Type_KeyDown;
+        bool keyUp = e.Type == InputEvent.Type_KeyUp;
+
+        if (!keyDown && !keyUp)
+        {
+            return mActive;
+        }
+
+        int key = int(e.KeyScan);
+        int actionId = DoDAUIInputActions.ResolveKey(key);
+        int heldIndex = mUIHeldKeys.Find(key);
+        bool alreadyHeld = heldIndex < mUIHeldKeys.Size();
+
+        if (keyUp)
+        {
+            if (alreadyHeld) mUIHeldKeys.Delete(heldIndex);
+            if (actionId != DoDAUIInputActions.NONE)
+            {
+                DoDAUIInputActions.Trace(actionId, key, "release",
+                    mActive, "tracked");
+            }
+            return mActive || actionId != DoDAUIInputActions.NONE;
+        }
+
+        if (alreadyHeld)
+        {
+            // No implicit OS-repeat for selection, category changes or toggle.
+            return mActive || actionId != DoDAUIInputActions.NONE;
+        }
+        mUIHeldKeys.Push(key);
+
+        if (actionId == DoDAUIInputActions.TOGGLE)
+        {
+            ToggleSession();
+            DoDAUIInputActions.Trace(actionId, key, "press", mActive,
+                mActive ? "opened" : "closed");
+            return true;
+        }
+
         if (!mActive)
         {
-            if (e.Type == InputEvent.Type_KeyDown && IsFOIMSXToggleKey(e))
+            if (actionId != DoDAUIInputActions.NONE)
             {
-                ActivateSession();
+                DoDAUIInputActions.Trace(actionId, key, "press",
+                    false, "inactive");
                 return true;
             }
-
             return false;
         }
 
-        // While active, suppress every non-keydown input event.
-        if (e.Type != InputEvent.Type_KeyDown)
-        {
-            return true;
-        }
-
-        // O toggles closed; Escape closes.
-        if (IsFOIMSXCloseKey(e))
+        if (actionId == DoDAUIInputActions.BACK)
         {
             DeactivateSession();
+            DoDAUIInputActions.Trace(actionId, key, "press", false, "closed");
             return true;
         }
 
-        // Preserve renderer-local navigation ownership.
-        let renderer = DoDAFOIMSXDirectoryRenderer(
-            EventHandler.Find("DoDAFOIMSXDirectoryRenderer")
-        );
-
-        if (renderer != null)
+        bool handled = false;
+        if (actionId != DoDAUIInputActions.NONE)
         {
-            renderer.HandleNavInput(
-                int(e.KeyScan),
-                int(e.KeyChar)
+            let renderer = DoDAFOIMSXDirectoryRenderer(
+                EventHandler.Find("DoDAFOIMSXDirectoryRenderer")
             );
+            if (renderer != null)
+            {
+                handled = renderer.HandleSemanticAction(actionId);
+            }
         }
 
-        // Consume every active FOIMS-X key, including Page Up, End, and Delete.
+        DoDAUIInputActions.Trace(actionId, key, "press", true,
+            handled ? "handled" : "blocked-or-unavailable");
         return true;
     }
+
 }
 
 // Backward compatibility bridge for existing call sites (such as DoDAHUD.ProcessNotify)

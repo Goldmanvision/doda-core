@@ -24,32 +24,68 @@ import os
 import subprocess
 import sys
 import tkinter as tk
+from doda_task_flow_preview_ui import open_task_flow_preview
 from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any
 from doda_track_editor import install_track_editor
+from doda_track_draft_policy import allow_track_project_change, install_track_draft_close_guard
 from doda_metrics_editor import install_metrics_editor
 from doda_metric_tiers_editor import install_metric_tiers_editor
 from doda_metric_bundle_editor import open_metric_bundle_editor
 from doda_facilities_editor import install_facilities_editor
+from doda_facilities_draft_policy import allow_facilities_project_change, install_facilities_draft_close_guard
 from doda_flavor_text_editor import install_flavor_text_editor
+from doda_flavor_text_draft_policy import allow_flavor_text_project_change, install_flavor_text_draft_close_guard
 from doda_enum_catalog_editor import install_enum_catalog_editor
+from doda_enum_catalog_draft_policy import allow_enum_catalog_project_change, install_enum_catalog_draft_close_guard
 from doda_qualification_catalog_editor import install_qualification_catalog_editor
+from doda_qualification_draft_policy import allow_qualification_project_change, install_qualification_draft_close_guard
 from doda_capabilities_editor import install_capabilities_editor
+from doda_capabilities_draft_policy import allow_capabilities_project_change, install_capabilities_draft_close_guard
 from doda_facility_capabilities_editor import install_facility_capabilities_editor
+from doda_facility_capabilities_draft_policy import allow_facility_capabilities_project_change, install_facility_capabilities_draft_close_guard
 from doda_capability_staffing_rules_editor import install_capability_staffing_rules_editor
+from doda_capability_staffing_draft_policy import allow_capability_staffing_project_change, install_capability_staffing_draft_close_guard
 from doda_facility_capability_staffing_overrides_editor import install_facility_capability_staffing_overrides_editor
+from doda_facility_staffing_overrides_draft_policy import allow_facility_staffing_overrides_project_change, install_facility_staffing_overrides_draft_close_guard
 from doda_task_templates_editor import install_task_templates_editor
+from doda_task_draft_policy import task_draft_dirty, allow_task_project_change, install_task_draft_close_guard
 from doda_foims_x_preview import FoimsXPreview
 from doda_network_editor import install_network_editor, network_editors_dirty
 from doda_navigation import install_grouped_navigation
+from doda_ui_enhancements import install_tree_autosize
 import doda_network_rules
 import doda_equipment_rules
+import doda_care_rules
+import doda_condition_rules
+import doda_agent_attribute_rules
+import doda_personal_care_rules
+import doda_time_rules
+import doda_recreation_content_rules
+import doda_sobriety_rules
+import doda_territory_rules
+import doda_weapon_rules
+import doda_input_rules
+import doda_hostile_rules
+import doda_progression_identity_rules
+import doda_authored_mission_rules
+import doda_zscript_catalog
+import doda_export_freshness
+import doda_resource_rules
+import doda_task_flow_rules
+import doda_task_staffing_rules
+import doda_collection_rules
+import doda_collection_model_rules
+import doda_evidence_instance_rules
+import doda_task_prerequisite_rules
+import doda_vehicle_rules
+import doda_headless
 
 
 APP_TITLE = "DoDA Content Workbench"
-APP_VERSION = "0.11.0"
+APP_VERSION = "0.13.0"
 
 SOURCE_FILES = {
     "enum_catalog": "enum_catalog.csv",
@@ -243,7 +279,18 @@ class ContentWorkbenchApp(tk.Tk):
         install_facility_capability_staffing_overrides_editor(self)
         install_task_templates_editor(self)
         install_network_editor(self)
+        install_task_draft_close_guard(self, messagebox)
+        install_capability_staffing_draft_close_guard(self, messagebox)
+        install_facility_staffing_overrides_draft_close_guard(self, messagebox)
+        install_qualification_draft_close_guard(self, messagebox)
+        install_capabilities_draft_close_guard(self, messagebox)
+        install_facility_capabilities_draft_close_guard(self, messagebox)
+        install_facilities_draft_close_guard(self, messagebox)
+        install_track_draft_close_guard(self, messagebox)
+        install_flavor_text_draft_close_guard(self, messagebox)
+        install_enum_catalog_draft_close_guard(self, messagebox)
         install_grouped_navigation(self)
+        install_tree_autosize(self)
         self.refresh_all(show_message=False)
 
     def _configure_styles(self) -> None:
@@ -538,7 +585,7 @@ class ContentWorkbenchApp(tk.Tk):
             command=lambda: self.refresh_all(show_message=True),
         )
         self.actions_menu.add_command(
-            label="Run Validation",
+            label="Validate All",
             command=self.run_validation,
         )
         self.actions_menu.add_command(
@@ -546,18 +593,20 @@ class ContentWorkbenchApp(tk.Tk):
             command=lambda: open_metric_bundle_editor(self),
         )
         self.actions_menu.add_command(
-            label="Export Generated Content",
+            label="Export All (Content, Rules, ZScript Catalog, PK3)",
             command=self.run_export,
         )
         self.actions_menu.add_separator()
-        self.actions_menu.add_command(
-            label="Validate Network, Transfer, and Equipment Rules",
+        self.rules_only_menu = tk.Menu(self.actions_menu, **menu_options)
+        self.rules_only_menu.add_command(
+            label="Validate Network, Transfer, and Equipment Only",
             command=lambda: self.run_network_rules("validate", announce=True),
         )
-        self.actions_menu.add_command(
-            label="Export Network, Transfer, and Equipment Rules",
+        self.rules_only_menu.add_command(
+            label="Export Rules + Catalog (Reuses Last Department Export)",
             command=lambda: self.run_network_rules("export", announce=True),
         )
+        self.actions_menu.add_cascade(label="Rules Only (No PK3)", menu=self.rules_only_menu)
 
         self.folders_menu = tk.Menu(self, **menu_options)
         self.folders_menu.add_command(
@@ -585,6 +634,11 @@ class ContentWorkbenchApp(tk.Tk):
         self.preview_menu.add_command(
             label="Refresh FOIMS-X Monitor",
             command=self.refresh_foims_preview,
+        )
+        self.preview_menu.add_separator()
+        self.preview_menu.add_command(
+            label="Task Resource Flow Preview (Saved Source)",
+            command=lambda: open_task_flow_preview(self),
         )
 
         self.view_menu = tk.Menu(self, **menu_options)
@@ -810,13 +864,13 @@ class ContentWorkbenchApp(tk.Tk):
 
         ttk.Button(
             action_frame,
-            text="Validate",
+            text="Validate All",
             command=self.run_validation,
         ).grid(row=0, column=1, padx=(0, 6))
 
         ttk.Button(
             action_frame,
-            text="Export PK3",
+            text="Export All",
             command=self.run_export,
         ).grid(row=0, column=2)
 
@@ -857,7 +911,7 @@ class ContentWorkbenchApp(tk.Tk):
         ).grid(row=1, column=1, sticky=tk.W, pady=(4, 0))
 
         tab_navigation = ttk.Frame(outer)
-        tab_navigation.pack(fill=tk.X, pady=(0, 4))
+        # Editor tab row removed: the grouped sidebar replaces it.
 
         ttk.Label(
             tab_navigation,
@@ -938,7 +992,7 @@ class ContentWorkbenchApp(tk.Tk):
 
         ttk.Label(
             footer,
-            text="v0.11 — Grouped navigation, network/transfer and equipment authoring; runtime integration remains deferred.",
+            text="v0.13 - Export All rebuilds content, rules, and the read-only ZScript catalog, including facilities and capabilities.",
             foreground="#9da7b3",
         ).pack(side=tk.RIGHT)
 
@@ -1278,33 +1332,34 @@ class ContentWorkbenchApp(tk.Tk):
 
             if valid:
                 self.validation_text.set(
-                    f"PASS — {error_count} error(s), {warning_count} warning(s), "
+                    f"PASS \u2014 {error_count} error(s), {warning_count} warning(s), "
                     f"report: {generated_at}"
                 )
             else:
                 self.validation_text.set(
-                    f"FAIL — {error_count} error(s), {warning_count} warning(s), "
+                    f"FAIL \u2014 {error_count} error(s), {warning_count} warning(s), "
                     f"report: {generated_at}"
                 )
         else:
             self.validation_text.set(
-                "UNKNOWN — no validation report has been generated yet."
+                "UNKNOWN \u2014 no validation report has been generated yet."
             )
 
+        freshness = doda_export_freshness.inspect_freshness(self.project_root)
         pk3_path = self.build_directory / "doda-generated-content.pk3"
-
         if pk3_path.is_file():
             modified = datetime.fromtimestamp(
                 pk3_path.stat().st_mtime
             ).strftime("%Y-%m-%d %H:%M:%S")
-
             self.export_text.set(
-                f"READY — doda-generated-content.pk3, "
-                f"{pk3_path.stat().st_size:,} bytes, built {modified}"
+                f"BUILT \u2014 doda-generated-content.pk3, "
+                f"{pk3_path.stat().st_size:,} bytes, built {modified}\n"
+                + freshness.summary
             )
         else:
             self.export_text.set(
-                "NOT BUILT — no generated PK3 overlay exists yet."
+                "NOT BUILT \u2014 no generated PK3 overlay exists yet.\n"
+                + freshness.summary
             )
 
     def update_dashboard(self) -> None:
@@ -1537,6 +1592,9 @@ class ContentWorkbenchApp(tk.Tk):
             self.set_detail(self.flavor_detail, row)
 
     def run_validation(self) -> None:
+        task_editor = getattr(self, "task_templates_editor", None)
+        if task_editor is not None and getattr(task_editor, "dirty", False):
+            self.log("Task Templates note: applied drafts are not included; this action uses saved source. Save to Source first to include them.")
         if not self.validator_path.is_file():
             messagebox.showerror(
                 APP_TITLE,
@@ -1552,14 +1610,21 @@ class ContentWorkbenchApp(tk.Tk):
             "validate",
         ]
 
-        self.run_command(
+        if not self.run_command(
             label="Validation",
             command=command,
             success_message="Validation completed successfully.",
-        )
-        self.run_network_rules("validate", announce=False)
+            announce_success=False,
+        ):
+            return
+        if self.run_network_rules("validate", announce=False):
+            self.status_text.set("Validate All passed.")
+            messagebox.showinfo(APP_TITLE, "Validate All passed. See the Activity Log for warnings.")
 
     def run_export(self) -> None:
+        task_editor = getattr(self, "task_templates_editor", None)
+        if task_editor is not None and getattr(task_editor, "dirty", False):
+            self.log("Task Templates note: applied drafts are not included; this action uses saved source. Save to Source first to include them.")
         if not self.exporter_path.is_file():
             messagebox.showerror(
                 APP_TITLE,
@@ -1574,15 +1639,27 @@ class ContentWorkbenchApp(tk.Tk):
             str(self.project_root),
         ]
 
-        self.run_command(
+        if not self.run_command(
             label="Export",
             command=command,
             success_message="Export and PK3 build completed successfully.",
-        )
-        self.run_network_rules("export", announce=False)
+            announce_success=False,
+        ):
+            self.log("Export All stopped: content export failed; catalog was not regenerated.")
+            return
+        if not self.run_network_rules("export", announce=False):
+            self.status_text.set("Export All incomplete: rules/catalog export failed.")
+            self.log("Export All incomplete: content/PK3 may have updated; no full success.")
+            return
+        self.status_text.set("Export All completed successfully.")
+        messagebox.showinfo(APP_TITLE, "Export All completed: content, PK3, rules, and ZScript catalog.")
 
     def run_network_rules(self, mode: str, announce: bool) -> bool:
         """Validate or export network/transfer rules in-process and log the result.
+
+        The validate and export logic lives in doda_headless so the command-line
+        interface runs the same code. This method keeps the dirty-draft note, the
+        Activity Log lines, the verdict and the dialogs.
 
         announce=False only raises a dialog on failure (used after the main
         validation/export so the user does not get two success dialogs).
@@ -1592,18 +1669,9 @@ class ContentWorkbenchApp(tk.Tk):
             self.log("Network rules note: unsaved drafts are not included: " + ", ".join(dirty))
         try:
             if mode == "export":
-                result, out_path = doda_network_rules.export(self.project_root)
-                if result.valid:
-                    equipment_result, equipment_path = doda_equipment_rules.export(self.project_root)
-                    result.errors += equipment_result.errors
-                    result.warnings += equipment_result.warnings
-                    if equipment_path is not None:
-                        self.log(f"Equipment catalog exported: {equipment_path}")
+                result, out_path = doda_headless.export_rules(self.project_root, self.log, announce)
             else:
-                result = doda_network_rules.Result()
-                doda_network_rules.validate_contract(result)
-                doda_network_rules.validate_network(self.project_root, result)
-                doda_equipment_rules.validate_equipment(self.project_root, result)
+                result = doda_headless.validate_rules(self.project_root, self.log)
                 out_path = None
         except Exception as error:
             self.log(f"Network rules {mode} error: {error}")
@@ -1635,7 +1703,8 @@ class ContentWorkbenchApp(tk.Tk):
         label: str,
         command: list[str],
         success_message: str,
-    ) -> None:
+        announce_success: bool = True,
+    ) -> bool:
         self.config(cursor="watch")
         self.update_idletasks()
 
@@ -1668,7 +1737,9 @@ class ContentWorkbenchApp(tk.Tk):
 
             if completed.returncode == 0:
                 self.status_text.set(success_message)
-                messagebox.showinfo(APP_TITLE, success_message)
+                if announce_success:
+                    messagebox.showinfo(APP_TITLE, success_message)
+                return True
             else:
                 self.status_text.set(f"{label} failed.")
                 messagebox.showerror(
@@ -1676,6 +1747,7 @@ class ContentWorkbenchApp(tk.Tk):
                     f"{label} failed with exit code {completed.returncode}.\n\n"
                     "Review the Activity Log tab for complete output.",
                 )
+                return False
 
         except OSError as error:
             self.status_text.set(f"{label} could not start.")
@@ -1684,6 +1756,7 @@ class ContentWorkbenchApp(tk.Tk):
                 APP_TITLE,
                 f"Could not start {label.lower()}.\n\n{error}",
             )
+            return False
         finally:
             self.config(cursor="")
             self.update_idletasks()
@@ -1712,6 +1785,26 @@ class ContentWorkbenchApp(tk.Tk):
             )
 
     def choose_project_root(self) -> None:
+        if not allow_enum_catalog_project_change(self, messagebox):
+            return
+        if not allow_flavor_text_project_change(self, messagebox):
+            return
+        if not allow_track_project_change(self, messagebox):
+            return
+        if not allow_facilities_project_change(self, messagebox):
+            return
+        if not allow_facility_capabilities_project_change(self, messagebox):
+            return
+        if not allow_capabilities_project_change(self, messagebox):
+            return
+        if not allow_qualification_project_change(self, messagebox):
+            return
+        if not allow_facility_staffing_overrides_project_change(self, messagebox):
+            return
+        if not allow_capability_staffing_project_change(self, messagebox):
+            return
+        if not allow_task_project_change(self, messagebox):
+            return
         selected = filedialog.askdirectory(
             title="Choose DoDA Project Root",
             initialdir=str(self.project_root),
@@ -1805,28 +1898,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

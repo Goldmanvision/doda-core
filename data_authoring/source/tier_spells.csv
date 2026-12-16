@@ -1,0 +1,16 @@
+tier_spell_id,cultist_class,cultist_variant,spell_id,caption,note,source_reference,sort_order,active
+TSPELL_CULTIST_3_A_FIRE,CULTIST_3,a,SPELL_FIRE,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),10,false
+TSPELL_CULTIST_3_A_LIGHTNING,CULTIST_3,a,SPELL_LIGHTNING,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),20,false
+TSPELL_CULTIST_3_A_PSYCHIC_DAMAGE,CULTIST_3,a,SPELL_PSYCHIC_DAMAGE,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),30,false
+TSPELL_CULTIST_3_A_FORCEFIELD,CULTIST_3,a,SPELL_FORCEFIELD,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),40,false
+TSPELL_CULTIST_3_A_TELEKINESIS,CULTIST_3,a,SPELL_TELEKINESIS,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),50,false
+TSPELL_CULTIST_3_B_RAISE_DEAD,CULTIST_3,b,SPELL_RAISE_DEAD,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),60,false
+TSPELL_CULTIST_3_B_LEECH_LIFE,CULTIST_3,b,SPELL_LEECH_LIFE,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),70,false
+TSPELL_CULTIST_3_B_NECROTIC_GAS,CULTIST_3,b,SPELL_NECROTIC_GAS,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),80,false
+TSPELL_CULTIST_3_B_PSYCHIC_DAMAGE,CULTIST_3,b,SPELL_PSYCHIC_DAMAGE,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),90,false
+TSPELL_CULTIST_3_B_TELEKINESIS,CULTIST_3,b,SPELL_TELEKINESIS,,,GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),100,false
+TSPELL_CULTIST_7_FIRE,CULTIST_7,,SPELL_FIRE,(pact weapon),"The sword and dagger act as conduits for the spells, and the melee attacks launch short-range magic projectiles. Which attacks launch which element is set after photography.",GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),110,false
+TSPELL_CULTIST_7_LIGHTNING,CULTIST_7,,SPELL_LIGHTNING,(pact weapon),"The sword and dagger act as conduits for the spells, and the melee attacks launch short-range magic projectiles. Which attacks launch which element is set after photography.",GDD-716; GDD-717; seeded once from records\tier-spells.csv (GDD-755),120,false
+TSPELL_CULTIST_7_NECROTIC_GAS,CULTIST_7,,SPELL_NECROTIC_GAS,,,GDD-718; seeded once from records\tier-spells.csv (GDD-755),130,false
+TSPELL_CULTIST_7_FORCEFIELD,CULTIST_7,,SPELL_FORCEFIELD,,,GDD-718; seeded once from records\tier-spells.csv (GDD-755),140,false
+TSPELL_CULTIST_7_LEECH_LIFE,CULTIST_7,,SPELL_LEECH_LIFE,,,GDD-718; seeded once from records\tier-spells.csv (GDD-755),150,false
