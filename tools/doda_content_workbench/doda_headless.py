@@ -20,6 +20,7 @@ import doda_recreation_content_rules
 import doda_sobriety_rules
 import doda_territory_rules
 import doda_weapon_rules
+import doda_item_rules
 import doda_input_rules
 import doda_hostile_rules
 import doda_progression_identity_rules
@@ -70,6 +71,7 @@ RULES_OUTPUTS = (
     ("doda_sobriety_rules", "generated/data/sobriety_catalog.json", True),
     ("doda_territory_rules", "generated/data/territory_catalog.json", True),
     ("doda_weapon_rules", "generated/data/weapon_catalog.json", True),
+    ("doda_item_rules", "generated/data/item_catalog.json", True),
     ("doda_input_rules", "generated/data/input_binding_catalog.json", True),
     ("doda_hostile_rules", "generated/data/hostile_catalog.json", True),
     ("doda_progression_identity_rules", "generated/data/progression_identity_catalog.json", True),
@@ -179,6 +181,7 @@ def validate_rules(project_root, log=None):
     doda_sobriety_rules.validate_sobriety(project_root, result)
     doda_territory_rules.validate_territory(project_root, result)
     doda_weapon_rules.validate_weapons(project_root, result)
+    doda_item_rules.validate_items(project_root, result)
     doda_input_rules.validate_inputs(project_root, result)
     doda_hostile_rules.validate_hostiles(project_root, result)
     doda_progression_identity_rules.validate_identities(project_root, result)
@@ -266,6 +269,9 @@ def export_rules(project_root, log=None, announce=False):
         weapon_result, weapon_path = doda_weapon_rules.export(project_root)
         _absorb(result, weapon_result)
         _announce(log, "Weapon catalog exported:", weapon_path)
+        item_result, item_path = doda_item_rules.export(project_root)
+        _absorb(result, item_result)
+        _announce(log, "Item catalog exported:", item_path)
         input_result, input_path = doda_input_rules.export(project_root)
         _absorb(result, input_result)
         _announce(log, "Input binding catalog exported:", input_path)

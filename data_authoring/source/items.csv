@@ -1,0 +1,6 @@
+"item_id","display_name","description","footprint_cells","can_rotate","stack_limit","worn_category","belt_subcategory","capacity_cells","typed_slots","weapon_id","sort_order","active"
+"ITEM_TEST_JACKET","Test Jacket","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0;0,1;1,1","TRUE","1","CLOTHING","","6","","","10","TRUE"
+"ITEM_TEST_BELT","Test Belt","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0;2,0","TRUE","1","BELT","","2","","","20","TRUE"
+"ITEM_TEST_BELT_POUCH","Test Belt Pouch","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0","TRUE","1","","POUCH","4","","","30","TRUE"
+"ITEM_TEST_BANDAGE","Test Bandage","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0","FALSE","5","","","0","","","40","TRUE"
+"ITEM_BERETTA_M92","Beretta M92","Placeholder inventory item for the weapon WPN_BERETTA_M92. Inactive while the weapon is inactive.","0,0;1,0","TRUE","1","","","0","","WPN_BERETTA_M92","50","FALSE"
