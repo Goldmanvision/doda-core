@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+import doda_evidence_instance_rules as evidence_rules
 import doda_network_rules as net
 import doda_weapon_rules as weapon_rules
 
@@ -12,14 +13,14 @@ ITEMS_FILE = "items.csv"
 ITEM_COLUMNS = [
     "item_id", "display_name", "description", "footprint_cells", "can_rotate",
     "stack_limit", "worn_category", "belt_subcategory", "capacity_cells",
-    "typed_slots", "weapon_id", "sort_order", "active",
+    "typed_slots", "weapon_id", "sort_order", "active", "weight_kg", "rose_evidence_id",
 ]
 ENUM_FILE = "enum_catalog.csv"
 ENUM_COLUMNS = ["enum_group", "enum_value", "display_label", "description", "sort_order", "active"]
 WORN_GROUP = "WORN_CATEGORY"
 BELT_GROUP = "BELT_SUBCATEGORY"
 TOOL_VERSION = "0.1.0"
-CONTRACT_VERSION = "2026-12-17.2"
+CONTRACT_VERSION = "2026-12-19.1"
 ID_RE = re.compile(r"[A-Z][A-Z0-9_]*")
 CELL_RE = re.compile(r"(\d+),(\d+)")
 SLOT_RE = re.compile(r"([A-Z][A-Z0-9_]*):([1-9][0-9]*)")
@@ -30,6 +31,7 @@ RULES = {
     "wornCategoryAndBeltSubcategoryComeFromEnumCatalog": True,
     "heldOnlyWeaponsHaveNoItemRow": True,
     "noWeightLimit": True,
+    "itemWeightIsKilogramsAndInformationOnly": True,
     "runtimeInventoryImplemented": False,
 }
 OPEN_ITEMS = {
@@ -58,6 +60,20 @@ def _weapon_index(root):
     ) or []
     return {
         r["weapon_id"]: {"carry": r["carry_mode"].upper(), "active": _truthy(r["active"])}
+        for r in rows
+    }
+
+
+def _evidence_index(root):
+    rows = net.read_table(
+        root / "data_authoring" / "source" / evidence_rules.INSTANCES_FILE,
+        evidence_rules.COLUMNS, "evidence_type_instances", net.Result()
+    ) or []
+    return {
+        r["evidence_instance_id"]: {
+            "rose": r["is_rose"].strip().lower() == "true",
+            "active": _truthy(r["active"]),
+        }
         for r in rows
     }
 
@@ -109,12 +125,22 @@ def _parse_slots(raw, ctx, result):
     return slots
 
 
+def _parse_weight(raw, ctx, result):
+    text = raw.strip()
+    if not re.fullmatch(r"[0-9]+(\.[0-9]+)?", text):
+        result.errors.append(ctx + ": weight_kg must be a nonnegative decimal number of kilograms, got '" + raw + "'")
+        return None
+    return float(text)
+
+
 def validate_items(root, result):
     root = Path(root)
     rows = net.read_table(root / "data_authoring" / "source" / ITEMS_FILE, ITEM_COLUMNS, "items", result)
     worn = _enum_values(root, WORN_GROUP)
     belt = _enum_values(root, BELT_GROUP)
     weapons = _weapon_index(root)
+    evidence = _evidence_index(root)
+    rose_owner = {}
     items, seen = [], set()
     for row in rows or []:
         ctx = "[items] Line " + str(row.get("_line", "?"))
@@ -141,6 +167,19 @@ def validate_items(root, result):
             result.errors.append(ctx + ": capacity_cells must be zero or more")
         slots = _parse_slots(row["typed_slots"], ctx, result)
         active = net._bool(row["active"], ctx, result)
+        weight = _parse_weight(row["weight_kg"], ctx, result)
+        rose_id = row["rose_evidence_id"]
+        if rose_id:
+            info = evidence.get(rose_id)
+            if info is None:
+                result.errors.append(ctx + ": rose_evidence_id " + rose_id + " is not an evidence_instance_id in evidence_type_instances.csv")
+            elif not info["rose"]:
+                result.errors.append(ctx + ": rose_evidence_id " + rose_id + " is not a ROSE evidence type (is_rose is false)")
+            elif active:
+                if rose_id in rose_owner:
+                    result.errors.append(ctx + ": rose_evidence_id " + rose_id + " is already used by active item " + rose_owner[rose_id])
+                else:
+                    rose_owner[rose_id] = iid
         wid = row["weapon_id"]
         if wid:
             weapon = weapons.get(wid)
@@ -162,7 +201,11 @@ def validate_items(root, result):
             "wornCategory": wc or None, "beltSubcategory": bs or None,
             "capacityCells": capacity, "typedSlots": slots, "weaponId": wid or None,
             "sortOrder": order, "active": active,
+            "weightKg": weight, "roseEvidenceId": rose_id or None,
         })
+    for eid in sorted(evidence):
+        if evidence[eid]["rose"] and evidence[eid]["active"] and eid not in rose_owner:
+            result.warnings.append("[items] ROSE evidence type " + eid + " has no active item row (set rose_evidence_id on an item)")
     return {"items": sorted(items, key=lambda i: (i["sortOrder"] or 0, i["itemId"]))}
 
 
