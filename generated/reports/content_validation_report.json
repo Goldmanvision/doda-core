@@ -1,12 +1,12 @@
 {
   "toolVersion": "0.1.0",
-  "generatedAtUtc": "2026-12-10T16:45:45.887307+00:00",
-  "projectRoot": "E:\\Dev\\doda-core",
+  "generatedAtUtc": "2026-12-22T23:17:49.663762+00:00",
+  "projectRoot": "D:\\doda-core",
   "valid": true,
   "errorCount": 0,
   "warningCount": 25,
   "stats": {
-    "enum_catalog": 63,
+    "enum_catalog": 69,
     "department_tracks": 6,
     "metrics": 5,
     "metric_tiers": 20,
@@ -25,6 +25,8 @@
     "collection_device_types": 1,
     "collection_models": 3,
     "evidence_type_instances": 12,
+    "vase_types": 18,
+    "evidence_vase_rules": 111,
     "task_prerequisites": 3,
     "vehicle_types": 2
   },
