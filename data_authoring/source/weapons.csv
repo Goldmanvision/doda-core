@@ -1,0 +1,6 @@
+weapon_id,display_name,weapon_type,carry_mode,engine_class,tags,fire_modes,default_fire_mode,burst_rounds,source_reference,description,sort_order,active
+WPN_BERETTA_M92,Beretta M92,PISTOL,HOLSTERABLE,,,,,,User decision 2026-10-08 (TERR-09),Engine class blank until supplied.,10,false
+WPN_PUMP_SHOTGUN,Pump-Action Shotgun,SHOTGUN,HOLSTERABLE,,,,,,User decision 2026-10-08 (TERR-09),Engine class blank until supplied.,20,false
+WPN_MP5KSD,MP5kSD,SMG,HOLSTERABLE,,SUPPRESSED,SEMI;BURST;AUTO,SEMI,3,User decision 2026-10-08 (TERR-09),Engine class blank until supplied.,30,false
+WPN_CULTIST_DAGGER,Dagger,MELEE,HELD_ONLY,,,,,,User decision 2026-12-10 (GDD-746; GDD-749),Special weapon. Can be picked up and held and used and dropped but not stored or holstered. Engine class blank until supplied.,40,false
+WPN_CULTIST_SWORD,Sword,MELEE,HELD_ONLY,,,,,,User decision 2026-12-10 (GDD-746; GDD-749),Special weapon. Can be picked up and held and used and dropped but not stored or holstered. Engine class blank until supplied.,50,false

@@ -1,0 +1,8 @@
+"item_id","display_name","description","footprint_cells","can_rotate","stack_limit","worn_category","belt_subcategory","capacity_cells","typed_slots","weapon_id","sort_order","active","weight_kg","rose_evidence_id"
+"ITEM_TEST_JACKET","Test Jacket","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0;0,1;1,1","TRUE","1","CLOTHING","","6","","","10","TRUE","1.0",""
+"ITEM_TEST_BELT","Test Belt","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0;2,0","TRUE","1","BELT","","2","","","20","TRUE","0.3",""
+"ITEM_TEST_BELT_POUCH","Test Belt Pouch","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0;1,0","TRUE","1","","POUCH","4","","","30","TRUE","0.2",""
+"ITEM_TEST_BANDAGE","Test Bandage","Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.","0,0","FALSE","5","","","0","","","40","TRUE","0.05",""
+"ITEM_BERETTA_M92","Beretta M92","Placeholder inventory item for the weapon WPN_BERETTA_M92. Inactive while the weapon is inactive.","0,0;1,0","TRUE","1","","","0","","WPN_BERETTA_M92","50","FALSE","1.0",""
+"ITEM_ROSE_HARD_DRIVE","ROSE Hard Drive","Placeholder ROSE item for the evidence type EVI_HARD_DRIVE_CONTRABAND (Ticket 29). Names and numbers are not decided.","0,0;1,0;0,1;1,1;0,2;1,2","TRUE","1","","","0","","","60","TRUE","0.7","EVI_HARD_DRIVE_CONTRABAND"
+"ITEM_ROSE_SIGNED_DOCUMENT_BINDER","ROSE Signed Document Binder","Placeholder ROSE item for the evidence type EVI_SIGNED_TYPED_DOCUMENT (Ticket 29). Names and numbers are not decided.","0,0;1,0;2,0;0,1;1,1;2,1;0,2;1,2;2,2;0,3;1,3;2,3","TRUE","1","","","0","","","70","TRUE","1.5","EVI_SIGNED_TYPED_DOCUMENT"

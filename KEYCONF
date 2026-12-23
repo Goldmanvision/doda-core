@@ -104,3 +104,39 @@ defaultbind 4 doda_select_mp5
 addmenukey "Holster" DoDA_Holster
 alias DoDA_Holster "use DoDAHolster"
 defaultbind 1 DoDA_Holster
+
+// DODA_UI_ACTIONS_V1
+addkeysection "DoDA UI Controls" DoDAUIControls
+addmenukey "FOIMS-X Open / Close" doda_ui_toggle
+alias doda_ui_toggle "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind o doda_ui_toggle
+addmenukey "Action 1 - Primary / Select" doda_ui_action1
+alias doda_ui_action1 "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind enter doda_ui_action1
+addmenukey "Action 2 - Back / Close" doda_ui_action2
+alias doda_ui_action2 "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind escape doda_ui_action2
+addmenukey "UI Clear Selection" doda_ui_clear
+alias doda_ui_clear "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind backspace doda_ui_clear
+addmenukey "UI Previous Entry" doda_ui_previous
+alias doda_ui_previous "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind uparrow doda_ui_previous
+addmenukey "UI Next Entry" doda_ui_next
+alias doda_ui_next "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind downarrow doda_ui_next
+addmenukey "UI Previous Five Entries" doda_ui_page_previous
+alias doda_ui_page_previous "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind pgup doda_ui_page_previous
+addmenukey "UI Next Five Entries" doda_ui_page_next
+alias doda_ui_page_next "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind pgdn doda_ui_page_next
+addmenukey "UI First Entry" doda_ui_first
+alias doda_ui_first "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind home doda_ui_first
+addmenukey "UI Last Entry" doda_ui_last
+alias doda_ui_last "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind end doda_ui_last
+addmenukey "UI Next Category" doda_ui_category_next
+alias doda_ui_category_next "echo DoDA UI control requires an eligible gameplay input context."
+defaultbind tab doda_ui_category_next
